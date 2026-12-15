@@ -11,6 +11,7 @@ import 'lexicon.dart';
 class Journal extends ChangeNotifier {
   Journal(this.lex, this.prefs, this.data);
   final Lexicon lex;
+  int? systemAccent;
   final SharedPreferences prefs;
   final Map<String, dynamic> data;
   static const channel = MethodChannel('it.verbario/almanacco');
@@ -27,6 +28,12 @@ class Journal extends ChangeNotifier {
   Set<String> get collected =>
       days.values.whereType<String>().where(lex.ids.containsKey).toSet();
   String get palette => data['palette'] ?? 'Salvia';
+  String get appearance => data['appearance'] ?? 'Chiaro';
+  bool get dynamicColors => data['dynamicColors'] ?? false;
+  double get contrast => (data['contrast'] as num? ?? 0).toDouble();
+  double get radius => (data['radius'] as num? ?? 32).toDouble();
+  bool get compact => data['compact'] ?? false;
+  bool get clock24 => data['clock24'] ?? true;
   bool get sans => data['sans'] ?? false;
   int get completed => data['completed'] ?? 0;
   bool get reminder => data['reminder'] ?? false;
@@ -47,6 +54,19 @@ class Journal extends ChangeNotifier {
             'days': <String, dynamic>{},
           }
         : Map<String, dynamic>.from(jsonDecode(old));
+    if (!data.containsKey('appearance')) {
+      final oldPalette = data['palette'];
+      data['appearance'] = switch (oldPalette) {
+        'Sistema' || 'Personalizzato' => 'Sistema',
+        'Notte' => 'Scuro',
+        'OLED' => 'OLED',
+        _ => 'Chiaro',
+      };
+      data['dynamicColors'] = oldPalette == 'Sistema';
+      if (['Sistema', 'Notte', 'OLED'].contains(oldPalette)) {
+        data['palette'] = 'Salvia';
+      }
+    }
     final j = Journal(lex, prefs, data);
     await j.visit(now);
     return j;

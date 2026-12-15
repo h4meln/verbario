@@ -50,7 +50,13 @@ def main():
             assert (
                 WEB / "assets/assets/lexicon" / path.name
             ).read_bytes() == original, path.name
-    android = OUT / "verbario-1.0.0.apk"
+    version_line = next(
+        line
+        for line in (ROOT / "pubspec.yaml").read_text(encoding="utf-8").splitlines()
+        if line.startswith("version:")
+    )
+    version = version_line.split(":", 1)[1].strip().split("+")[0]
+    android = OUT / f"verbario-{version}.apk"
     shutil.copyfile(apk, android)
     web = OUT / "verbario-web.zip"
     with ZipFile(web, "w", compression=ZIP_DEFLATED, compresslevel=5) as archive:

@@ -14,7 +14,7 @@ self.addEventListener('install', event => {
     const files = ['index.html','main.dart.js','flutter_bootstrap.js','manifest.json','favicon.png',
       'assets/FontManifest.json','assets/AssetManifest.bin','assets/AssetManifest.bin.json','assets/NOTICES',
       'assets/fonts/MaterialIcons-Regular.otf','assets/fonts/fallback/Roboto-Regular.ttf',
-      'assets/assets/fonts/DMSans.ttf','assets/assets/fonts/InstrumentSerif-Regular.ttf','assets/assets/fonts/InstrumentSerif-Italic.ttf',
+      'assets/assets/brand/gattino.png','assets/assets/fonts/DMSans.ttf','assets/assets/fonts/InstrumentSerif-Regular.ttf','assets/assets/fonts/InstrumentSerif-Italic.ttf',
       'assets/assets/fonts/InstrumentSerif-OFL.txt','assets/assets/fonts/DMSans-OFL.txt',
       'assets/assets/licenses/MultiWordNet.txt','assets/assets/licenses/WordNet.txt','assets/assets/licenses/CC-BY-SA-4.0.txt',
       'assets/packages/material_ui/shaders/ink_sparkle.frag','assets/shaders/ink_sparkle.frag','assets/shaders/stretch_effect.frag',

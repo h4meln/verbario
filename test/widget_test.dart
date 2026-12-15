@@ -6,6 +6,8 @@ import 'package:verbario/crossword.dart';
 import 'package:verbario/design.dart';
 import 'package:verbario/game.dart';
 import 'package:verbario/home.dart';
+import 'package:verbario/puzzle_feedback.dart';
+import 'package:verbario/settings.dart';
 import 'package:verbario/journal.dart';
 import 'package:verbario/lexicon.dart';
 
@@ -138,6 +140,39 @@ void main() {
         ),
       );
       await t.pumpAndSettle();
+      for (var i = 0; i < 6; i++) {
+        await t.tap(find.text('Verifica'));
+        await t.pump(const Duration(milliseconds: 40));
+      }
+      final tiles = find.byType(CrosswordTile);
+      expect(
+        t.widgetList<CrosswordTile>(tiles).where((tile) => tile.invalid).length,
+        puzzle.letters.length,
+      );
+      expect(find.byType(SnackBar), findsNothing);
+      final pos = puzzle.letters.keys.first;
+      final selected = find.byWidgetPredicate(
+        (w) =>
+            w is Semantics &&
+            (w.properties.label ?? '').startsWith(
+              'Casella ${pos.$2 + 1}, ${pos.$1 + 1},',
+            ),
+      );
+      await t.tap(selected);
+      final wrong = puzzle.letters[pos] == 'X' ? 'z' : 'x';
+      await t.sendKeyEvent(
+        LogicalKeyboardKey.findKeyByKeyId(wrong.codeUnitAt(0))!,
+        character: wrong,
+      );
+      await t.tap(find.text('Verifica'));
+      await t.pumpAndSettle();
+      expect(
+        t
+            .widgetList<CrosswordTile>(tiles)
+            .where((tile) => tile.invalid && tile.letter.isNotEmpty)
+            .length,
+        1,
+      );
       for (final entry in puzzle.letters.entries) {
         final (x, y) = entry.key;
         final label = 'Casella ${y + 1}, ${x + 1},';
@@ -152,15 +187,71 @@ void main() {
         );
         await t.pump();
       }
-      await t.tap(find.text('Verifica'));
+      await t.pumpAndSettle();
+      expect(find.text('Verifica'), findsNothing);
+      expect(find.byType(SnackBar), findsNothing);
+      expect(find.text('Schema completato'), findsOneWidget);
+      expect(j.completed, 1);
+      await t.pump(const Duration(seconds: 12));
+      expect(find.byType(SnackBar), findsNothing);
+      await t.pumpWidget(const SizedBox.shrink());
+      await t.pumpWidget(
+        MaterialApp(
+          home: Play(j: j, puzzle: j.getOrCreate(), sample: false),
+        ),
+      );
       await t.pumpAndSettle();
       expect(find.text('Schema completato'), findsOneWidget);
+      final restored = t
+          .widgetList<CustomPaint>(find.byType(CustomPaint))
+          .map((w) => w.painter)
+          .whereType<ConfettiPainter>()
+          .single;
+      expect(restored.progress.value, 0);
       expect(j.completed, 1);
       await t.tap(find.text('Nuovo schema'));
       await t.pumpAndSettle();
       expect(find.text('Schema 2'), findsOneWidget);
       expect(j.game['ink'], isEmpty);
       expect(j.game['won'], isFalse);
+    },
+  );
+  testWidgets(
+    'Personalizzazione, anteprima e fonti sono raggiungibili dalle impostazioni',
+    (t) async {
+      SharedPreferences.setMockInitialValues({});
+      final j = (await t.runAsync(
+        () => Journal.open(at: DateTime(2026, 12, 15)),
+      ))!;
+      await t.binding.setSurfaceSize(const Size(360, 780));
+      addTearDown(() => t.binding.setSurfaceSize(null));
+      await t.pumpWidget(MaterialApp(home: Settings(j: j)));
+      await t.tap(find.text('Personalizza'));
+      await t.pumpAndSettle();
+      await t.tap(find.text('Temi'));
+      await t.pumpAndSettle();
+      await t.tap(find.text('Scuro'));
+      await t.pumpAndSettle();
+      expect(j.appearance, 'Scuro');
+      await t.ensureVisible(find.text('Alto'));
+      await t.tap(find.text('Alto'));
+      await t.pumpAndSettle();
+      expect(j.contrast, 1);
+      await t.pageBack();
+      await t.pumpAndSettle();
+      await t.tap(find.text('Carattere di lettura'));
+      await t.pumpAndSettle();
+      await t.tap(find.text(sans));
+      await t.pumpAndSettle();
+      expect(j.sans, isTrue);
+      await t.pageBack();
+      await t.pumpAndSettle();
+      await t.tap(find.text('Informazioni'));
+      await t.pumpAndSettle();
+      await t.tap(find.text('Fonti e licenze'));
+      await t.pumpAndSettle();
+      expect(find.text('Wikizionario'), findsOneWidget);
+      expect(t.takeException(), isNull);
     },
   );
   testWidgets('Dal calendario si consulta una voce futura senza sbloccarla', (

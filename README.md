@@ -4,17 +4,19 @@ Un almanacco italiano in Flutter. Apri la pagina di oggi, leggi la definizione e
 
 ![Calendario di Verbario, scheda di una parola e cruciverba interattivo](docs/anteprima.png)
 
+[Personalizzazione, anteprima dei temi e completamento del cruciverba](docs/impostazioni-e-cruciverba.png)
+
 ## L’app
 
 - Il calendario segue la data locale e conserva una parola per giorno visitato. I primi cento giorni del ciclo attingono a schede con definizione, esempio e indizio scritti per Verbario. Il calendario mescola queste schede e prosegue attraverso le altre parole idonee.
 - Tocca la definizione per leggere la scheda. Dal pulsante **+** si aprono dizionario e cruciverba. Una ricerca comprende anche le parole future e lascia intatto il progresso.
-- Il primo schema personale si sblocca a cinque parole. I sei livelli si aprono a 5, 10, 20, 35, 50 e 100 parole. Gli incroci usano soltanto i lemmi raccolti e accettano le lettere senza accento. Celle condivise, aiuti e soluzione vengono salvati sul dispositivo.
-- Nelle impostazioni puoi scegliere il tema e il carattere, vedere le statistiche e attivare un promemoria locale. Android e iOS comprendono un widget per la schermata Home.
+- Il primo schema personale si sblocca a cinque parole. I sei livelli si aprono a 5, 10, 20, 35, 50 e 100 parole. Gli incroci usano soltanto i lemmi raccolti e accettano le lettere senza accento. Celle condivise, aiuti e soluzione vengono salvati sul dispositivo. Verifica evidenzia le caselle vuote o da correggere. L’ultima lettera corretta completa lo schema e fa partire una breve animazione di coriandoli, se le animazioni sono abilitate sul dispositivo.
+- Nelle impostazioni trovi Personalizza, Promemoria e widget, Statistiche, Informazioni e Contatti. Puoi provare le palette in anteprima, scegliere luminosità, contrasto e carattere e impostare l’orario del promemoria. Android e iOS comprendono un widget per la schermata Home.
 - Il catalogo è incluso nell’app. Ogni scheda permette di consultare sul web Wikizionario, Treccani, Il Nuovo De Mauro e il Sabatini Coletti. La copertura lessicale varia tra i quattro dizionari.
 
 ## Download
 
-La [release privata](https://github.com/h4meln/verbario/releases/latest) raccoglie l’APK installabile su Android, la versione web statica, il database SQLite e l’archivio delle fonti aperte. Le impronte dei quattro file sono in `SHA256SUMS.txt`. Per avviare la versione web, estrai lo ZIP e servi la cartella con `python -m http.server 8000`, quindi apri `http://localhost:8000`. La prima apertura prepara la copia offline.
+La [release privata](https://github.com/h4meln/verbario/releases/latest) raccoglie l’APK installabile su Android, la versione web statica e i collegamenti al database SQLite e all’archivio delle fonti aperte. Ogni release include le impronte dei propri allegati. Per avviare la versione web, estrai lo ZIP e servi la cartella con `python -m http.server 8000`, quindi apri `http://localhost:8000`. La prima apertura prepara la copia offline.
 
 ## Avvio
 

@@ -8,39 +8,48 @@ const palettes = <String, (Color, Color, Color)>{
   'Salvia': (Color(0xff244d40), Color(0xfff5f4ec), Color(0xffb6c693)),
   'Carta': (Color(0xff604631), Color(0xfffaf3e6), Color(0xffdac699)),
   'Lavanda': (Color(0xff564567), Color(0xfff5f0f7), Color(0xffd5bddf)),
-  'Notte': (Color(0xffc0cea7), Color(0xff161c19), Color(0xff9aa98e)),
-  'OLED': (Color(0xffbfcca3), Color(0xff000000), Color(0xffa4b99e)),
+  'Laguna': (Color(0xff066d6c), Color(0xffeff8f6), Color(0xffa8ccc6)),
+  'Terracotta': (Color(0xff944f36), Color(0xfffbf3ee), Color(0xffddb69d)),
+  'Indaco': (Color(0xff405d94), Color(0xfff3f4fa), Color(0xffb5c2e5)),
 };
+
+const appVersion = '1.1.0';
 ThemeData makeTheme(
   String name,
   bool simple, {
   Color? dynamicSeed,
   Brightness? brightness,
+  String appearance = 'Chiaro',
+  double contrast = 0,
+  bool compact = false,
 }) {
+  final oled = appearance == 'OLED';
   final dark =
-      name == 'Notte' ||
-      name == 'OLED' ||
-      ((name == 'Sistema' || name == 'Personalizzato') &&
-          brightness == Brightness.dark);
-  final pair = palettes[name] ?? palettes[dark ? 'Notte' : 'Salvia']!;
+      oled ||
+      appearance == 'Scuro' ||
+      (appearance == 'Sistema' && brightness == Brightness.dark);
+  final pair = palettes[name] ?? palettes['Salvia']!;
   final generated = ColorScheme.fromSeed(
     seedColor: dynamicSeed ?? pair.$1,
     brightness: dark ? Brightness.dark : Brightness.light,
+    contrastLevel: contrast,
   );
   final scheme = generated.copyWith(
-    primary:
-        (name == 'Sistema' || name == 'Personalizzato') && dynamicSeed != null
-        ? generated.primary
-        : pair.$1,
-    surface: pair.$2,
-    onSurface: dark ? const Color(0xffe6ebdf) : const Color(0xff222e28),
-    outlineVariant: dark ? const Color(0xff414a43) : const Color(0xffd5d9cd),
+    primary: !dark && dynamicSeed == null && contrast == 0
+        ? pair.$1
+        : generated.primary,
+    surface: oled
+        ? Colors.black
+        : !dark && dynamicSeed == null
+        ? pair.$2
+        : generated.surface,
   );
   return ThemeData(
     useMaterial3: true,
     colorScheme: scheme,
     scaffoldBackgroundColor: scheme.surface,
     fontFamily: sans,
+    visualDensity: compact ? VisualDensity.compact : VisualDensity.standard,
     textTheme: TextTheme(
       displayLarge: TextStyle(fontFamily: simple ? sans : serif),
       headlineLarge: TextStyle(fontFamily: simple ? sans : serif),
@@ -91,24 +100,12 @@ class Mark extends StatelessWidget {
   const Mark({super.key, this.size = 35});
   final double size;
   @override
-  Widget build(BuildContext c) => Container(
+  Widget build(BuildContext c) => Image.asset(
+    'assets/brand/gattino.png',
     width: size,
     height: size,
-    alignment: Alignment.center,
-    decoration: BoxDecoration(
-      color: colors(c).primary,
-      borderRadius: BorderRadius.circular(size * .28),
-    ),
-    child: Text(
-      'V',
-      style: TextStyle(
-        fontFamily: serif,
-        fontStyle: FontStyle.italic,
-        fontSize: size * .84,
-        height: 1,
-        color: colors(c).onPrimary,
-      ),
-    ),
+    fit: BoxFit.contain,
+    excludeFromSemantics: true,
   );
 }
 

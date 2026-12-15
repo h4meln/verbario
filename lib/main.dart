@@ -37,7 +37,6 @@ class Verbario extends StatefulWidget {
 class _VerbarioState extends State<Verbario> with WidgetsBindingObserver {
   late Future<Journal> ready;
   Journal? journal;
-  Color? accent;
   Timer? timer;
   @override
   void initState() {
@@ -50,8 +49,7 @@ class _VerbarioState extends State<Verbario> with WidgetsBindingObserver {
     final j = await Journal.open();
     journal = j;
     if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
-      final value = await Journal.channel.invokeMethod<int>('accent');
-      if (value != null) accent = Color(value);
+      j.systemAccent = await Journal.channel.invokeMethod<int>('accent');
     }
     schedule();
     return j;
@@ -98,7 +96,7 @@ class _VerbarioState extends State<Verbario> with WidgetsBindingObserver {
                   ? Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Text('Apertura dell’almanacco non riuscita.'),
+                        const Text('Apertura dellâ€™almanacco non riuscita.'),
                         TextButton(
                           onPressed: () => setState(() => ready = load()),
                           child: const Text('Riprova'),
@@ -122,11 +120,14 @@ class _VerbarioState extends State<Verbario> with WidgetsBindingObserver {
           theme: makeTheme(
             j.palette,
             j.sans,
-            dynamicSeed: j.palette == 'Personalizzato'
+            dynamicSeed: j.dynamicColors && j.systemAccent != null
+                ? Color(j.systemAccent!)
+                : j.palette == 'Personalizzato'
                 ? Color(j.data['customColor'] ?? 0xff244d40)
-                : j.palette == 'Sistema'
-                ? accent
                 : null,
+            appearance: j.appearance,
+            contrast: j.contrast,
+            compact: j.compact,
             brightness: MediaQuery.platformBrightnessOf(c),
           ),
           home: Home(j: j),

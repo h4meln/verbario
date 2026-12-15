@@ -7,6 +7,7 @@ import 'crossword.dart';
 import 'design.dart';
 import 'journal.dart';
 import 'lexicon.dart';
+import 'puzzle_feedback.dart';
 import 'main.dart';
 
 class Crosswords extends StatelessWidget {
@@ -170,12 +171,26 @@ class Play extends StatefulWidget {
   State<Play> createState() => _PlayState();
 }
 
-class _PlayState extends State<Play> {
+class _PlayState extends State<Play> with TickerProviderStateMixin {
   late Puzzle p;
   late Map<String, dynamic> ink;
   late Future<Map<String, Entry>> entries;
   int active = 0, position = 0, hints = 0;
-  bool won = false, checked = false;
+  bool won = false;
+  final invalid = <Cell>{};
+  final scroll = ScrollController();
+  late final pulse = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 430),
+  );
+  late final confetti = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1800),
+  );
+  bool get reducedMotion => MediaQuery.disableAnimationsOf(context);
+  bool get solved =>
+      p.letters.entries.every((e) => ink[cellKey(e.key)] == e.value);
+
   final focus = FocusNode();
   Slot get slot => p.slots[active];
   int get limit =>
@@ -193,13 +208,18 @@ class _PlayState extends State<Play> {
     hints = widget.sample ? 0 : widget.j.game['hints'];
     active = 0;
     position = 0;
-    checked = false;
+    invalid.clear();
+    pulse.reset();
+    confetti.reset();
     entries = Future.wait(p.slots.map((s) => widget.j.lex.entry(s.word)))
         .then((all) => {for (final e in all) e.word: e});
   }
 
   @override
   void dispose() {
+    pulse.dispose();
+    confetti.dispose();
+    scroll.dispose();
     focus.dispose();
     super.dispose();
   }
@@ -218,14 +238,19 @@ class _PlayState extends State<Play> {
         if (!ink.containsKey(cellKey(slot.at(position))) && position > 0) {
           position--;
         }
+        invalid.remove(slot.at(position));
         ink.remove(cellKey(slot.at(position)));
       } else {
+        invalid.remove(slot.at(position));
         ink[cellKey(slot.at(position))] = ch;
         if (position < slot.answer.length - 1) position++;
       }
-      checked = false;
     });
-    save();
+    if (ink.length >= p.letters.length && solved) {
+      finish();
+    } else {
+      save();
+    }
   }
 
   void select(int i) {
@@ -255,27 +280,59 @@ class _PlayState extends State<Play> {
     focus.requestFocus();
   }
 
-  void check() {
-    final correct = p.letters.entries.every(
-      (e) => ink[cellKey(e.key)] == e.value,
-    );
+  void finish() {
+    if (won) return;
     setState(() {
-      checked = true;
-      won = correct;
+      won = true;
+      invalid.clear();
     });
-    if (correct) {
-      if (!widget.sample) widget.j.finish();
-    } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            ink.length < p.letters.length
-                ? 'Completa le caselle vuote.'
-                : 'Controlla le lettere evidenziate.',
-          ),
-        ),
-      );
+    pulse.stop();
+    if (!widget.sample) {
+      widget.j.game['hints'] = hints;
+      widget.j.finish();
     }
+    if (!reducedMotion) confetti.forward(from: 0);
+    if (scroll.hasClients) {
+      if (reducedMotion) {
+        scroll.jumpTo(0);
+      } else {
+        scroll.animateTo(
+          0,
+          duration: const Duration(milliseconds: 260),
+          curve: Curves.easeOut,
+        );
+      }
+    }
+  }
+
+  void check() {
+    if (won) return;
+    if (solved) {
+      finish();
+      return;
+    }
+    setState(() {
+      invalid.clear();
+      invalid.addAll(
+        p.letters.keys.where((cell) => ink[cellKey(cell)] != p.letters[cell]),
+      );
+    });
+    if (!reducedMotion) pulse.forward(from: 0);
+  }
+
+  void next() {
+    if (widget.sample) {
+      Navigator.pop(context);
+      return;
+    }
+    final previous = widget.j.data.remove('puzzle');
+    final puzzle = widget.j.getOrCreate();
+    if (puzzle.slots.length < 2) {
+      widget.j.data['puzzle'] = previous;
+      return;
+    }
+    setState(() => load(puzzle));
+    focus.requestFocus();
   }
 
   @override
@@ -290,162 +347,187 @@ class _PlayState extends State<Play> {
         ),
       ),
       body: SafeArea(
-        child: Focus(
-          focusNode: focus,
-          autofocus: true,
-          onKeyEvent: (_, ev) {
-            if (ev is! KeyDownEvent) return KeyEventResult.ignored;
-            final ch = fold(ev.character ?? '').toUpperCase();
-            if (RegExp(r'^[A-Z]$').hasMatch(ch)) {
-              put(ch);
-              return KeyEventResult.handled;
-            }
-            if (ev.logicalKey == LogicalKeyboardKey.backspace) {
-              put('⌫');
-              return KeyEventResult.handled;
-            }
-            return KeyEventResult.ignored;
-          },
-          child: FutureBuilder<Map<String, Entry>>(
-            key: ObjectKey(p),
-            future: entries,
-            builder: (ctx, s) {
-              if (!s.hasData) {
-                return const Center(child: CircularProgressIndicator());
-              }
-              return SingleChildScrollView(
-                child: PageBody(
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(14, 8, 14, 28),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        if (won)
-                          Card(
-                            child: Padding(
-                              padding: const EdgeInsets.all(16),
-                              child: Column(
-                                children: [
-                                  Icon(Icons.check_circle, color: c.primary),
-                                  Text(
-                                    'Schema completato',
-                                    style: display(ctx, 32),
-                                  ),
-                                  TextButton(
-                                    onPressed: () {
-                                      if (widget.sample) {
-                                        Navigator.pop(ctx);
-                                      } else {
-                                        widget.j.data.remove('puzzle');
-                                        setState(
-                                          () => load(widget.j.getOrCreate()),
-                                        );
-                                      }
-                                    },
-                                    child: Text(
-                                      widget.sample
-                                          ? 'Torna ai cruciverba'
-                                          : 'Nuovo schema',
+        child: Stack(
+          children: [
+            Positioned.fill(
+              child: Focus(
+                focusNode: focus,
+                autofocus: true,
+                onKeyEvent: (_, ev) {
+                  if (won || ev is! KeyDownEvent) return KeyEventResult.ignored;
+                  final ch = fold(ev.character ?? '').toUpperCase();
+                  if (RegExp(r'^[A-Z]$').hasMatch(ch)) {
+                    put(ch);
+                    return KeyEventResult.handled;
+                  }
+                  if (ev.logicalKey == LogicalKeyboardKey.backspace) {
+                    put('⌫');
+                    return KeyEventResult.handled;
+                  }
+                  return KeyEventResult.ignored;
+                },
+                child: FutureBuilder<Map<String, Entry>>(
+                  key: ObjectKey(p),
+                  future: entries,
+                  builder: (ctx, s) {
+                    if (!s.hasData) {
+                      return const Center(child: CircularProgressIndicator());
+                    }
+                    return SingleChildScrollView(
+                      controller: scroll,
+                      child: PageBody(
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(14, 8, 14, 28),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              if (won)
+                                WinCard(
+                                  words: p.slots.length,
+                                  sample: widget.sample,
+                                  onNext: next,
+                                ),
+                              LayoutBuilder(
+                                builder: (ctx, b) {
+                                  final side = math.min(
+                                    45.0,
+                                    math.min(
+                                      b.maxWidth / p.width,
+                                      390 / p.height,
                                     ),
+                                  );
+                                  final height = side * p.height;
+                                  return SizedBox(
+                                    height: math.max(120.0, height),
+                                    child: InteractiveViewer(
+                                      minScale: 1,
+                                      maxScale: math.max(3.0, 60 / side),
+                                      constrained: false,
+                                      alignment: Alignment.topLeft,
+                                      boundaryMargin: const EdgeInsets.all(10),
+                                      child: SizedBox(
+                                        width: p.width * side,
+                                        height: height,
+                                        child: Stack(
+                                          children: [
+                                            for (final cell in p.letters.keys)
+                                              Positioned(
+                                                left: cell.$1 * side,
+                                                top: cell.$2 * side,
+                                                width: side,
+                                                height: side,
+                                                child: Semantics(
+                                                  button: true,
+                                                  label:
+                                                      'Casella ${cell.$2 + 1}, ${cell.$1 + 1}, ${ink[cellKey(cell)] ?? "vuota"}${invalid.contains(cell) ? ", da rivedere" : ""}',
+                                                  child: GestureDetector(
+                                                    onTap: () => tapCell(cell),
+                                                    child: CrosswordTile(
+                                                      side: side,
+                                                      active:
+                                                          !won &&
+                                                          cell == current,
+                                                      inWord:
+                                                          !won &&
+                                                          List.generate(
+                                                            slot.answer.length,
+                                                            slot.at,
+                                                          ).contains(cell),
+                                                      invalid: invalid.contains(
+                                                        cell,
+                                                      ),
+                                                      pulse: pulse,
+                                                      number: p.numbers[cell],
+                                                      letter:
+                                                          ink[cellKey(cell)] ??
+                                                          '',
+                                                    ),
+                                                  ),
+                                                ),
+                                              ),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  );
+                                },
+                              ),
+                              const SizedBox(height: 12),
+                              Row(
+                                children: [
+                                  IconButton(
+                                    tooltip: 'Indizio precedente',
+                                    onPressed: () =>
+                                        select((active - 1) % p.slots.length),
+                                    icon: const Icon(Icons.chevron_left),
+                                  ),
+                                  Expanded(
+                                    child: Text(
+                                      '${p.numbers[slot.at(0)]} · ${slot.vertical ? 'VERTICALE' : 'ORIZZONTALE'} · ${slot.answer.length}',
+                                      textAlign: TextAlign.center,
+                                      style: smallCaps(ctx),
+                                    ),
+                                  ),
+                                  IconButton(
+                                    tooltip: 'Indizio successivo',
+                                    onPressed: () =>
+                                        select((active + 1) % p.slots.length),
+                                    icon: const Icon(Icons.chevron_right),
                                   ),
                                 ],
                               ),
-                            ),
-                          ),
-                        LayoutBuilder(
-                          builder: (ctx, b) {
-                            final side = math.min(
-                              45.0,
-                              math.min(b.maxWidth / p.width, 390 / p.height),
-                            );
-                            final height = side * p.height;
-                            return SizedBox(
-                              height: math.max(120.0, height),
-                              child: InteractiveViewer(
-                                minScale: 1,
-                                maxScale: math.max(3.0, 60 / side),
-                                constrained: false,
-                                alignment: Alignment.topLeft,
-                                boundaryMargin: const EdgeInsets.all(10),
-                                child: SizedBox(
-                                  width: p.width * side,
-                                  height: height,
-                                  child: Stack(
+                              Text(
+                                s.requireData[slot.word]!.clue,
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(
+                                  fontSize: 17,
+                                  height: 1.4,
+                                ),
+                              ),
+                              if (!won) ...[
+                                const SizedBox(height: 14),
+                                for (final line in [
+                                  'QWERTYUIOP',
+                                  'ASDFGHJKL',
+                                  'ZXCVBNM⌫',
+                                ])
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
-                                      for (final cell in p.letters.keys)
-                                        Positioned(
-                                          left: cell.$1 * side,
-                                          top: cell.$2 * side,
-                                          width: side,
-                                          height: side,
-                                          child: Semantics(
-                                            button: true,
-                                            label:
-                                                'Casella ${cell.$2 + 1}, ${cell.$1 + 1}, ${ink[cellKey(cell)] ?? "vuota"}',
-                                            child: GestureDetector(
-                                              onTap: () => tapCell(cell),
-                                              child: Container(
-                                                margin: const EdgeInsets.all(
-                                                  .7,
-                                                ),
-                                                decoration: BoxDecoration(
-                                                  color: cell == current
-                                                      ? c.primary
-                                                      : List.generate(
-                                                          slot.answer.length,
-                                                          slot.at,
-                                                        ).contains(cell)
-                                                      ? c.primary.withValues(
-                                                          alpha: .17,
-                                                        )
-                                                      : c.surfaceContainerHighest,
-                                                  border: Border.all(
-                                                    color: c.outlineVariant,
-                                                  ),
-                                                  borderRadius:
-                                                      BorderRadius.circular(3),
-                                                ),
-                                                child: Stack(
-                                                  children: [
-                                                    if (p.numbers.containsKey(
-                                                      cell,
-                                                    ))
-                                                      Positioned(
-                                                        left: 2,
-                                                        top: 0,
-                                                        child: Text(
-                                                          '${p.numbers[cell]}',
-                                                          style: TextStyle(
-                                                            fontSize: 9,
-                                                            color:
-                                                                cell == current
-                                                                ? c.onPrimary
-                                                                : null,
+                                      for (final ch in line.split(''))
+                                        Flexible(
+                                          child: Padding(
+                                            padding: const EdgeInsets.all(1.3),
+                                            child: Material(
+                                              color: c.surfaceContainerHighest,
+                                              borderRadius:
+                                                  BorderRadius.circular(5),
+                                              child: InkWell(
+                                                onTap: () => put(ch),
+                                                child: ConstrainedBox(
+                                                  constraints:
+                                                      const BoxConstraints(
+                                                        maxWidth: 47,
+                                                        minHeight: 44,
+                                                      ),
+                                                  child: Center(
+                                                    child: ch == '⌫'
+                                                        ? const Icon(
+                                                            Icons
+                                                                .backspace_outlined,
+                                                            size: 18,
+                                                            semanticLabel: 'Cancella lettera',
+                                                          )
+                                                        : Text(
+                                                            ch,
+                                                            style:
+                                                                const TextStyle(
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .w600,
+                                                                ),
                                                           ),
-                                                        ),
-                                                      ),
-                                                    Center(
-                                                      child: Text(
-                                                        ink[cellKey(cell)] ??
-                                                            '',
-                                                        style: TextStyle(
-                                                          fontWeight:
-                                                              FontWeight.w700,
-                                                          fontSize: side * .48,
-                                                          color:
-                                                              checked &&
-                                                                  ink[cellKey(
-                                                                        cell,
-                                                                      )] !=
-                                                                      p.letters[cell]
-                                                              ? c.error
-                                                              : cell == current
-                                                              ? c.onPrimary
-                                                              : null,
-                                                        ),
-                                                      ),
-                                                    ),
-                                                  ],
+                                                  ),
                                                 ),
                                               ),
                                             ),
@@ -453,145 +535,86 @@ class _PlayState extends State<Play> {
                                         ),
                                     ],
                                   ),
-                                ),
-                              ),
-                            );
-                          },
-                        ),
-                        const SizedBox(height: 12),
-                        Row(
-                          children: [
-                            IconButton(
-                              tooltip: 'Indizio precedente',
-                              onPressed: () =>
-                                  select((active - 1) % p.slots.length),
-                              icon: const Icon(Icons.chevron_left),
-                            ),
-                            Expanded(
-                              child: Text(
-                                '${p.numbers[slot.at(0)]} · ${slot.vertical ? 'VERTICALE' : 'ORIZZONTALE'} · ${slot.answer.length}',
-                                textAlign: TextAlign.center,
-                                style: smallCaps(ctx),
-                              ),
-                            ),
-                            IconButton(
-                              tooltip: 'Indizio successivo',
-                              onPressed: () =>
-                                  select((active + 1) % p.slots.length),
-                              icon: const Icon(Icons.chevron_right),
-                            ),
-                          ],
-                        ),
-                        Text(
-                          s.requireData[slot.word]!.clue,
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(fontSize: 17, height: 1.4),
-                        ),
-                        if (!won) ...[
-                          const SizedBox(height: 14),
-                          for (final line in [
-                            'QWERTYUIOP',
-                            'ASDFGHJKL',
-                            'ZXCVBNM⌫',
-                          ])
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                for (final ch in line.split(''))
-                                  Flexible(
-                                    child: Padding(
-                                      padding: const EdgeInsets.all(1.3),
-                                      child: Material(
-                                        color: c.surfaceContainerHighest,
-                                        borderRadius: BorderRadius.circular(5),
-                                        child: InkWell(
-                                          onTap: () => put(ch),
-                                          child: ConstrainedBox(
-                                            constraints: const BoxConstraints(
-                                              maxWidth: 47,
-                                              minHeight: 44,
-                                            ),
-                                            child: Center(
-                                              child: ch == '⌫'
-                                                  ? const Icon(
-                                                      Icons.backspace_outlined,
-                                                      size: 18,
-                                                      semanticLabel:
-                                                          'Cancella lettera',
-                                                    )
-                                                  : Text(
-                                                      ch,
-                                                      style: const TextStyle(
-                                                        fontWeight:
-                                                            FontWeight.w600,
-                                                      ),
-                                                    ),
-                                            ),
-                                          ),
-                                        ),
-                                      ),
+                                const SizedBox(height: 10),
+                                Wrap(
+                                  alignment: WrapAlignment.center,
+                                  spacing: 9,
+                                  children: [
+                                    TextButton.icon(
+                                      icon: const Icon(Icons.lightbulb_outline),
+                                      label: Text('Aiuto ${limit - hints}'),
+                                      onPressed: hints >= limit
+                                          ? null
+                                          : () {
+                                              final i =
+                                                  List.generate(
+                                                    slot.answer.length,
+                                                    (i) => i,
+                                                  ).firstWhere(
+                                                    (i) =>
+                                                        ink[cellKey(
+                                                          slot.at(i),
+                                                        )] !=
+                                                        slot.answer[i],
+                                                    orElse: () => -1,
+                                                  );
+                                              if (i >= 0) {
+                                                position = i;
+                                                hints++;
+                                                put(slot.answer[i]);
+                                              }
+                                            },
                                     ),
-                                  ),
+                                    FilledButton(
+                                      onPressed: check,
+                                      child: const Text('Verifica'),
+                                    ),
+                                  ],
+                                ),
                               ],
-                            ),
-                          const SizedBox(height: 10),
-                          Wrap(
-                            alignment: WrapAlignment.center,
-                            spacing: 9,
-                            children: [
-                              TextButton.icon(
-                                icon: const Icon(Icons.lightbulb_outline),
-                                label: Text('Aiuto ${limit - hints}'),
-                                onPressed: hints >= limit
-                                    ? null
-                                    : () {
-                                        final i =
-                                            List.generate(
-                                              slot.answer.length,
-                                              (i) => i,
-                                            ).firstWhere(
-                                              (i) =>
-                                                  ink[cellKey(slot.at(i))] !=
-                                                  slot.answer[i],
-                                              orElse: () => -1,
-                                            );
-                                        if (i >= 0) {
-                                          position = i;
-                                          hints++;
-                                          put(slot.answer[i]);
-                                        }
-                                      },
-                              ),
-                              FilledButton(
-                                onPressed: check,
-                                child: const Text('Verifica'),
+                              const SizedBox(height: 15),
+                              const Divider(),
+                              ExpansionTile(
+                                title: const Text('Tutte le definizioni'),
+                                children: [
+                                  for (final (i, slt) in p.slots.indexed)
+                                    ListTile(
+                                      selected: i == active,
+                                      leading: Text(
+                                        '${p.numbers[slt.at(0)]}${slt.vertical ? 'V' : 'O'}',
+                                      ),
+                                      title: Text(
+                                        s.requireData[slt.word]!.clue,
+                                      ),
+                                      onTap: () => select(i),
+                                    ),
+                                ],
                               ),
                             ],
                           ),
-                        ],
-                        const SizedBox(height: 15),
-                        const Divider(),
-                        ExpansionTile(
-                          title: const Text('Tutte le definizioni'),
-                          children: [
-                            for (final (i, slt) in p.slots.indexed)
-                              ListTile(
-                                selected: i == active,
-                                leading: Text(
-                                  '${p.numbers[slt.at(0)]}${slt.vertical ? 'V' : 'O'}',
-                                ),
-                                title: Text(s.requireData[slt.word]!.clue),
-                                onTap: () => select(i),
-                              ),
-                          ],
                         ),
-                      ],
-                    ),
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ),
+            Positioned.fill(
+              child: IgnorePointer(
+                child: ExcludeSemantics(
+                  child: CustomPaint(
+                    painter: ConfettiPainter(confetti, [
+                      c.primary,
+                      c.tertiary,
+                      const Color(0xffedb439),
+                      const Color(0xffe78191),
+                      const Color(0xff71baba),
+                    ]),
                   ),
                 ),
-              );
-            },
-          ),
+              ),
+            ),
+          ],
         ),
       ),
     );

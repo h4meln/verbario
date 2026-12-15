@@ -1,5 +1,7 @@
 package it.verbario.verbario
 
+import android.appwidget.AppWidgetManager
+import android.content.ComponentName
 import android.Manifest
 import android.content.pm.PackageManager
 import android.os.Build
@@ -16,6 +18,11 @@ class MainActivity : FlutterActivity() {
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "it.verbario/almanacco").setMethodCallHandler { call, result ->
             when (call.method) {
                 "accent" -> result.success(if (Build.VERSION.SDK_INT >= 31) getColor(android.R.color.system_accent1_600).toLong() and 0xffffffffL else null)
+                "pinWidget" -> {
+                    val manager = AppWidgetManager.getInstance(this)
+                    val supported = Build.VERSION.SDK_INT >= 26 && manager.isRequestPinAppWidgetSupported
+                    result.success(supported && manager.requestPinAppWidget(ComponentName(this, AlmanacWidget::class.java), null, null))
+                }
                 "calendar" -> {
                     getSharedPreferences("almanacco", MODE_PRIVATE).edit()
                         .putInt("anchor", call.argument<Int>("anchor")!!)
