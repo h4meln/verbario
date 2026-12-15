@@ -77,6 +77,10 @@ def clean(text):
 
 def load_source(path):
     words = {}
+    with (ROOT / "data/letture-escluse.tsv").open(encoding="utf-8") as file:
+        excluded = {
+            (r["lemma"], r["definizione"]) for r in csv.DictReader(file, delimiter="\t")
+        }
     with gzip.open(path, "rt", encoding="utf-8") as file:
         for line in file:
             entry = json.loads(line)
@@ -97,7 +101,12 @@ def load_source(path):
                 ):
                     continue
                 gloss = next(
-                    (g for g in sense.get("glosses", []) if usable(g, word)), ""
+                    (
+                        g
+                        for g in sense.get("glosses", [])
+                        if usable(g, word) and (word, clean(g)) not in excluded
+                    ),
+                    "",
                 )
                 if not gloss:
                     continue
@@ -134,12 +143,6 @@ def main():
     cache = ROOT / ".source-cache"
     cache.mkdir(exist_ok=True)
     dump(cache / "references.json", words)
-    edition = ROOT / "data/wordnet-it.jsonl"
-    if edition.exists():
-        for line in edition.read_text(encoding="utf-8").splitlines():
-            r = json.loads(line)
-            if r["w"] in words:
-                words[r["w"]]["wn"] = {k: r[k] for k in ("id", "d", "en", "syn")}
     generated = ROOT / "data/verbario-it.jsonl"
     historical = ROOT / "data/tommaseo.tsv"
     if historical.exists():
@@ -158,6 +161,20 @@ def main():
             if row["w"] in words:
                 item = words[row["w"]]
                 item.update(wiki=item["d"], d=row["d"], s="generated")
+    with (ROOT / "data/uso-comune.tsv").open(encoding="utf-8") as file:
+        for row in csv.DictReader(file, delimiter="\t"):
+            word = row["lemma"]
+            item = words.setdefault(word, {})
+            if item.get("s") == "generated":
+                raise ValueError(
+                    f"{word} compare sia nella redazione originale sia negli adattamenti"
+                )
+            if "d" in item:
+                item.setdefault("alt", []).insert(0, {"p": item["p"], "d": item["d"]})
+                if item["p"] != row["categoria"]:
+                    item.pop("ety", None)
+                    item.pop("ipa", None)
+            item.update(w=word, p=row["categoria"], d=row["definizione"], s="original")
     editorial = []
     with (ROOT / "data/editorial.tsv").open(encoding="utf-8") as file:
         for row in csv.DictReader(file, delimiter="\t"):
@@ -174,6 +191,12 @@ def main():
                 s="editorial",
             )
             editorial.append(word)
+    edition = ROOT / "data/wordnet-it.jsonl"
+    if edition.exists():
+        for line in edition.read_text(encoding="utf-8").splitlines():
+            r = json.loads(line)
+            if r["w"] in words:
+                words[r["w"]]["wn"] = {k: r[k] for k in ("id", "d", "en", "syn")}
     with (ROOT / "data/crusca.tsv").open(encoding="utf-8") as file:
         for row in csv.DictReader(file, delimiter="\t"):
             words[row["lemma"]]["cr"] = {
@@ -234,7 +257,8 @@ def main():
     )
     dump(OUT / "calendar.json", {"first": starters, "pool": eligible})
     counts = {
-        s: sum(r["s"] == s for r in rows) for s in ("wiki", "generated", "editorial")
+        s: sum(r["s"] == s for r in rows)
+        for s in ("wiki", "generated", "editorial", "original")
     }
     counts["wordnet"] = sum("wn" in r for r in rows)
     counts["tommaseo"] = sum("tom" in r for r in rows)

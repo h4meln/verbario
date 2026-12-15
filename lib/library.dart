@@ -506,7 +506,7 @@ class Detail extends StatelessWidget {
                         trailing: const Icon(Icons.north_east, size: 18),
                         onTap: () => external(ctx, Uri.https(host, path)),
                       ),
-                    if (e.source != 'editorial')
+                    if (e.source == 'wiki' || e.source == 'generated')
                       TextButton(
                         onPressed: () => external(
                           ctx,

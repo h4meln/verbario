@@ -120,6 +120,13 @@ def main():
         db.execute(
             "INSERT INTO attribuzione VALUES(?,?)",
             (
+                "Verbario",
+                "Le voci contrassegnate come editorial o original sono redazioni originali di Verbario. Le prime comprendono anche un esempio e un indizio dedicato.",
+            ),
+        )
+        db.execute(
+            "INSERT INTO attribuzione VALUES(?,?)",
+            (
                 "Accademici della Crusca",
                 "Vocabolario, prima impressione, Venezia, Giovanni Alberti, 1612. Pubblico dominio. Facsimile della Biblioteca Nazionale Centrale di Roma, digitalizzato da Google. Letture moderne di Verbario. https://archive.org/details/bub_gb_87RCOgpN-MUC",
             ),

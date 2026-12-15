@@ -8,7 +8,7 @@ import json
 import re
 from difflib import SequenceMatcher
 
-from draft_entries import CACHE, ROOT, chat
+from draft_entries import CACHE, ROOT, WRITE, chat
 
 PROOF = """Sei un redattore madrelingua di un vocabolario italiano. Controlla la bozza per il lemma e l'accezione della fonte. Scrivi solo OK se la bozza è una definizione naturale, completa e precisa che conserva il significato della fonte. Se è sbagliata, poco idiomatica o manca, scrivi direttamente una definizione italiana migliore, breve e riformulata. Rispetta la categoria: per i verbi comincia con un infinito; per gli aggettivi usa una locuzione aggettivale o «Che…». Evita il lemma, ambiguità, parole ripetute e nuovi dettagli. Se la fonte è incomprensibile rispondi SCARTA. Una sola riga.
 Esempi:
@@ -72,6 +72,11 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--target", type=int, default=20000)
     parser.add_argument("--workers", type=int, default=12)
+    parser.add_argument(
+        "--fresh",
+        action="store_true",
+        help="Write directly from an open sense without a translation proposal.",
+    )
     args = parser.parse_args()
     words = json.loads((CACHE / "references.json").read_text(encoding="utf-8"))
     freq = {
@@ -82,9 +87,16 @@ def main():
     }
     with (ROOT / "data/editorial.tsv").open(encoding="utf-8") as file:
         exclude = {r["lemma"] for r in csv.DictReader(file, delimiter="\t")}
+    for path in ("data/uso-comune.tsv", "data/revisioni-verbario.tsv"):
+        with (ROOT / path).open(encoding="utf-8") as file:
+            exclude.update(r["lemma"] for r in csv.DictReader(file, delimiter="\t"))
+    if args.fresh:
+        exclude.update(r["w"] for r in lines(CACHE / "famiglie.jsonl"))
     exclude.update({"bastardo", "testa", "capo", "tesoro", "gente"})
     proposals = {}
-    for name in ("gemma-candidates.jsonl", "pivot-candidates.jsonl"):
+    for name in (
+        () if args.fresh else ("gemma-candidates.jsonl", "pivot-candidates.jsonl")
+    ):
         for r in lines(CACHE / name):
             if r["w"] in words and r["w"] not in exclude:
                 proposals.setdefault(r["w"], []).append(r)
@@ -97,14 +109,17 @@ def main():
     )
     seen.update(r["w"] for r in lines(log))
     count = len(lines(log))
-    group = 0
     with (
         log.open("a", encoding="utf-8") as file,
         seen_path.open("a", encoding="utf-8") as completed,
         concurrent.futures.ThreadPoolExecutor(args.workers) as pool,
     ):
         while count < args.target:
-            audit = {r["hash"]: r for r in lines(CACHE / "quality.jsonl")}
+            audit = (
+                {}
+                if args.fresh
+                else {r["hash"]: r for r in lines(CACHE / "quality.jsonl")}
+            )
             offered = []
             for w, variants in proposals.items():
                 if w in seen:
@@ -131,8 +146,13 @@ def main():
                     if w not in seen
                     and w not in exclude
                     and row["p"] in {"sostantivo", "aggettivo", "avverbio", "verbo"}
-                    and 24 <= len(row["d"]) <= 170
+                    and 30 <= len(row["d"]) <= 190
                     and not BAD.search(row["d"])
+                    and not re.search(
+                        r"\.\.\.|\[|\]|vedi |\(di\)|contrazione di|participio passato|in modo [a-z]+\.$",
+                        row["d"],
+                        re.I,
+                    )
                 ]
                 remaining.sort(key=lambda w: (freq.get(w, 99999), w))
                 offered = [(0, w, {"w": w, "d": ""}) for w in remaining[:400]]
@@ -143,16 +163,29 @@ def main():
                 _, w, candidate = item
                 row = words[w]
                 d = candidate["d"]
-                reply = chat(
-                    PROOF,
-                    f"lemma: {w} ({row['p']}); fonte: {row['d']} Bozza: {d or '(da scrivere)'}\nRisposta:",
-                    95,
-                )
+                if not d:
+                    reply = chat(
+                        WRITE,
+                        f"Lemma: {w}. Categoria: {row['p']}. Fonte: {row['d']}\nRisposta:",
+                        88,
+                    )
+                else:
+                    reply = chat(
+                        PROOF,
+                        f"lemma: {w} ({row['p']}); fonte: {row['d']} Bozza: {d}\nRisposta:",
+                        95,
+                    )
                 same = reply.strip(" .!").casefold() == "ok"
                 edited = clean(row, d if same else reply)
                 if not edited:
                     return w, None
-                method = candidate.get("method", "gemma") if same else "gemma-revisione"
+                method = (
+                    "gemma-redazione"
+                    if not d
+                    else (
+                        candidate.get("method", "gemma") if same else "gemma-revisione"
+                    )
+                )
                 return w, {"w": w, "d": edited, "method": method}
 
             jobs = [pool.submit(edit, item) for item in offered[:240]]
@@ -168,7 +201,6 @@ def main():
                 seen.add(w)
                 completed.write(w + "\n")
                 completed.flush()
-            group += 1
             print(
                 "Esaminate",
                 len(seen),

@@ -233,7 +233,7 @@ class _SettingsState extends State<Settings> {
                         Align(
                           alignment: Alignment.centerLeft,
                           child: Text(
-                            'Verbario contiene ${grouped(j.lex.counts['editorial'] ?? 0)} schede editoriali, ${grouped(j.lex.counts['generated'] ?? 0)} definizioni redatte con IA e confrontate automaticamente con Wikizionario, e ${grouped(j.lex.counts['wiki'] ?? 0)} definizioni degli autori di Wikizionario. Le voci della comunità sono selezionate da Wiktextract tramite Kaikki e uniformate nella punteggiatura. Le schede includono inoltre ${grouped(j.lex.counts['wordnet'] ?? 0)} accezioni MultiWordNet con glosse di Princeton WordNet tradotte automaticamente con OPUS-MT. Le attribuzioni e il testo di partenza si trovano nelle rispettive schede.',
+                            'Verbario ha ${grouped(j.lex.counts['editorial'] ?? 0)} schede originali per il calendario e ${grouped(j.lex.counts['original'] ?? 0)} definizioni originali di parole d’uso comune. Il catalogo comprende ${grouped(j.lex.counts['generated'] ?? 0)} rielaborazioni assistite da IA e ${grouped(j.lex.counts['wiki'] ?? 0)} definizioni degli autori di Wikizionario. L’estrazione lessicale è di Wiktextract tramite Kaikki. A queste voci si affiancano ${grouped(j.lex.counts['wordnet'] ?? 0)} accezioni MultiWordNet con glosse di Princeton WordNet tradotte dall’inglese. Le rispettive schede riportano le fonti e i testi di partenza.',
                             style: const TextStyle(height: 1.5),
                           ),
                         ),

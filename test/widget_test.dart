@@ -78,6 +78,16 @@ void main() {
       );
       expect(l.words.length, 30000);
       expect(l.search('QUIE'), contains('quiete'));
+      expect(l.search('È').first, 'è');
+      expect(l.search('àncora').first, 'àncora');
+      expect(l.search('ancora').take(2), ['ancora', 'àncora']);
+      expect((await l.entry('casa')).source, 'original');
+      expect((await l.entry('porta')).pos, 'sostantivo');
+      final folded = generatePuzzle(['ancora', 'àncora', 'corona'], 3, 5);
+      expect(
+        folded.slots.map((s) => s.answer).toSet().length,
+        folded.slots.length,
+      );
     },
   );
   test('Visite, temi e schema persistono alla riapertura', () async {

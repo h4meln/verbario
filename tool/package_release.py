@@ -27,7 +27,7 @@ def main():
     manifest = json.loads((LEX / "manifest.json").read_text(encoding="utf-8"))
     assert manifest["total"] == len(words)
     assert sum(
-        manifest["sources"][s] for s in ("wiki", "editorial", "generated")
+        manifest["sources"][s] for s in ("wiki", "editorial", "generated", "original")
     ) == len(cards)
     calendar = json.loads((LEX / "calendar.json").read_text(encoding="utf-8"))
     schedule = calendar["first"] + calendar["pool"]

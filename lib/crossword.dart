@@ -50,9 +50,14 @@ class Puzzle {
 
 Puzzle generatePuzzle(Iterable<String> vocabulary, int target, int seed) {
   final random = Random(seed);
+  final distinct = <String>{};
   final bank =
       vocabulary
-          .where((w) => RegExp(r'^[a-z]{3,15}$').hasMatch(fold(w)))
+          .where((w) {
+            final answer = fold(w);
+            return RegExp(r'^[a-z]{3,15}$').hasMatch(answer) &&
+                distinct.add(answer);
+          })
           .toSet()
           .toList()
         ..sort();

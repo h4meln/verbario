@@ -14,6 +14,7 @@ import numpy as np
 import onnxruntime as ort
 from tokenizers import Tokenizer
 from editorial_style import polished
+from famiglie import exact_structure
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / ".source-cache"
@@ -34,21 +35,35 @@ def signature(row, source):
     return hashlib.sha256("\n".join((row["w"], row["d"], source)).encode()).hexdigest()
 
 
+def endorsed(row, score):
+    return row.get("method") == "redazione-rivista" or (
+        row.get("method") == "struttura-verificata"
+        and score["c"] < 0.15
+        and score.get("facts", True)
+    )
+
+
 def select(rows, audit, threshold, reverse=None):
-    priority = {"redazione-rivista": 0, "redazione-strutturata": 1}
+    priority = {
+        "redazione-rivista": 0,
+        "struttura-verificata": 1,
+        "redazione-strutturata": 2,
+    }
 
     def rank(item):
         key, row = item
         score = audit[key]["e"]
         if reverse is not None:
             score = min(score, reverse[key]["e"])
-        return priority.get(row.get("method"), 2), -score, row["w"]
+        return priority.get(row.get("method"), 3), -score, row["w"]
 
     ranked = sorted(rows.items(), key=rank)
     used_words, used_texts, selected = set(), set(), []
     for key, row in ranked:
         score = audit[key]
-        if score["e"] < threshold or score["c"] >= 0.15 or not score["facts"]:
+        if not endorsed(row, score) and (
+            score["e"] < threshold or score["c"] >= 0.15 or not score["facts"]
+        ):
             continue
         gloss = " ".join(re.findall(r"\w+", row["d"].casefold()))
         if row["w"] not in used_words and gloss not in used_texts:
@@ -69,6 +84,16 @@ def italian_forms(refs):
             if entry.get("lang_code") == "it":
                 forms.add(entry["word"].casefold())
     return forms
+
+
+def editorial_revisions():
+    with (ROOT / "data/revisioni-verbario.tsv").open(encoding="utf-8") as file:
+        return {
+            r["lemma"]: dict(
+                w=r["lemma"], d=r["definizione"], method="redazione-rivista"
+            )
+            for r in csv.DictReader(file, delimiter="\t")
+        }
 
 
 @lru_cache(maxsize=180000)
@@ -110,17 +135,11 @@ def main():
     refs = json.loads((CACHE / "references.json").read_text(encoding="utf-8"))
     with (ROOT / "data/editorial.tsv").open(encoding="utf-8") as file:
         exclude = {row["lemma"] for row in csv.DictReader(file, delimiter="\t")}
+    with (ROOT / "data/uso-comune.tsv").open(encoding="utf-8") as file:
+        exclude.update(row["lemma"] for row in csv.DictReader(file, delimiter="\t"))
     exclude.update({"bastardo", "testa", "capo", "tesoro", "gente"})
-    overrides = {}
     if args.editorial:
         forms = italian_forms(refs)
-        with (ROOT / "data/revisioni-verbario.tsv").open(encoding="utf-8") as file:
-            overrides = {
-                r["lemma"]: dict(
-                    w=r["lemma"], d=r["definizione"], method="redazione-rivista"
-                )
-                for r in csv.DictReader(file, delimiter="\t")
-            }
     model = CACHE / "nli"
     tokenizer = Tokenizer.from_file(str(model / "tokenizer.json"))
     tokenizer.enable_padding(pad_id=0, pad_token="[PAD]")
@@ -148,6 +167,7 @@ def main():
     )
     with report.open("a", encoding="utf-8") as log:
         while True:
+            overrides = editorial_revisions() if args.editorial else {}
             if args.prior_audit:
                 for r in jsonlines(args.prior_audit):
                     audit.setdefault(r["hash"], r)
@@ -160,8 +180,12 @@ def main():
                     if r is None:
                         continue
                     d = r["d"]
-                    if args.editorial and w in refs and lexical_tokens(d).difference(
-                        forms, lexical_tokens(refs[w]["d"])
+                    if (
+                        args.editorial
+                        and w in refs
+                        and lexical_tokens(d).difference(
+                            forms, lexical_tokens(refs[w]["d"])
+                        )
                     ):
                         continue
                     if (
@@ -172,6 +196,10 @@ def main():
                     ):
                         continue
                     r.setdefault("method", "gemma")
+                    if r["method"] == "redazione-strutturata" and exact_structure(
+                        refs[w]["p"], refs[w]["d"], d
+                    ):
+                        r = dict(r, method="struttura-verificata")
                     rows[signature(r, refs[w]["d"])] = r
             for w, r in overrides.items():
                 if w in refs and w not in exclude:
@@ -201,9 +229,12 @@ def main():
                 eligible = {
                     k: row
                     for k, row in rows.items()
-                    if audit[k]["e"] >= args.min_entailment
-                    and audit[k]["c"] < 0.15
-                    and audit[k]["facts"]
+                    if endorsed(row, audit[k])
+                    or (
+                        audit[k]["e"] >= args.min_entailment
+                        and audit[k]["c"] < 0.15
+                        and audit[k]["facts"]
+                    )
                 }
                 pending = sorted(
                     (k for k in eligible if k not in reverse),
@@ -227,7 +258,8 @@ def main():
                 eligible = {
                     k: row
                     for k, row in eligible.items()
-                    if reverse[k]["e"] >= 0.50 and reverse[k]["c"] < 0.15
+                    if endorsed(row, reverse[k])
+                    or (reverse[k]["e"] >= 0.50 and reverse[k]["c"] < 0.15)
                 }
             accepted = select(
                 eligible,

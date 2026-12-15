@@ -66,7 +66,8 @@ def synsets():
     return concepts
 
 
-def candidates():
+def candidates(preferred=None):
+    preferred = preferred or {}
     concepts = synsets()
     refs = json.loads((CACHE / "references.json").read_text(encoding="utf-8"))
     freq = {
@@ -83,13 +84,17 @@ def candidates():
     result = []
     for syn, c in concepts.items():
         gloss = c["en"]
-        if not (
+        if syn not in preferred.values() and not (
             20 <= len(gloss) <= 190
             and not EXCLUDE.search(gloss)
             and not re.search(r"\d{3}|[;:()]", gloss)
         ):
             continue
         for word in c["terms"]:
+            if word in preferred and preferred[word] != syn:
+                continue
+            if syn in preferred.values() and preferred.get(word) != syn:
+                continue
             if (
                 word in editorial
                 or word not in refs
@@ -112,6 +117,7 @@ def candidates():
                 if t not in c["terms"]
             ]
             score = (
+                word not in preferred,
                 senses[word] > 2,
                 not synonyms,
                 freq.get(word, 90000),
@@ -172,16 +178,23 @@ def main():
     )
     path = ROOT / "data/wordnet-it.jsonl"
     with (ROOT / "data/wordnet-revisioni.tsv").open(encoding="utf-8") as file:
-        revisions = {
-            r["lemma"]: r["definizione"] for r in csv.DictReader(file, delimiter="\t")
-        }
+        edits = list(csv.DictReader(file, delimiter="\t"))
+    revisions = {r["lemma"]: r["definizione"] for r in edits}
+    preferred = {r["lemma"]: r["synset"] for r in edits if r.get("synset")}
+    available = list(candidates(preferred))
+    replacements = {r["w"]: r for r in available if r["w"] in preferred}
+    if set(replacements) != set(preferred):
+        raise ValueError("Identificatore MultiWordNet assente per una voce revisionata")
     if path.exists():
         existing = [
             json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()
         ]
         for r in existing:
+            if r["w"] in replacements:
+                r.update(replacements[r["w"]])
             if r["w"] in revisions:
                 r["d"] = revisions[r["w"]]
+        assert len({r["id"] for r in existing}) == len(existing)
         temp = path.with_suffix(".tmp")
         temp.write_text(
             "".join(
@@ -196,7 +209,7 @@ def main():
         if path.exists()
         else set()
     )
-    rows = [r for r in candidates() if r["w"] not in have]
+    rows = [r for r in available if r["w"] not in have]
     print("Candidati", len(rows), "già pronti", len(have), flush=True)
     with path.open("a", encoding="utf-8") as file:
         for offset in range(0, len(rows), args.batch):

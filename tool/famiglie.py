@@ -3,6 +3,7 @@
 import argparse
 import json
 import re
+from functools import lru_cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,7 +24,97 @@ def indirect(obj):
     return ("ad " if obj.casefold().startswith("a") else "a ") + obj
 
 
-def draft(ref):
+def adverb(source, refs):
+    match = re.fullmatch(r"In (?:modo|maniera) ([a-zàèéìòù]+)", source)
+    if not match:
+        return None
+    word = match[1]
+    alternatives = [word]
+    if word.endswith("a"):
+        alternatives.append(word[:-1] + "o")
+    for form in alternatives:
+        base = refs.get(form)
+        if not base or base["p"] != "aggettivo":
+            continue
+        definition = base["d"].rstrip(".").replace("'", "’")
+        if len(definition) > 125 or re.search(r"[;:()\[\]!?]|\. ", definition):
+            continue
+        if m := re.fullmatch(r"Che (?:riguarda|concerne) (.+)", definition):
+            return "Con riferimento " + indirect(m[1]) + "."
+        if m := re.fullmatch(
+            r"(?:Che è )?(?:relativo|attinente|inerente) (a.+)", definition, re.I
+        ):
+            return "Per ciò che si riferisce " + m[1] + "."
+        if m := re.fullmatch(
+            r"Che (?:manifesta|dimostra|denota|esprime|rivela) (.+)", definition
+        ):
+            return "In modo tale da esprimere " + m[1] + "."
+        if m := re.fullmatch(r"(?:Che è )?[Pp]rivo di (.+)", definition):
+            items = re.sub(r", di |, d’", ", ", m[1])
+            return "Senza " + items.replace(" e di ", " e ") + "."
+    return None
+
+
+REGULAR = {
+    "sostantivo": [
+        (
+            r"Diminutivo di ([a-zàèéìòù]+)",
+            "Forma che attribuisce valore diminutivo a «{}».",
+        ),
+        (
+            r"Accrescitivo di ([a-zàèéìòù]+)",
+            "Forma di «{}» che esprime aumento di dimensione o di intensità.",
+        ),
+        (
+            r"Studioso (di .+|dell[aoe] .+|del .+|dell’.+|dei .+|degli .+)",
+            "Persona che si dedica allo studio {}.",
+        ),
+        (
+            r"(?:Caratteristica|Proprietà) di (chi .+|ciò che .+)",
+            "Qualità che si riconosce in {}.",
+        ),
+        (r"Condizione (?:propria )?di (chi .+)", "Situazione in cui si trova {}."),
+        (r"Mancanza di (.+)", "Condizione caratterizzata dall’assenza di {}."),
+        (r"Avversione per (.+)", "Sentimento di forte rifiuto per {}."),
+        (r"Tendenza (ad? .+)", "Inclinazione che porta {}."),
+        (
+            r"Capacità di ([a-zàèéìòù]+(?:are|ere|ire|rre|rsi)\b.*)",
+            "Facoltà che consente di {}.",
+        ),
+        (r"Colui che (.+)", "Persona che {}."),
+        (r"Abitante di (.+)", "Chi abita nel territorio di {}."),
+        (r"Unità monetaria (.+)", "Moneta impiegata come unità di conto {}."),
+        (r"Periodo di tempo (.+)", "Intervallo di tempo {}."),
+        (
+            r"Strumento (?:per|atto a) ([a-zàèéìòù]+(?:are|ere|ire|rre)\b.*)",
+            "Strumento che consente di {}.",
+        ),
+        (r"Scienza che si occupa (d.+)", "Disciplina dedicata allo studio {}."),
+        (r"Nome comune di (.+)", "Denominazione d’uso corrente riferita a {}."),
+    ],
+    "aggettivo": [
+        (r"Che (?:è senza|è privo di) (.+)", "Che manca di {}."),
+        (r"In grado di (.+)", "Che ha la capacità di {}."),
+        (r"Che presenta la forma di (.+)", "Che ricorda per la forma {}."),
+        (r"Riferito (a.+)", "Che si riferisce {}."),
+        (r"Proprio di (.+)", "Caratteristico di {}."),
+        (r"Che appartiene (a.+)", "Appartenente {}."),
+        (r"Che ha la proprietà di (.+)", "Caratterizzato dalla capacità di {}."),
+        (r"Che si oppone (a.+)", "Che si contrappone {}."),
+    ],
+    "verbo": [
+        (r"Far diventare (.+)", "Rendere {}."),
+        (r"Rendere più (.+)", "Far diventare più {}."),
+        (r"Mettere in (.+)", "Porre in {}."),
+    ],
+    "avverbio": [
+        (r"Dal punto di vista (d.+)", "Secondo la prospettiva {}."),
+        (r"Dal punto di vista ([a-zàèéìòù]+)", "Considerando l’aspetto {}."),
+    ],
+}
+
+
+def draft(ref, refs):
     s = ref["d"].rstrip(".").replace("'", "’")
     if ref["p"] == "sostantivo" and (
         m := re.fullmatch(
@@ -41,6 +132,24 @@ def draft(ref):
     # Keep one complete sense; compound definitions and citations remain untouched.
     if len(s) > 220 or re.search(r"[;!?]|\. ", s):
         return None
+    if ref["p"] == "avverbio":
+        derived = adverb(s, refs)
+        if derived:
+            return derived
+    if ref["p"] == "sostantivo":
+        m = re.fullmatch(
+            r"Elemento chimico (.+?), avente numero atomico (\d+), peso atomico ([\d,]+) e simbolo chimico ([A-Z][a-z]?)",
+            s,
+        )
+        if m:
+            return f"Elemento di simbolo {m[4]} e numero atomico {m[2]}, {m[1]}. Il peso atomico indicato è {m[3]}."
+    for pattern, phrasing in REGULAR.get(ref["p"], ()):
+        if m := re.fullmatch(pattern, s):
+            if pattern.startswith("Abitante di") and (
+                not m[1][0].isupper() or " " in m[1]
+            ):
+                continue
+            return phrasing.format(m[1])
     if ref["p"] == "aggettivo":
         if m := re.fullmatch(r"Che (?:riguarda|concerne) (.+)", s):
             if m[1].startswith(("sia ", "o ", "e ", "non ")):
@@ -129,6 +238,27 @@ def to_object(complement):
     return None
 
 
+@lru_cache(maxsize=16000)
+def exact_structure(pos, source, candidate):
+    """Verify equivalent constructions with the same full complement.
+
+    Applied to a single, uncomplicated clause. Regeneration checks the actual
+    phrase and its preposition, not just a shared lemma or similar keywords.
+    """
+    s = source.rstrip(".").replace("'", "’")
+    if not 8 <= len(s) <= 165 or re.search(
+        r"[,;:!?()\[\]{}\"/]|\. |\b(\w+)\s+\1\b|\bregnò di\b", s, re.I
+    ):
+        return False
+    starts = {
+        "aggettivo": r"(?:Che (?:riguarda |concerne |(?:è )?(?:attinente|inerente|relativo) |(?:non )?(?:si può|è possibile) )|(?:Relativo|Attinente|Inerente|Riferito) |Di (?:persona|sostanza|soluzione|pianta|parola|voce|grandezza) che |In grado di )",
+        "sostantivo": r"(?:Ciascun[ao]? (?:uccello|insetto|mammifero|pianta|pesce|rettile|anfibio|animale|felce) (?:della famiglia|dell’ordine|del sottordine|del genere) |Diminutivo di |Accrescitivo di |Scienza che studia |Ramo dell|Infiammazione acuta o cronica |Parola o locuzione tipica |Colui che |Studioso d)",
+    }
+    if pos not in starts or not re.match(starts[pos], s):
+        return False
+    return draft({"p": pos, "d": source}, {}) == candidate
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("references", type=Path)
@@ -137,7 +267,7 @@ def main():
     refs = json.loads(args.references.read_text(encoding="utf-8"))
     rows = []
     for w, ref in refs.items():
-        d = draft(ref)
+        d = draft(ref, refs)
         if (
             d
             and d.casefold().replace("’", "'") != ref["d"].casefold().replace("’", "'")

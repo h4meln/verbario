@@ -128,16 +128,25 @@ class Lexicon {
   }
 
   List<String> search(String query) {
-    final q = fold(query.trim());
+    final spelling = query.trim().toLowerCase();
+    final q = fold(spelling);
     if (q.isEmpty) return words;
-    final prefix = <String>[], rest = <String>[];
+    final same = <String>[], prefix = <String>[], rest = <String>[];
     for (var i = 0; i < words.length; i++) {
-      if (folded[i].startsWith(q)) {
+      if (words[i] == spelling) continue;
+      if (folded[i] == q) {
+        same.add(words[i]);
+      } else if (folded[i].startsWith(q)) {
         prefix.add(words[i]);
       } else if (folded[i].contains(q)) {
         rest.add(words[i]);
       }
     }
-    return prefix..addAll(rest);
+    return [
+      if (ids.containsKey(spelling)) spelling,
+      ...same,
+      ...prefix,
+      ...rest,
+    ];
   }
 }

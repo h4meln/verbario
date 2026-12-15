@@ -59,18 +59,15 @@ closing	Fase in cui si perfeziona un’operazione di acquisto.
 conguaglio	Regolazione dei conti che porta al pareggio di un bilancio.
 abbassamento	Passaggio a un livello inferiore rispetto a quello iniziale.
 fondamento	Struttura muraria su cui poggia il peso di un edificio.
-colore	Aspetto che un corpo assume ai nostri occhi in funzione della luce che riflette.
 miscuglio	Insieme in cui si trovano mescolati elementi diversi.
 comparatamente	Facendo un confronto tra più elementi.
 fluorocromo	Detto di una sostanza che rende fluorescenti i materiali con cui entra in contatto.
 batteriologico	Proprio della disciplina che studia i batteri.
 tetrastilo	Detto di un edificio che presenta quattro colonne sulla facciata.
-neanche	Neppure, nemmeno. Rafforza una negazione o la estende a un altro caso.
 imputabile	Che può essere attribuito a qualcuno come responsabilità.
 alettone	Superficie mobile dell’ala di un aeroplano che ne controlla l’inclinazione laterale durante la virata.
 saturo	Detto di una soluzione in cui, nelle condizioni date, non può sciogliersi altro soluto.
 tendenzioso	Che presenta o interpreta i fatti in modo da favorire un interesse particolare.
-ipersonico	Detto di un moto a velocità molte volte superiore a quella del suono.
 immotivato	Privo di una ragione che lo giustifichi.
 ossequioso	Che manifesta rispetto e deferenza verso la volontà altrui.
 locustoideo	Insetto appartenente al sottordine dei Locustoidei.
@@ -82,8 +79,559 @@ tuttofare	Chi svolge per mestiere mansioni diverse, spesso di carattere pratico 
 catanese	Di Catania o dei suoi abitanti.
 annaffiatoio	Recipiente munito di manico e di un lungo beccuccio per distribuire acqua sulle piante.
 attinoterapia	Trattamento che impiega l’azione dei raggi attinici.
-disabile	Detto di una persona che incontra limitazioni in alcune attività per una condizione fisica, sensoriale, intellettiva o mentale.
 emocompatibilità	Capacità di un materiale destinato a una protesi o a un organo artificiale di entrare in contatto con il sangue senza causare reazioni avverse.
 artificiosamente	In modo studiato, con un effetto di scarsa naturalezza.
 microasiatico	Proprio dell’Asia Minore.
 disubbidiente	Che non si attiene agli ordini o alle regole ricevute.
+quando	Introduce una domanda sul momento in cui avviene un fatto.
+fa	Dopo un’indicazione di tempo, segnala la distanza da un momento passato, come in «due giorni fa».
+dove	Introduce una domanda sul luogo in cui si trova qualcosa o avviene un fatto.
+vero	Come risposta, esprime accordo con quanto è stato appena detto.
+fuori	All’esterno di un luogo chiuso o lontano dalla propria abitazione.
+adesso	Nel momento stesso in cui si parla.
+via	Indica un movimento di allontanamento dal punto in cui ci si trova.
+meglio	In modo più soddisfacente o con esito più favorevole rispetto a un termine di confronto.
+ecco	Richiama l’attenzione su qualcuno o qualcosa che si presenta, si indica o si annuncia.
+male	In modo insoddisfacente o contrario a ciò che sarebbe opportuno.
+nulla	In una frase negativa, equivale a «per niente».
+meno	In quantità o misura inferiore rispetto a ciò con cui si fa il confronto.
+abbastanza	Nella misura che basta per lo scopo considerato.
+qua	Nel luogo in cui si trova chi parla o nelle sue vicinanze.
+stasera	Durante la sera di questo stesso giorno.
+tardi	A un’ora avanzata o oltre il momento atteso.
+veramente	In una domanda o esclamazione, manifesta sorpresa davanti a una notizia.
+dietro	Dalla parte opposta alla faccia o al lato anteriore di qualcosa.
+probabilmente	Secondo una previsione ragionevole, pur lasciando un margine di incertezza.
+esattamente	Con piena precisione, senza scarto rispetto al valore o al fatto indicato.
+piuttosto	Con maggiore facilità o probabilità rispetto a un’altra possibilità.
+giù	In direzione di un punto più basso.
+oltre	Più avanti rispetto a un limite o a un punto di riferimento.
+circa	Segnala che una misura o una quantità è approssimativa.
+soltanto	Limita ciò che si afferma a un solo elemento o a un insieme preciso.
+semplicemente	Senza complicazioni o artifici.
+specie	Con particolare riferimento a un elemento fra quelli considerati.
+addosso	A contatto con il corpo o, con un verbo di movimento, contro una persona.
+cioè	Introduce una spiegazione che riformula ciò che si è appena detto.
+intorno	Nello spazio che circonda il punto preso come riferimento.
+sicuramente	Con la convinzione che un fatto sia certo.
+stamattina	Nelle ore del mattino del giorno in cui si parla.
+certamente	Con piena sicurezza nel formulare un’affermazione.
+ovunque	In qualsiasi luogo si consideri.
+affatto	Del tutto. Con una negazione, significa «per niente».
+soprattutto	In primo luogo o con particolare rilievo rispetto al resto.
+naturalmente	Per effetto della natura propria di qualcosa.
+praticamente	Considerando l’aspetto concreto e operativo di una questione.
+accanto	A breve distanza, di fianco al punto indicato.
+chiaramente	In modo comprensibile, senza lasciare equivoci.
+purtroppo	Esprime il dispiacere di chi parla per il fatto che riferisce.
+direttamente	Senza passare attraverso intermediari o tappe ulteriori.
+seriamente	Con impegno e considerazione per il peso di ciò che si dice o si fa.
+perfettamente	Senza difetti rispetto allo scopo o al risultato atteso.
+velocemente	Impiegando poco tempo per muoversi o portare a termine un’azione.
+gratis	Senza che sia richiesto un pagamento.
+dappertutto	In ogni luogo, senza limitazione a una zona particolare.
+chissà	Esprime un dubbio o una curiosità a cui chi parla non sa dare risposta.
+specialmente	Con particolare riguardo a una persona, una cosa o una circostanza.
+tuttavia	Nell’uso antico, indica il perdurare di qualcosa nel tempo.
+perfino	Include un caso che chi parla presenta come estremo o inatteso.
+lentamente	Con un ritmo che richiede tempo, senza affrettarsi.
+malapena	Preceduto da «a», indica che si riesce in qualcosa soltanto con grande difficoltà.
+totalmente	In tutta la sua estensione, senza escludere alcuna parte.
+sinceramente	Esprimendo ciò che davvero si pensa o si prova.
+sfortunatamente	Segnala che l’esito riferito è stato avverso o spiacevole.
+onestamente	Con lealtà, senza cercare di ingannare qualcuno.
+letteralmente	Seguendo da vicino le parole del testo e il loro significato immediato.
+ufficialmente	Con una forma o una comunicazione riconosciuta dall’autorità competente.
+estremamente	A un grado eccezionalmente elevato.
+improvvisamente	Senza preavviso, con un cambiamento repentino.
+tecnicamente	Considerando i procedimenti e le nozioni specifiche di un’attività.
+appunto	Ribadisce che si intende proprio la cosa appena detta.
+incredibilmente	In una misura o in un modo che si stenta a credere.
+addirittura	Mette in risalto un fatto presentandolo come particolarmente notevole o inatteso.
+diversamente	Secondo un modo o una soluzione differenti da quelli considerati.
+continuamente	Senza interruzioni apprezzabili o con ripetizioni molto frequenti.
+attentamente	Concentrandosi sui particolari di ciò che si osserva o si fa.
+normalmente	Secondo la norma o la consuetudine presa come riferimento.
+altrove	In un luogo diverso da quello di cui si parla.
+particolarmente	Con un rilievo che distingue un caso dagli altri.
+duramente	Con asprezza, rigore o notevole fatica.
+mo	Nell’uso colloquiale o regionale, indica l’istante presente.
+terribilmente	In un modo che suscita terrore o, come intensificatore, in misura molto elevata.
+francamente	Esprimendo il proprio giudizio senza reticenze.
+effettivamente	Stando a ciò che accade davvero o che i fatti confermano.
+rapidamente	Con un ritmo sostenuto o in un intervallo di tempo breve.
+evidentemente	In modo tale che un fatto risulta chiaro a chi lo osserva.
+nuovamente	Un’altra volta, dopo una precedente occasione.
+leggermente	Con poca forza o in misura appena percepibile.
+fisicamente	Per quanto riguarda il corpo e le sue condizioni.
+manco	Nell’uso familiare o regionale, equivale a «neppure».
+gentilmente	Con cortesia e riguardo verso un’altra persona.
+innanzitutto	Prima di passare a ogni altra considerazione.
+stranamente	In un modo che si discosta da ciò che ci si aspetta.
+apparentemente	A giudicare da come le cose si presentano all’osservazione.
+eccetera	Chiude un elenco lasciando intendere che potrebbero seguire altri elementi dello stesso genere.
+legalmente	Secondo quanto consentono o prescrivono le norme in vigore.
+precisamente	Con indicazione esatta dei particolari rilevanti.
+altamente	A un livello elevato per valore, intensità o dignità.
+necessariamente	Per una ragione che rende inevitabile una conclusione o un fatto.
+disperatamente	Senza vedere una via d’uscita, o con la forza di chi tenta l’ultima possibilità.
+costantemente	Con continuità nel tempo, senza abbandonare il comportamento indicato.
+tranquillamente	Con calma e senza agitazione.
+contemporaneamente	Nel medesimo intervallo di tempo in cui avviene qualcos’altro.
+correttamente	Nel rispetto delle regole o del procedimento adatto.
+sessualmente	Per quanto concerne la sessualità.
+liberamente	Senza costrizioni che impediscano di scegliere o di agire.
+regolarmente	Seguendo una regola o ripetendosi a intervalli ordinati.
+principalmente	Con maggiore importanza rispetto agli altri aspetti.
+ugualmente	Nella stessa misura o secondo lo stesso criterio.
+emotivamente	Per quanto riguarda i sentimenti e le reazioni affettive.
+definitivamente	Con un esito che si considera stabile e conclusivo.
+lontanamente	In modo così tenue o indiretto che il legame si coglie appena.
+stamani	Durante il mattino di oggi.
+pienamente	In misura completa, con tutte le condizioni o le parti richieste.
+pubblicamente	In presenza di altre persone o in modo accessibile a tutti.
+dopodomani	Nel giorno che viene due giorni dopo quello in cui si parla.
+oggigiorno	Nel tempo presente, con riferimento agli usi o alle condizioni attuali.
+maledettamente	Nell’uso enfatico, in misura esagerata.
+accidentalmente	Per caso, senza averlo previsto o voluto.
+invano	Senza ottenere il risultato per cui si è agito.
+minimamente	Anche soltanto nella misura più piccola.
+interamente	In tutte le parti dell’insieme considerato.
+illegalmente	In violazione di una disposizione di legge.
+mentalmente	Con il solo pensiero, senza eseguire materialmente l’azione.
+volontariamente	Per scelta di chi agisce.
+apertamente	Senza nascondere le proprie azioni o intenzioni.
+fondamentalmente	Se si considera ciò che conta alla base di una questione.
+segretamente	Senza far sapere ad altri ciò che si fa o si pensa.
+temporaneamente	Per un periodo limitato, destinato a concludersi.
+dolcemente	Con delicatezza, senza asprezza nei gesti, nei suoni o nelle sensazioni.
+esclusivamente	Con esclusione di ogni altra possibilità o persona.
+sorprendentemente	In un modo che contraddice le aspettative e desta meraviglia.
+strettamente	Con un legame saldo o un contatto molto ravvicinato.
+vagamente	Con contorni imprecisi, senza definire bene i dettagli.
+presumibilmente	Secondo ciò che gli elementi disponibili fanno ritenere probabile.
+potenzialmente	In base a una possibilità che potrebbe ancora realizzarsi.
+automaticamente	Per effetto di un meccanismo che procede senza interventi a ogni passaggio.
+indipendentemente	Senza dipendere da un’altra persona, condizione o circostanza.
+stamane	Nella mattinata del giorno presente.
+ulteriormente	In misura aggiuntiva rispetto a quanto già raggiunto.
+follemente	Senza la misura o la prudenza che di solito guidano l’azione.
+abbasso	Esclamazione che ordina di scendere o di abbassare qualcosa.
+ti	Nome italiano della lettera rappresentata dai segni T e t.
+era	Sistema di datazione che conta gli anni a partire da un avvenimento scelto come origine.
+detto	Breve espressione che condensa un’osservazione o una regola di esperienza.
+ok	Forma abbreviata di «okay», usata per esprimere assenso o approvazione.
+tutti	L’insieme completo delle persone a cui si riferisce il discorso.
+vita	Condizione degli organismi capaci di svolgere attività biologiche, interagire con l’ambiente e perpetuare la specie.
+parte	Elemento che, insieme ad altri, forma un tutto.
+dio	Essere soprannaturale a cui una religione attribuisce poteri sul mondo o sugli esseri viventi.
+bisogno	Condizione di chi avverte che gli manca qualcosa di necessario.
+posto	Porzione di spazio che si può individuare o distinguere da ciò che la circonda.
+modo	Maniera concreta in cui qualcosa si presenta o un’azione viene compiuta.
+penso	Compito supplementare assegnato un tempo a uno scolaro come punizione.
+successo	Esito favorevole di un tentativo o di un’attività.
+momento	Intervallo di tempo considerato come un punto o una fase di una vicenda.
+idea	Rappresentazione che si forma nella mente e permette di concepire qualcosa.
+accordo	Intesa raggiunta da persone che fanno convergere le proprie volontà.
+caso	Avvenimento che non si poteva prevedere con certezza.
+forza	Capacità dei muscoli di esercitare una spinta, sostenere un peso o vincere una resistenza.
+problema	Quesito in cui occorre ricavare una risposta a partire da dati e condizioni noti.
+faccia	Parte anteriore della testa umana, dalla fronte al mento.
+scusa	Parola o gesto con cui si riconosce un torto e si chiede di essere perdonati.
+moglie	Donna considerata nel rapporto con la persona con cui è sposata.
+storia	Disciplina che ricostruisce e interpreta le vicende delle società umane nel tempo.
+polizia	Corpo organizzato incaricato di tutelare l’ordine pubblico e contrastare i reati.
+aiuto	Sostegno dato a chi affronta una difficoltà o un pericolo.
+paura	Emozione che nasce quando si avverte una minaccia, reale o immaginata.
+amore	Affetto profondo che porta a desiderare la vicinanza e il bene di un’altra persona.
+giro	Linea o percorso che compie un movimento circolare.
+morte	Cessazione definitiva delle funzioni vitali di un organismo.
+diavolo	Spirito maligno che ricorre in diverse tradizioni religiose e mitologiche.
+piacere	Esperienza di benessere o soddisfazione suscitata da una sensazione o da una circostanza favorevole.
+bel	Unità logaritmica che esprime il rapporto tra due potenze o intensità. Corrisponde a dieci decibel.
+colpa	Violazione di un dovere o di una regola di comportamento attribuibile a qualcuno.
+punto	In matematica, singolo elemento di uno spazio o di un insieme considerato.
+andata	Spostamento verso una destinazione, considerato separatamente dal ritorno.
+papa	Vescovo di Roma e guida della Chiesa cattolica.
+mani	Nella religione romana, spiriti dei defunti venerati dai vivi.
+sangue	Tessuto liquido che circola nei vasi, trasporta sostanze ai tessuti e porta via parte dei prodotti di scarto.
+messo	Persona incaricata di recapitare una comunicazione per conto di altri.
+traduzione	Passaggio di un testo in un’altra lingua, conservandone per quanto possibile il significato.
+auto	Nome abbreviato del veicolo a motore usato soprattutto per il trasporto di persone su strada.
+parlando	In musica, passaggio vocale eseguito con un’emissione vicina al parlato.
+numero	Entità astratta con cui si possono esprimere quantità, ordinare elementi o eseguire calcoli.
+amo	Piccolo uncino fissato alla lenza per trattenere il pesce che abbocca.
+agente	Chi agisce professionalmente per conto di un’altra persona o di un’organizzazione.
+festa	Giorno in cui una comunità celebra una ricorrenza civile o religiosa.
+genere	Insieme di elementi raccolti in una stessa categoria per caratteristiche comuni.
+attimo	Intervallo di tempo tanto breve da essere percepito quasi come un istante.
+film	Opera costituita da immagini registrate che, mostrate in successione, producono l’impressione del movimento.
+ufficio	In una delle sue accezioni, compito o funzione che spetta a qualcuno per il ruolo che ricopre.
+signorina	Tradizionale titolo di cortesia rivolto a una giovane donna o a una donna non sposata.
+vecchio	Persona in età avanzata.
+guerra	Conflitto armato che coinvolge Stati o altri gruppi organizzati.
+vista	Senso che permette di percepire luce, forme, colori e movimenti.
+prova	Verifica con cui si accerta la presenza di certe qualità o il rispetto di requisiti.
+nuova	Notizia di un fatto recente, portata a conoscenza di qualcuno.
+ricordo	Immagine o traccia mentale che riporta al presente una persona, un luogo o un fatto passato.
+conto	Operazione aritmetica eseguita per ricavare un risultato.
+squadra	Nel disegno tecnico, strumento a triangolo rettangolo che guida il tracciamento di rette e angoli.
+motivo	Ragione che spinge a compiere una determinata azione.
+capitano	Grado militare compreso, in diversi ordinamenti, fra tenente e maggiore.
+gioco	Attività praticata per divertimento, spesso secondo regole condivise.
+resto	Differenza restituita a chi paga una somma superiore al prezzo dovuto.
+fortuna	Corso imprevedibile degli avvenimenti, considerato nei suoi effetti favorevoli o avversi.
+cena	Pasto consumato di sera, da soli o in compagnia.
+controllo	Verifica condotta con un procedimento preciso per accertare che qualcosa risponda allo scopo previsto.
+buongiorno	Saluto che si rivolge a qualcuno nelle ore del mattino o durante il giorno.
+tizio	Persona non identificata o di cui non interessa precisare il nome.
+sicurezza	Fiducia nelle proprie capacità che permette di affrontare una situazione con serenità.
+re	Sovrano di sesso maschile posto a capo di una monarchia.
+mandato	Incarico conferito a qualcuno perché compia determinati atti per conto di altri.
+causa	Fatto o condizione da cui ha origine un determinato effetto.
+voglia	Impulso a fare o ottenere qualcosa che si desidera.
+sesso	In biologia, insieme dei caratteri legati alle funzioni riproduttive di un organismo.
+presidente	Persona che rappresenta un ente o presiede un’assemblea e ne dirige i lavori.
+situazione	Insieme delle circostanze presenti in un determinato momento.
+omicidio	Azione con cui una persona causa la morte di un’altra.
+revisione	Esame successivo con cui si controlla un lavoro o un procedimento e si correggono eventuali errori.
+ottimo	La condizione più favorevole raggiungibile date certe circostanze.
+cura	Attenzione concreta rivolta al benessere di qualcuno o alla conservazione di qualcosa.
+jack	Connettore elettrico usato, fra l’altro, per inserire una spina nella presa di un apparecchio audio.
+scelta	Decisione con cui si preferisce una possibilità ad altre disponibili.
+prigione	Luogo destinato alla custodia di persone private della libertà personale.
+messaggio	Comunicazione inviata a un destinatario mediante parole, segnali o altri mezzi.
+gruppo	Insieme di persone o cose associate da un criterio comune.
+arrivo	Momento in cui si raggiunge la meta di uno spostamento.
+onore	Valore che una persona attribuisce alla propria integrità morale e al rispetto che ne deriva.
+verità	Corrispondenza di un’affermazione o di una rappresentazione ai fatti.
+cibo	Ciò di cui una persona o un animale si nutre.
+intenzione	Proposito che orienta un’azione verso uno scopo.
+vera	Anello che i coniugi portano come segno del matrimonio.
+camera	Ambiente interno di un’abitazione, distinto dagli altri da pareti.
+riguardo	Attenzione rispettosa con cui si tiene conto dei sentimenti o delle esigenze di qualcuno.
+chiamata	A teatro, applauso con cui il pubblico invita gli interpreti a tornare sulla scena.
+bocca	Apertura attraverso cui si assume il cibo e che nell’essere umano concorre anche alla parola.
+capire	Afferrare il significato di un’idea, di un discorso o di un fatto.
+morire	Giungere alla fine della propria vita.
+perdere	Non riuscire più a ritrovare qualcosa che si aveva a disposizione.
+lavorare	Trasformare o modellare un materiale mediante operazioni appropriate.
+passare	Attraversare un punto o una zona durante uno spostamento.
+uccidere	Provocare la morte di un essere vivente.
+lasciare	Allontanarsi dal posto in cui si era.
+diventare	Passare da una condizione a un’altra.
+aspettare	Restare in attesa finché qualcuno arrivi o qualcosa si verifichi.
+usare	Servirsi di qualcosa per raggiungere uno scopo.
+chiamare	Far sentire la propria voce per attirare l’attenzione di qualcuno.
+provare	Fare un tentativo per vedere se si riesce a ottenere un risultato.
+cambiare	Sostituire ciò che si ha o si usa con qualcosa di diverso.
+giocare	Impegnarsi per svago in un’attività libera o regolata.
+finire	Condurre un’attività fino al suo termine.
+controllare	Esaminare qualcosa per valutarne lo stato o la correttezza.
+tenere	Trattenere qualcosa con le mani, impedendo che si sposti o cada.
+rimanere	Continuare a trovarsi in un luogo dopo un dato momento.
+esserci	Essere presenti e disponibili, specialmente quando qualcuno ha bisogno di sostegno.
+continuare	Proseguire nel tempo un’attività già iniziata.
+scappare	Allontanarsi in fretta da un luogo o da una situazione.
+scoprire	Venire a sapere qualcosa che fino a quel momento era ignoto.
+comprare	Ottenere un bene o il diritto di usarlo pagando il prezzo richiesto.
+sembrare	Dare a chi osserva l’impressione di essere in un certo modo.
+smettere	Interrompere ciò che si stava facendo.
+farcela	Riuscire a superare una difficoltà o a portare a termine un’impresa.
+combattere	Prendere parte a uno scontro, anche armato.
+vincere	Prevalere sugli avversari in una gara o in una competizione.
+ottenere	Arrivare ad avere ciò a cui si mirava.
+cominciare	Compiere il primo passo di un’attività o avviare un processo.
+proteggere	Mettere al riparo qualcuno o qualcosa da un danno.
+preoccupare	Suscitare in qualcuno timore per ciò che potrebbe accadere.
+evitare	Fare in modo di non incontrare qualcosa o di sottrarsi alle sue conseguenze.
+decidere	Scegliere come agire dopo aver considerato le possibilità.
+risolvere	Trovare la risposta a un problema o il modo di superare una difficoltà.
+affrontare	Andare incontro a qualcuno per misurarsi con lui.
+accettare	Dare il proprio assenso a una proposta o a ciò che viene offerto.
+guidare	Dirigere il movimento di un veicolo o di un animale.
+mandare	Far andare qualcuno in un luogo per svolgere un compito.
+vendere	Cedere un bene o un diritto in cambio di un prezzo.
+seguire	Procedere dietro qualcuno o qualcosa lungo lo stesso percorso.
+mantenere	Provvedere con le proprie risorse alle necessità di un’altra persona.
+immaginare	Formare con la mente una scena o un’idea, anche senza un riscontro nella realtà.
+salire	Spostarsi verso un livello o una posizione più alti.
+riuscire	Portare a buon fine ciò che si tenta.
+spiegare	Nel senso materiale, distendere ciò che era piegato o raccolto su sé stesso.
+succedere	Venire dopo un fatto o una persona in una successione.
+cadere	Spostarsi verso il basso per effetto della gravità quando viene meno un sostegno.
+crederci	Riporre fiducia nella possibilità che qualcosa si realizzi.
+scendere	Spostarsi verso una quota o una posizione inferiore.
+toccare	Entrare in contatto con una superficie, un oggetto o una persona.
+rubare	Impossessarsi senza diritto di qualcosa che appartiene ad altri.
+distruggere	Ridurre qualcosa in condizioni tali che perda la propria integrità o la propria funzione.
+funzionare	Svolgere il compito per cui si è costruiti o predisposti.
+discutere	Mettere in questione un’affermazione esponendo ragioni e obiezioni.
+mentire	Affermare consapevolmente qualcosa di falso.
+sposare	Unire due persone in matrimonio attraverso il rito previsto.
+sopravvivere	Restare in vita oltre la morte di qualcuno o dopo un evento che minacciava la propria esistenza.
+preparare	Compiere le operazioni necessarie perché qualcosa sia pronto all’uso.
+raggiungere	Arrivare nel luogo o accanto alla persona verso cui ci si dirigeva.
+nascondere	Collocare o tenere qualcosa in modo che altri non possano vederlo.
+rendere	Restituire a qualcuno ciò che si era ricevuto.
+muoversi	Passare da una posizione a un’altra.
+studiare	Applicarsi con metodo a un argomento per acquisirne una conoscenza più approfondita.
+contare	Determinare quanti elementi contiene un insieme.
+respirare	Compiere gli scambi di gas necessari alla vita con l’ambiente circostante.
+permettere	Dare a qualcuno la possibilità o il consenso di compiere un’azione.
+dimostrare	Stabilire la verità di qualcosa mediante prove o argomenti.
+indovinare	Nell’accezione divinatoria, tentare di conoscere in anticipo gli eventi futuri.
+togliere	Rimuovere qualcosa dal luogo o dalla posizione in cui si trova.
+sparire	Sottrarsi alla vista o cessare di essere visibili.
+fuggire	Allontanarsi rapidamente per sottrarsi a qualcuno o a un pericolo.
+indossare	Mettere sul proprio corpo un abito o un accessorio.
+firmare	Apporre il proprio nome o segno di riconoscimento su un documento.
+superare	Portarsi al di sopra di un limite o prevalere nel confronto con qualcuno.
+muovere	Far cambiare posizione a un corpo.
+mostrare	Rendere qualcosa visibile a un’altra persona.
+impazzire	Perdere il controllo della propria ragione o del proprio comportamento.
+rompere	Spezzare o danneggiare qualcosa fino a comprometterne l’integrità o l’uso.
+ammettere	Accogliere provvisoriamente un’idea come ipotesi da cui partire.
+pulire	Rimuovere ciò che sporca una superficie, un oggetto o un ambiente.
+rischiare	Agire esponendosi alla possibilità di un esito sfavorevole.
+ricevere	Entrare in possesso di qualcosa che proviene da altri.
+fumare	Aspirare e poi espellere il fumo prodotto da tabacco o da un prodotto simile.
+organizzare	In biologia, dare a un tessuto o a un organismo una struttura differenziata in parti e funzioni.
+tagliare	Separare un materiale in parti mediante uno strumento capace di inciderlo.
+servire	In alcuni sport, mettere la palla in gioco con il colpo iniziale.
+rovinare	Danneggiare qualcosa compromettendone l’aspetto, la durata o l’uso.
+urlare	Alzare la voce con grande forza per farsi sentire o esprimere un’emozione.
+soffrire	Provare dolore fisico o afflizione.
+esplodere	Liberare energia bruscamente e con violenza.
+guadagnare	Ottenere un compenso per un lavoro o una prestazione.
+convincere	Indurre qualcuno, attraverso ragioni o prove, ad accettare un giudizio.
+condividere	Rendere qualcosa comune a sé e ad altri.
+colpire	Portare un urto o un colpo contro qualcuno o qualcosa.
+partecipare	Prendere parte a un’attività o contribuire a un’impresa comune.
+fingere	Presentare come reale qualcosa che si sa essere inventato.
+battere	Prevalere su un avversario in una gara o in un confronto.
+resistere	Sopportare una pressione o una difficoltà senza cedere.
+prendersi	Nell’uso reciproco e familiare, venire a contrasto o litigare.
+litigare	Entrare in una controversia o in un contrasto con un’altra persona.
+cucinare	Preparare gli alimenti per farne pietanze, spesso mediante la cottura.
+ritornare	Raggiungere di nuovo un luogo che si era lasciato.
+preoccuparsi	Avvertire inquietudine per una situazione o per il suo possibile esito.
+presentare	Far conoscere fra loro persone che si incontrano per la prima volta.
+accadere	Verificarsi, anche in modo imprevisto.
+lottare	Affrontare un avversario secondo le regole della lotta sportiva.
+aggiungere	Unire un nuovo elemento a ciò che è già presente.
+arrestare	Fermare o interrompere un movimento o un’azione in corso.
+solo	Privo della compagnia o della presenza di altre persone.
+mia	Indica una singola cosa di genere femminile che appartiene a chi parla o lo riguarda.
+fatto	Portato a termine o già realizzato.
+più	Nel superlativo relativo indica il grado massimo rispetto agli elementi messi a confronto.
+tua	Indica una singola cosa di genere femminile che appartiene alla persona a cui ci si rivolge.
+niente	Davanti a un nome, esclude che vi sia alcun elemento di quel tipo.
+altro	Distinto dall’elemento già indicato o preso come riferimento.
+proprio	Autentico, corrispondente alla natura effettiva di ciò che si considera.
+certo	Che si può accettare senza un dubbio ragionevole.
+quanto	In una domanda, chiede di indicare il numero o la misura di qualcosa.
+visto	Già percepito o riconosciuto con gli occhi.
+qualcuno	Indica una quantità indeterminata e di solito piccola, anche una sola unità.
+ogni	Si riferisce singolarmente a ciascun elemento di un insieme senza escluderne alcuno.
+troppo	Che supera nella quantità o nell’intensità la misura ritenuta opportuna.
+nuovo	Che si presenta per la prima volta all’esperienza di qualcuno.
+tanto	Numeroso o presente in quantità considerevole.
+giusto	Che agisce secondo equità e riconosce a ciascuno ciò che gli spetta.
+tipo	Usato come modello rappresentativo di una categoria.
+grande	Di dimensioni superiori a quelle consuete per oggetti o esseri dello stesso tipo.
+sicuro	Che non espone a un pericolo prevedibile.
+trovato	Detto di un pretesto, escogitato per giustificare qualcosa.
+nostra	Esprime il legame fra chi parla, il suo gruppo e un singolo elemento di genere femminile.
+sentito	Percepito mediante l’udito.
+morto	Detto di un organismo le cui funzioni vitali sono cessate definitivamente.
+pronto	Già nelle condizioni necessarie per agire o per essere usato.
+dovuto	Che deve essere corrisposto a chi ne ha diritto.
+fino	Di spessore ridotto rispetto a quanto è abituale.
+fine	Di aspetto armonioso e delicato.
+ucciso	Privato della vita per l’azione di qualcuno.
+andato	Nell’uso familiare, ormai sciupato o inutilizzabile.
+primo	Che occupa la posizione iniziale in un ordine o in una successione.
+felice	Che prova soddisfazione e gioia per ciò che ha raggiunto.
+quale	In una domanda, invita a precisare l’identità o le caratteristiche di qualcosa fra più possibilità.
+nostri	Esprime un legame con chi parla e il suo gruppo, riferendosi a più elementi di genere maschile.
+importante	Che ha un peso o un valore rilevante rispetto a ciò di cui si parla.
+perso	In senso figurato, così disorientato da non riuscire a seguire ciò che accade.
+parlato	Detto di un film che fa udire le voci e i dialoghi dei personaggi.
+possibile	Che ha le condizioni necessarie per verificarsi o essere realizzato.
+indietro	In posizione opposta rispetto alla direzione di avanzamento.
+piccolo	Di dimensioni inferiori a quelle consuete nel proprio genere.
+difficile	Che per essere compreso o realizzato richiede impegno o abilità.
+serio	Poco incline allo scherzo quando affronta una questione.
+qualsiasi	Indica un elemento che si può scegliere senza preferenza fra quelli della stessa categoria.
+forte	Che è capace di sopportare uno sforzo considerevole.
+strano	Che nei modi o nell’aspetto si discosta da ciò che è abituale.
+bravo	Che svolge bene una particolare attività.
+divertente	Che procura svago, suscita il riso o mette di buon umore.
+unico	Che costituisce il solo esemplare del suo genere.
+esatto	Che corrisponde con precisione ai dati o ai fatti.
+perfetto	Completo nel suo genere e privo di difetti riconoscibili.
+entrambi	Che comprende i due elementi di una coppia senza escluderne nessuno.
+ultimo	Che viene dopo tutti gli altri elementi della serie.
+vivo	Detto di un organismo in cui sono attive le funzioni vitali.
+provato	Visibilmente affaticato da uno sforzo o da una sofferenza.
+nostre	Esprime un legame con chi parla e il suo gruppo, riferendosi a più elementi di genere femminile.
+arrivato	Detto di chi ha ormai raggiunto il successo o la posizione a cui aspirava.
+voluto	Che risponde a un’intenzione o a un desiderio preciso.
+scoperto	Privo di ciò che normalmente lo ricopre o lo ripara.
+buono	Conforme a ciò che si ritiene moralmente positivo.
+stupido	Detto di un comportamento o di un giudizio che mostra scarsa comprensione.
+qualunque	Che può essere preso senza distinzione fra altri elementi dello stesso insieme.
+giovane	Che si trova ancora nella fase iniziale della vita adulta o della crescita.
+gran	Forma abbreviata di «grande», usata davanti a determinati nomi.
+alto	Che si estende notevolmente in direzione verticale.
+futuro	Che appartiene a un tempo successivo al presente.
+semplice	Facile da capire o da realizzare perché privo di complicazioni.
+chiaro	Detto di un colore che riflette molta luce e si avvicina al bianco.
+permesso	Che si può fare secondo le regole o le consuetudini vigenti.
+natale	Legato al luogo o al tempo della nascita di qualcuno.
+fondo	Che si estende molto al di sotto della superficie o del bordo.
+prossimo	Vicino al punto considerato, nello spazio o nel tempo.
+saputo	Detto con disapprovazione di chi dà a vedere di sapere tutto.
+fermo	Che mantiene la propria posizione senza spostarsi.
+libero	Che può disporre di sé senza essere trattenuto in prigionia o in schiavitù.
+segreto	Che viene tenuto nascosto o è noto soltanto a poche persone.
+veloce	Capace di percorrere una distanza in poco tempo.
+generale	Che riguarda un insieme nel suo complesso.
+gentile	Che usa modi cortesi e rispettosi nei rapporti con gli altri.
+medico	Relativo alla disciplina che studia la salute e le malattie.
+usato	Che è già stato adoperato da qualcuno.
+caro	Che suscita affetto ed è particolarmente prezioso per qualcuno.
+diverso	Che si distingue da ciò con cui viene confrontato per una o più caratteristiche.
+sparato	Detto di un colpo, esploso da un’arma da fuoco.
+chiuso	Delimitato tutt’intorno da un elemento che lo separa dall’esterno.
+terribile	Tale da suscitare una paura intensa.
+attento	Che mantiene la concentrazione su ciò che osserva o compie.
+grosso	Che ha dimensioni o volume superiori alla norma.
+interessante	Che desta curiosità e invita ad approfondire.
+diritto	Che segue una linea retta senza deviazioni.
+nero	Del colore che, nella percezione visiva, corrisponde alla massima oscurità.
+vestito	Che porta degli abiti sul corpo.
+vinto	Ottenuto come premio o risultato di una vittoria.
+tranquillo	Che si trova in una condizione di calma interiore.
+santo	Che è ritenuto degno di venerazione religiosa.
+pubblico	Che riguarda la collettività o le istituzioni che la rappresentano.
+perbene	Nel modo appropriato, con la cura che il compito richiede.
+essenzialmente	Se si considera ciò che conta davvero in una questione.
+relativamente	In rapporto a un termine di confronto o a un aspetto specifico.
+spontaneamente	Di propria iniziativa o senza essersi preparati in precedenza.
+intensamente	Con un grado elevato di forza, concentrazione o partecipazione.
+casualmente	Per effetto del caso, senza un disegno prestabilito.
+pesantemente	Con un peso notevole o, in senso figurato, con effetti gravosi.
+indubbiamente	Con una certezza che non lascia spazio a dubbi.
+ipoteticamente	Assumendo qualcosa come ipotesi da esaminare.
+oltreoceano	Dall’altra parte dell’oceano. Dall’Europa si usa spesso con riferimento alle Americhe.
+solennemente	Con il tono o i gesti formali riservati alle occasioni importanti.
+adeguatamente	In misura e con mezzi adatti alle circostanze.
+parzialmente	Limitatamente a una parte dell’insieme.
+cortesemente	Con modi rispettosi e premurosi verso l’interlocutore.
+moralmente	Secondo criteri che riguardano il bene e il male nell’agire.
+successivamente	In una fase che viene dopo quella appena considerata.
+giustamente	In modo conforme a giustizia, o con una ragione fondata.
+formalmente	Nel rispetto delle forme prescritte o considerando l’aspetto esteriore di un atto.
+infinitamente	Senza un limite riconoscibile o, per enfasi, in misura straordinaria.
+precedentemente	In un momento anteriore a quello di cui si parla.
+teoricamente	Secondo un modello o un ragionamento considerato prima della verifica pratica.
+umilmente	Con la disposizione di chi riconosce i propri limiti e non si mette in mostra.
+appositamente	Proprio per lo scopo indicato.
+gradualmente	Per gradi, attraverso una successione di piccoli cambiamenti.
+magicamente	Come per effetto di una magia, anche solo nell’impressione di chi osserva.
+espressamente	Con parole o atti che rendono esplicita l’intenzione.
+preferibilmente	Con preferenza per una possibilità rispetto alle altre.
+approssimativamente	Con un’indicazione vicina al valore reale, ma priva di precisione esatta.
+enormemente	In una misura molto superiore a quella abituale.
+manualmente	Con il lavoro delle mani.
+sufficientemente	Nella misura minima necessaria per raggiungere lo scopo.
+unicamente	Con esclusione delle alternative, oppure in maniera del tutto particolare.
+idem	Segnala che per l’elemento successivo vale la stessa cosa già detta.
+severamente	Con rigore nel giudicare o nel far rispettare una regola.
+inevitabilmente	In un modo che le circostanze non consentono di evitare.
+possibilmente	Se le condizioni lo consentono.
+pericolosamente	Esponendo qualcuno o qualcosa alla possibilità di un danno.
+urgentemente	Con la necessità di intervenire senza indugio.
+violentemente	Con forza brusca e impetuosa.
+occasionalmente	Di tanto in tanto, in relazione a singole circostanze.
+silenziosamente	Senza produrre rumori percepibili o senza dire parola.
+misteriosamente	Senza che si riesca a spiegare come o perché accada qualcosa.
+esplicitamente	Con parole o segni che dichiarano senza sottintesi ciò che si intende.
+eccessivamente	Oltre la misura ritenuta conveniente.
+spudoratamente	Senza mostrare vergogna o ritegno.
+inaspettatamente	Senza che chi assiste si fosse preparato all’evento.
+tragicamente	Con conseguenze dolorose o disastrose.
+immensamente	In una misura così grande da apparire difficilmente valutabile.
+notevolmente	In una misura abbastanza rilevante da essere osservata.
+economicamente	Considerando le risorse, gli scambi o i criteri propri dell’economia.
+eternamente	Per un tempo concepito come privo di fine.
+palesemente	In modo così manifesto da essere facile da riconoscere.
+brevemente	Per una durata ridotta.
+pacificamente	Senza ricorrere alla violenza o alimentare un conflitto.
+professionalmente	Con la competenza o secondo le condizioni proprie di chi esercita un mestiere.
+prestissimo	In musica, indica un’esecuzione di eccezionale rapidità.
+caldamente	Con viva partecipazione o con particolare insistenza.
+splendidamente	Con una riuscita o una bellezza fuori dal comune.
+furtivamente	Cercando di non farsi notare.
+miseramente	In condizioni di povertà o con un esito desolante.
+miracolosamente	In un modo talmente inatteso da far pensare a un miracolo.
+saggiamente	Con la prudenza e il discernimento di chi valuta le conseguenze.
+contrariamente	In opposizione a ciò che si pensava, si diceva o ci si attendeva.
+doppiamente	Per due ragioni o in misura doppia.
+perlopiù	Nella maggior parte dei casi.
+educatamente	Con modi che mostrano buona educazione.
+generosamente	Con disponibilità a dare o ad aiutare anche oltre il necessario.
+involontariamente	Senza che chi agisce abbia voluto l’effetto prodotto.
+coraggiosamente	Affrontando una difficoltà nonostante la paura o il rischio.
+chirurgicamente	Mediante un intervento chirurgico o, in senso figurato, con grande precisione.
+momentaneamente	Per ora, limitatamente a un breve intervallo.
+erroneamente	A causa di una valutazione o di un’operazione sbagliata.
+privatamente	A titolo personale oppure senza rendere la cosa pubblica.
+testualmente	Riproducendo le parole di uno scritto o di un discorso nella loro formulazione.
+consapevolmente	Sapendo ciò che si sta facendo e comprendendone il significato.
+simultaneamente	Nel medesimo istante o nello stesso intervallo.
+attivamente	Prendendo parte in prima persona a ciò che si svolge.
+permanentemente	In modo stabile e destinato a durare.
+orribilmente	Con un effetto che suscita orrore o forte ripugnanza.
+ufficiosamente	Attraverso una comunicazione attendibile che non ha ancora valore ufficiale.
+drasticamente	Con una decisione netta che modifica profondamente la situazione.
+insolitamente	In una maniera che si incontra di rado.
+radicalmente	Intervenendo alla radice di qualcosa o cambiandolo nei suoi aspetti fondamentali.
+equamente	Con una ripartizione o un giudizio che tiene conto di ciò che spetta a ciascuno.
+indirettamente	Per una via intermedia o tramite gli effetti di qualcos’altro.
+lucidamente	Con pensiero chiaro e capacità di distinguere i fatti.
+serenamente	Senza turbamento o agitazione interiore.
+giammai	In nessun momento, con valore enfatico o letterario.
+selvaggiamente	Con impeto incontrollato o privo di moderazione.
+pazientemente	Sopportando attese o difficoltà senza lasciarsi prendere dall’impazienza.
+piacevolmente	In modo da suscitare una sensazione gradevole.
+spaventosamente	In modo da incutere paura o, per enfasi, in misura eccezionale.
+discretamente	Con misura e con riguardo per ciò che è opportuno dire o fare.
+cordialmente	Con disponibilità amichevole e sincera.
+razionalmente	Seguendo un ragionamento e valutando le relazioni fra i fatti.
+rispettosamente	Mostrando considerazione per la persona o la cosa a cui ci si rivolge.
+inavvertitamente	Senza accorgersene, spesso per distrazione.
+schifosamente	In modo da provocare un forte disgusto, anche in senso figurato.
+istantaneamente	Senza un intervallo di tempo apprezzabile.
+esageratamente	Portando una quantità, un giudizio o una reazione oltre il giusto limite.
+rigorosamente	Attenendosi con precisione a un metodo, a una regola o a un criterio.
+laddove	Nel luogo in cui si verifica ciò che segue.
+dolorosamente	Con sofferenza fisica o con profondo dispiacere.
+pazzamente	In modo smisurato, al di là di quanto appare ragionevole.
+quotidianamente	Con frequenza giornaliera.
+singolarmente	Prendendo in considerazione un solo elemento per volta.
+positivamente	In modo favorevole o con un esito apprezzato.
+notoriamente	Secondo quanto è già conosciuto da molti.
+prematuramente	Prima che sia trascorso il tempo necessario o consueto.
+eccezionalmente	In circostanze che si discostano dalla regola o con un risultato fuori dal comune.
+modestamente	Senza attribuire eccessiva importanza ai propri meriti.
+biologicamente	Considerando i processi e le proprietà degli organismi viventi.
+intimamente	Nella parte più profonda dei sentimenti o della vita personale.
+anonimamente	Senza rendere nota l’identità dell’autore o di chi agisce.
+spiritualmente	Per quanto riguarda la vita interiore, religiosa o intellettuale.
+artificialmente	Con un intervento umano che produce o modifica ciò che avviene.
+negativamente	In modo sfavorevole o con una risposta che esprime rifiuto.
+donde	Da quale luogo o da quale fonte provenga qualcosa.
+divinamente	In un modo che, per eccellenza o bellezza, richiama ciò che si attribuisce al divino.
