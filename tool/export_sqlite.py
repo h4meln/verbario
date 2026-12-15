@@ -29,6 +29,11 @@ def main():
             CREATE VIRTUAL TABLE ricerca USING fts5(lemma,definizione,indizio,
                 tokenize='unicode61 remove_diacritics 2');
             CREATE TABLE attribuzione(risorsa TEXT PRIMARY KEY, testo TEXT NOT NULL);
+            CREATE TABLE lettura_crusca(lemma TEXT PRIMARY KEY REFERENCES voce(lemma),
+                pagina INTEGER NOT NULL, foglio_pdf INTEGER NOT NULL, lettura TEXT NOT NULL, ritaglio_png BLOB NOT NULL);
+            CREATE TABLE confronto_tommaseo(lemma TEXT NOT NULL REFERENCES voce(lemma),
+                articolo INTEGER NOT NULL, parole_json TEXT NOT NULL, PRIMARY KEY(lemma,articolo));
+            CREATE TABLE estratto_tommaseo(articolo INTEGER PRIMARY KEY, testo TEXT NOT NULL);
             CREATE TABLE altra_accezione_wikizionario(lemma TEXT NOT NULL REFERENCES voce(lemma),
                 categoria TEXT NOT NULL, definizione TEXT NOT NULL, PRIMARY KEY(lemma,definizione));
         """)
@@ -52,6 +57,22 @@ def main():
                     ),
                 )
                 db.execute("INSERT INTO ricerca VALUES(?,?,?)", (r["w"], r["d"], clue))
+                if cr := r.get("cr"):
+                    image = ROOT / "assets/crusca" / (r["w"] + ".png")
+                    db.execute(
+                        "INSERT INTO lettura_crusca VALUES(?,?,?,?,?)",
+                        (r["w"], cr["p"], cr["n"], cr["d"], image.read_bytes()),
+                    )
+                for number, terms, *excerpt in r.get("tom", []):
+                    db.execute(
+                        "INSERT INTO confronto_tommaseo VALUES(?,?,?)",
+                        (r["w"], number, json.dumps(terms, ensure_ascii=False)),
+                    )
+                    if excerpt:
+                        db.execute(
+                            "INSERT OR IGNORE INTO estratto_tommaseo VALUES(?,?)",
+                            (number, excerpt[0]),
+                        )
                 for other in r.get("alt", []):
                     db.execute(
                         "INSERT INTO altra_accezione_wikizionario VALUES(?,?,?)",
@@ -88,7 +109,21 @@ def main():
                 "Lemmi e accezioni MultiWordNet, Fondazione Bruno Kessler (CC BY 3.0). Glosse inglesi di Princeton WordNet 3.0, traduzioni con OPUS-MT.",
             ),
         )
+        db.execute(
+            "INSERT INTO attribuzione VALUES(?,?)",
+            (
+                "Niccolò Tommaseo",
+                "Dizionario dei sinonimi della lingua italiana, Napoli, Pesole, 1892. Opera di pubblico dominio, copia della Robarts Library, University of Toronto, digitalizzata su Internet Archive. Gruppi di lemmi dagli articoli numerati. https://archive.org/details/dizionariodeisi00tomm",
+            ),
+        )
         db.execute("INSERT INTO ricerca(ricerca) VALUES('optimize')")
+        db.execute(
+            "INSERT INTO attribuzione VALUES(?,?)",
+            (
+                "Accademici della Crusca",
+                "Vocabolario, prima impressione, Venezia, Giovanni Alberti, 1612. Pubblico dominio. Facsimile della Biblioteca Nazionale Centrale di Roma, digitalizzato da Google. Letture moderne di Verbario. https://archive.org/details/bub_gb_87RCOgpN-MUC",
+            ),
+        )
         assert db.execute("PRAGMA integrity_check").fetchone()[0] == "ok"
         assert not db.execute("PRAGMA foreign_key_check").fetchall()
     db.close()

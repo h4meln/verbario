@@ -170,7 +170,10 @@ class _LibraryState extends State<Library> {
                                   : Icons.bookmark_border,
                               color: colors(c).primary,
                             ),
-                            onTap: () => openPage(c, Detail(j: j, word: word)),
+                            onTap: () {
+                              FocusScope.of(c).unfocus();
+                              openPage(c, Detail(j: j, word: word));
+                            },
                           );
                         },
                       ),
@@ -332,6 +335,132 @@ class Detail extends StatelessWidget {
                             ),
                             child: const Text(
                               'MultiWordNet · Fondazione Bruno Kessler',
+                            ),
+                          ),
+                        ],
+                      ),
+                    if (e.crusca case final cr?)
+                      ExpansionTile(
+                        tilePadding: EdgeInsets.zero,
+                        title: const Text('Nella Crusca del 1612'),
+                        expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Text(
+                            'Lettura in italiano corrente · p. ${cr['p']}',
+                            style: smallCaps(ctx),
+                          ),
+                          const SizedBox(height: 8),
+                          Text(
+                            cr['d'],
+                            style: const TextStyle(fontSize: 17, height: 1.45),
+                          ),
+                          const SizedBox(height: 14),
+                          Image.asset(
+                            'assets/crusca/$word.png',
+                            fit: BoxFit.contain,
+                            semanticLabel:
+                                'Facsimile della voce $word nella prima Crusca',
+                          ),
+                          Wrap(
+                            alignment: WrapAlignment.spaceBetween,
+                            children: [
+                              TextButton.icon(
+                                icon: const Icon(Icons.zoom_in),
+                                label: const Text('Ingrandisci'),
+                                onPressed: () => showDialog<void>(
+                                  context: ctx,
+                                  builder: (context) => Dialog.fullscreen(
+                                    child: Scaffold(
+                                      appBar: AppBar(
+                                        title: Text(titleCase(word)),
+                                        leading: IconButton(
+                                          tooltip: 'Chiudi',
+                                          icon: const Icon(Icons.close),
+                                          onPressed: () =>
+                                              Navigator.pop(context),
+                                        ),
+                                      ),
+                                      body: SafeArea(
+                                        child: SizedBox.expand(
+                                          child: InteractiveViewer(
+                                            maxScale: 6,
+                                            child: Image.asset(
+                                              'assets/crusca/$word.png',
+                                              fit: BoxFit.contain,
+                                              semanticLabel:
+                                                  'Facsimile di pagina ${cr['p']}',
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              TextButton(
+                                onPressed: () => external(
+                                  ctx,
+                                  Uri.https(
+                                    'archive.org',
+                                    '/details/bub_gb_87RCOgpN-MUC/page/n${(cr['n'] as int) - 1}/mode/1up',
+                                  ),
+                                ),
+                                child: const Text('Sfoglia il volume'),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    if (e.historical.isNotEmpty)
+                      ExpansionTile(
+                        tilePadding: EdgeInsets.zero,
+                        title: const Text('Nel Tommaseo del 1892'),
+                        children: [
+                          for (final (number, terms, excerpt)
+                              in e.historical) ...[
+                            ListTile(
+                              contentPadding: EdgeInsets.zero,
+                              title: Text(terms.map(titleCase).join(' · ')),
+                              subtitle: Text(
+                                'Parole messe a confronto nell’articolo $number',
+                              ),
+                            ),
+                            if (excerpt != null)
+                              Padding(
+                                padding: const EdgeInsets.only(
+                                  top: 4,
+                                  bottom: 14,
+                                ),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      '«$excerpt»',
+                                      style: const TextStyle(
+                                        fontSize: 17,
+                                        height: 1.45,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 4),
+                                    Text(
+                                      'Trascrizione storica · articolo $number',
+                                      style: Theme.of(ctx).textTheme.bodySmall,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                          ],
+                          TextButton(
+                            onPressed: () => external(
+                              ctx,
+                              Uri.https(
+                                'archive.org',
+                                '/details/dizionariodeisi00tomm/mode/2up',
+                                {'q': word},
+                              ),
+                            ),
+                            child: const Text(
+                              'Sfoglia il Dizionario dei sinonimi',
                             ),
                           ),
                         ],

@@ -55,11 +55,21 @@ class Entry {
           (item['p'] as String, item['d'] as String),
       ],
       wordnet = data['wn'] as Map<String, dynamic>?,
+      crusca = data['cr'] as Map<String, dynamic>?,
+      historical = [
+        for (final item in data['tom'] ?? [])
+          (
+            item[0] as int,
+            List<String>.from(item[1]),
+            item.length > 2 ? item[2] as String : null,
+          ),
+      ],
       ipa = data['ipa'];
   final String word, pos, meaning, source, clue;
   final String? example, ipa, etymology, wiki;
-  final Map<String, dynamic>? wordnet;
+  final Map<String, dynamic>? wordnet, crusca;
   final List<(String, String)> otherSenses;
+  final List<(int, List<String>, String?)> historical;
 }
 
 class Lexicon {

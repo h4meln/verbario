@@ -36,6 +36,11 @@ def main():
     )
     apk = ROOT / "build/app/outputs/flutter-apk/app-release.apk"
     with ZipFile(apk) as native:
+        for word in manifest["facsimiles"]:
+            relative = "assets/crusca/" + word + ".png"
+            original = (ROOT / relative).read_bytes()
+            assert native.read("assets/flutter_assets/" + relative) == original
+            assert (WEB / "assets" / relative).read_bytes() == original
         for path in LEX.glob("*.json"):
             original = path.read_bytes()
             assert (
@@ -65,6 +70,22 @@ def main():
         [sys.executable, str(ROOT / "tool/export_sqlite.py"), str(dbfile)], check=True
     )
     with sqlite3.connect(dbfile) as db:
+        assert (
+            db.execute("SELECT COUNT(*) FROM estratto_tommaseo").fetchone()[0]
+            == manifest["sources"]["tommaseoPassi"]
+        )
+        assert (
+            db.execute("SELECT COUNT(*) FROM lettura_crusca").fetchone()[0]
+            == manifest["sources"]["crusca"]
+            > 0
+        )
+        assert (
+            db.execute(
+                "SELECT COUNT(DISTINCT lemma) FROM confronto_tommaseo"
+            ).fetchone()[0]
+            == manifest["sources"]["tommaseo"]
+            > 0
+        )
         assert db.execute("SELECT COUNT(*) FROM voce").fetchone()[0] == len(words)
         assert (
             db.execute("SELECT COUNT(*) FROM accezione_wordnet").fetchone()[0]

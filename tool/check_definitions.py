@@ -2,10 +2,12 @@
 
 import argparse
 import csv
+import gzip
 import hashlib
 import json
 import re
 import time
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
@@ -32,8 +34,17 @@ def signature(row, source):
     return hashlib.sha256("\n".join((row["w"], row["d"], source)).encode()).hexdigest()
 
 
-def select(rows, audit, threshold):
-    ranked = sorted(rows.items(), key=lambda item: (-audit[item[0]]["e"], item[1]["w"]))
+def select(rows, audit, threshold, reverse=None):
+    priority = {"redazione-rivista": 0, "redazione-strutturata": 1}
+
+    def rank(item):
+        key, row = item
+        score = audit[key]["e"]
+        if reverse is not None:
+            score = min(score, reverse[key]["e"])
+        return priority.get(row.get("method"), 2), -score, row["w"]
+
+    ranked = sorted(rows.items(), key=rank)
     used_words, used_texts, selected = set(), set(), []
     for key, row in ranked:
         score = audit[key]
@@ -47,6 +58,35 @@ def select(rows, audit, threshold):
     return selected
 
 
+def italian_forms(refs):
+    forms = set(refs) | {
+        line.split()[0].casefold()
+        for line in (CACHE / "frequency.txt").read_text(encoding="utf-8").splitlines()
+    }
+    with gzip.open(CACHE / "itwiktionary.jsonl.gz", "rt", encoding="utf-8") as file:
+        for line in file:
+            entry = json.loads(line)
+            if entry.get("lang_code") == "it":
+                forms.add(entry["word"].casefold())
+    return forms
+
+
+@lru_cache(maxsize=180000)
+def lexical_tokens(text):
+    return frozenset(re.findall(r"[^\W\d_]{5,}", text.casefold()))
+
+
+def compare(pairs, tokenizer, session, inputs):
+    enc = tokenizer.encode_batch(pairs)
+    vector = {
+        k: np.asarray([getattr(s, a) for s in enc], dtype=np.int64)
+        for k, a in inputs.items()
+    }
+    logits = session.run(None, vector)[0]
+    scores = np.exp(logits - logits.max(axis=1, keepdims=True))
+    return scores / scores.sum(axis=1, keepdims=True)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("drafts", type=Path, nargs="+")
@@ -56,6 +96,11 @@ def main():
     parser.add_argument("--publish", type=Path)
     parser.add_argument("--audit", type=Path, default=CACHE / "quality.jsonl")
     parser.add_argument("--prior-audit", type=Path)
+    parser.add_argument(
+        "--reverse-audit",
+        type=Path,
+        help="Also require the adaptation to support the original sense.",
+    )
     parser.add_argument(
         "--editorial",
         action="store_true",
@@ -68,6 +113,7 @@ def main():
     exclude.update({"bastardo", "testa", "capo", "tesoro", "gente"})
     overrides = {}
     if args.editorial:
+        forms = italian_forms(refs)
         with (ROOT / "data/revisioni-verbario.tsv").open(encoding="utf-8") as file:
             overrides = {
                 r["lemma"]: dict(
@@ -95,6 +141,11 @@ def main():
     inputs = {i.name: attrs[i.name] for i in session.get_inputs()}
     report = args.audit
     audit = {r["hash"]: r for r in jsonlines(report)}
+    reverse = (
+        {r["hash"]: r for r in jsonlines(args.reverse_audit)}
+        if args.reverse_audit
+        else {}
+    )
     with report.open("a", encoding="utf-8") as log:
         while True:
             if args.prior_audit:
@@ -105,10 +156,14 @@ def main():
                 for r in jsonlines(path):
                     w = r["w"]
                     if args.editorial and w in refs:
-                        r = polished(overrides.get(w, r), refs[w]["p"])
+                        r = polished(overrides.get(w, r), refs[w]["p"], refs[w]["d"])
                     if r is None:
                         continue
                     d = r["d"]
+                    if args.editorial and w in refs and lexical_tokens(d).difference(
+                        forms, lexical_tokens(refs[w]["d"])
+                    ):
+                        continue
                     if (
                         w not in refs
                         or w in exclude
@@ -126,14 +181,7 @@ def main():
             for i in range(0, len(unseen), 24):
                 keys = unseen[i : i + 24]
                 pairs = [(refs[rows[key]["w"]]["d"], rows[key]["d"]) for key in keys]
-                enc = tokenizer.encode_batch(pairs)
-                vector = {
-                    k: np.asarray([getattr(s, a) for s in enc], dtype=np.int64)
-                    for k, a in inputs.items()
-                }
-                logits = session.run(None, vector)[0]
-                scores = np.exp(logits - logits.max(axis=1, keepdims=True))
-                scores /= scores.sum(axis=1, keepdims=True)
+                scores = compare(pairs, tokenizer, session, inputs)
                 for key, (source, text), (entail, _, contra) in zip(
                     keys, pairs, scores
                 ):
@@ -148,7 +196,45 @@ def main():
                     audit[key] = rec
                     log.write(json.dumps(rec, separators=(",", ":")) + "\n")
                 log.flush()
-            accepted = select(rows, audit, args.min_entailment)
+            eligible = rows
+            if args.reverse_audit:
+                eligible = {
+                    k: row
+                    for k, row in rows.items()
+                    if audit[k]["e"] >= args.min_entailment
+                    and audit[k]["c"] < 0.15
+                    and audit[k]["facts"]
+                }
+                pending = sorted(
+                    (k for k in eligible if k not in reverse),
+                    key=lambda k: len(refs[rows[k]["w"]]["d"]) + len(rows[k]["d"]),
+                )
+                with args.reverse_audit.open("a", encoding="utf-8") as file:
+                    for start in range(0, len(pending), 24):
+                        keys = pending[start : start + 24]
+                        pairs = [(rows[k]["d"], refs[rows[k]["w"]]["d"]) for k in keys]
+                        for k, (entail, _, contra) in zip(
+                            keys, compare(pairs, tokenizer, session, inputs)
+                        ):
+                            rec = dict(
+                                hash=k,
+                                e=round(float(entail), 4),
+                                c=round(float(contra), 4),
+                            )
+                            reverse[k] = rec
+                            file.write(json.dumps(rec, separators=(",", ":")) + "\n")
+                        file.flush()
+                eligible = {
+                    k: row
+                    for k, row in eligible.items()
+                    if reverse[k]["e"] >= 0.50 and reverse[k]["c"] < 0.15
+                }
+            accepted = select(
+                eligible,
+                audit,
+                args.min_entailment,
+                reverse if args.reverse_audit else None,
+            )
             print(
                 len(rows),
                 "proposte esaminate,",

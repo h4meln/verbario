@@ -238,6 +238,37 @@ class _SettingsState extends State<Settings> {
                           ),
                         ),
                         ListTile(
+                          title: const Text(
+                            'Vocabolario degli Accademici della Crusca',
+                          ),
+                          subtitle: Text(
+                            '${grouped(j.lex.counts['crusca'] ?? 0)} voci in facsimile · Venezia, 1612 · Pubblico dominio',
+                          ),
+                          trailing: const Icon(Icons.north_east),
+                          onTap: () => external(
+                            ctx,
+                            Uri.parse(
+                              'https://archive.org/details/bub_gb_87RCOgpN-MUC',
+                            ),
+                          ),
+                        ),
+                        ListTile(
+                          title: const Text(
+                            'Tommaseo · Dizionario dei sinonimi',
+                          ),
+                          subtitle: Text(
+                            'Confronti storici per ${grouped(j.lex.counts['tommaseo'] ?? 0)} lemmi · Napoli, 1892 · Pubblico dominio',
+                          ),
+                          trailing: const Icon(Icons.north_east),
+                          onTap: () => external(
+                            ctx,
+                            Uri.https(
+                              'archive.org',
+                              '/details/dizionariodeisi00tomm',
+                            ),
+                          ),
+                        ),
+                        ListTile(
                           title: const Text('MultiWordNet · FBK · CC BY 3.0'),
                           trailing: const Icon(Icons.north_east),
                           onTap: () => external(

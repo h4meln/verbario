@@ -141,6 +141,17 @@ def main():
             if r["w"] in words:
                 words[r["w"]]["wn"] = {k: r[k] for k in ("id", "d", "en", "syn")}
     generated = ROOT / "data/verbario-it.jsonl"
+    historical = ROOT / "data/tommaseo.tsv"
+    if historical.exists():
+        with historical.open(encoding="utf-8") as file:
+            for record in csv.DictReader(file, delimiter="\t"):
+                terms = record["parole"].split(", ")
+                group = [int(record["articolo"]), terms]
+                if record.get("estratto"):
+                    group.append(record["estratto"])
+                for term in terms:
+                    if term in words:
+                        words[term].setdefault("tom", []).append(group)
     if generated.exists():
         for line in generated.read_text(encoding="utf-8").splitlines():
             row = json.loads(line)
@@ -163,6 +174,13 @@ def main():
                 s="editorial",
             )
             editorial.append(word)
+    with (ROOT / "data/crusca.tsv").open(encoding="utf-8") as file:
+        for row in csv.DictReader(file, delimiter="\t"):
+            words[row["lemma"]]["cr"] = {
+                "p": int(row["pagina"]),
+                "n": int(row["foglio"]),
+                "d": row["lettura"],
+            }
     # Select across the alphabet; stable even when the dump is ordered by creation date.
     frequency_file = cache / "frequency.txt"
     frequency = (
@@ -180,6 +198,8 @@ def main():
         key=lambda r: (
             r["s"] == "wiki",
             "wn" not in r,
+            "tom" not in r,
+            "cr" not in r,
             frequency.get(r["w"], 99999),
             hashlib.sha256(r["w"].encode()).digest(),
         ),
@@ -217,6 +237,12 @@ def main():
         s: sum(r["s"] == s for r in rows) for s in ("wiki", "generated", "editorial")
     }
     counts["wordnet"] = sum("wn" in r for r in rows)
+    counts["tommaseo"] = sum("tom" in r for r in rows)
+    counts["tommaseoPassi"] = len(
+        {g[0] for r in rows for g in r.get("tom", []) if len(g) > 2}
+    )
+    facsimiles = [r["w"] for r in rows if "cr" in r]
+    counts["crusca"] = len(facsimiles)
     counts["alt"] = sum(len(r.get("alt", [])) for r in rows)
     dump(
         OUT / "manifest.json",
@@ -224,11 +250,12 @@ def main():
             "total": len(rows),
             "sources": counts,
             "shard": SHARD,
+            "facsimiles": facsimiles,
             "sourceSha256": hashlib.file_digest(
                 args.source.open("rb"), "sha256"
             ).hexdigest(),
             "source": "https://kaikki.org/itwiktionary/rawdata.html",
-            "license": "CC BY-SA 4.0",
+            "sourceLicense": "CC BY-SA 4.0",
         },
     )
     print(len(rows), counts, "daily", len(eligible) + len(starters))

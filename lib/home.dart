@@ -302,15 +302,28 @@ class CalendarLeaf extends StatelessWidget {
               color: ink,
               child: Stack(
                 children: [
-                  Positioned(
-                    right: -5,
-                    bottom: -2,
-                    width: 134,
-                    height: 123,
-                    child: ExcludeSemantics(
-                      child: CustomPaint(
-                        painter: Sprig(cream.withValues(alpha: .52)),
-                      ),
+                  Positioned.fill(
+                    child: LayoutBuilder(
+                      builder: (ctx, bounds) {
+                        final textScale =
+                            MediaQuery.textScalerOf(ctx).scale(30) / 30;
+                        final width = (bounds.maxWidth - 235 * textScale).clamp(
+                          0.0,
+                          134.0,
+                        );
+                        return Align(
+                          alignment: Alignment.bottomRight,
+                          child: SizedBox(
+                            width: width,
+                            height: width * .92,
+                            child: ExcludeSemantics(
+                              child: CustomPaint(
+                                painter: Sprig(cream.withValues(alpha: .52)),
+                              ),
+                            ),
+                          ),
+                        );
+                      },
                     ),
                   ),
                   Padding(

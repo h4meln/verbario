@@ -22,6 +22,7 @@ self.addEventListener('install', event => {
       ...['','chromium/','webparagraph/'].flatMap(dir => ['js','wasm'].map(ext => 'canvaskit/' + dir + 'canvaskit.' + ext)),
       lex+'index.json',lex+'calendar.json',lex+'manifest.json'];
     for(let i=0;i<Math.ceil(manifest.total/manifest.shard);i++) files.push(lex+'part-'+i+'.json');
+    for (const word of manifest.facsimiles || []) files.push('assets/assets/crusca/' + word + '.png');
     try {
       for(let i=0;i<files.length;i+=12) {
         await cache.addAll(files.slice(i,i+12).map(path => new Request(at(path), {cache:'reload'})));

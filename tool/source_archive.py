@@ -8,6 +8,8 @@ ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / ".source-cache"
 OUT = ROOT / "build/distribuzione/verbario-fonti-aperte.zip"
 SOURCES = {
+    "crusca-1612.pdf": "Accademici della Crusca, Vocabolario, prima impressione, Venezia, Giovanni Alberti, 1612. Pubblico dominio. Facsimile integrale della copia della Biblioteca Nazionale Centrale di Roma, digitalizzata da Google e distribuita da Internet Archive. https://archive.org/details/bub_gb_87RCOgpN-MUC",
+    "tommaseo-1892.txt": "Niccolò Tommaseo, Dizionario dei sinonimi della lingua italiana, Napoli, Pesole, 1892. Opera di pubblico dominio. Copia della Robarts Library, University of Toronto. Trascrizione OCR integrale da Internet Archive. https://archive.org/details/dizionariodeisi00tomm",
     "itwiktionary.jsonl.gz": "Wikizionario in italiano, autori delle singole pagine e delle loro cronologie. Estrazione Kaikki tramite Wiktextract. CC BY-SA 4.0. https://kaikki.org/itwiktionary/rawdata.html · https://it.wiktionary.org/wiki/Aiuto:Copyright",
     "multiwordnet.tab": "MultiWordNet, Fondazione Bruno Kessler. Allineamento italiano distribuito da Open Multilingual WordNet. CC BY 3.0. https://github.com/omwn/omw-data/tree/main/wns/ita · https://creativecommons.org/licenses/by/3.0/",
     "wordnet.zip": "Princeton University, WordNet 3.0. Archivio distribuito da NLTK Data. Licenza Princeton inclusa. https://wordnet.princeton.edu/ · https://github.com/nltk/nltk_data/blob/gh-pages/packages/corpora/wordnet.zip",
@@ -21,7 +23,7 @@ def main():
         readme = [
             "Fonti aperte di Verbario",
             "",
-            "L’archivio conserva i quattro input usati per costruire il catalogo locale.",
+            "L’archivio conserva le fonti utilizzate per costruire il catalogo locale.",
             "",
         ]
         checksums = []
@@ -36,7 +38,7 @@ def main():
                 path,
                 name,
                 compress_type=ZIP_STORED
-                if path.suffix in {".gz", ".zip"}
+                if path.suffix in {".gz", ".zip", ".pdf"}
                 else ZIP_DEFLATED,
             )
         for license in (ROOT / "assets/licenses").glob("*.txt"):
