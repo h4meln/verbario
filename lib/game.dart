@@ -1,0 +1,588 @@
+import 'dart:math' as math;
+
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'crossword.dart';
+import 'design.dart';
+import 'journal.dart';
+import 'lexicon.dart';
+import 'main.dart';
+
+class Crosswords extends StatelessWidget {
+  const Crosswords({super.key, required this.j});
+  final Journal j;
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: j,
+    builder: (ctx, _) {
+      final level = j.level, next = j.nextThreshold;
+      return Scaffold(
+        appBar: AppBar(title: const Text('Cruciverba')),
+        body: SafeArea(
+          child: SingleChildScrollView(
+            child: PageBody(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(23, 14, 23, 45),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text('ENIGMISTICA', style: smallCaps(ctx)),
+                    const SizedBox(height: 8),
+                    Text('Incroci di parole', style: display(ctx, 45)),
+                    const SizedBox(height: 14),
+                    Text(
+                      'Ritrova le parole del tuo almanacco attraverso le definizioni che hai letto.',
+                      style: TextStyle(
+                        height: 1.55,
+                        fontSize: 16,
+                        color: colors(ctx).onSurfaceVariant,
+                      ),
+                    ),
+                    const SizedBox(height: 24),
+                    Container(
+                      padding: const EdgeInsets.all(21),
+                      decoration: BoxDecoration(
+                        color: colors(ctx).primary.withValues(alpha: .075),
+                        borderRadius: BorderRadius.circular(18),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Icon(
+                            level < 0
+                                ? Icons.grid_on_outlined
+                                : Icons.edit_outlined,
+                            color: colors(ctx).primary,
+                            size: 35,
+                          ),
+                          const SizedBox(height: 12),
+                          Text(
+                            level < 0 ? 'Il tuo primo schema' : levels[level],
+                            textAlign: TextAlign.center,
+                            style: display(ctx, 32),
+                          ),
+                          const SizedBox(height: 9),
+                          Text(
+                            level < 0
+                                ? 'Raccogli 5 parole del giorno per giocare con il tuo vocabolario.'
+                                : 'Livello ${level + 1} · Fino a ${targets[level]} parole per schema.',
+                            textAlign: TextAlign.center,
+                          ),
+                          if (next != null) ...[
+                            const SizedBox(height: 19),
+                            LinearProgressIndicator(
+                              value: j.collected.length / next,
+                              borderRadius: BorderRadius.circular(4),
+                            ),
+                            const SizedBox(height: 8),
+                            Text(
+                              '${j.collected.length} / $next parole',
+                              textAlign: TextAlign.center,
+                            ),
+                          ],
+                          const SizedBox(height: 14),
+                          FilledButton.icon(
+                            onPressed: () async {
+                              final sample = level < 0;
+                              final puzzle = sample
+                                  ? generatePuzzle(
+                                      [
+                                        'soglia',
+                                        'trama',
+                                        'rugiada',
+                                        'argine',
+                                        'radura',
+                                      ],
+                                      4,
+                                      27,
+                                    )
+                                  : j.getOrCreate();
+                              if (puzzle.slots.length < 2) {
+                                ScaffoldMessenger.of(ctx).showSnackBar(
+                                  const SnackBar(
+                                    content: Text(
+                                      'Servono altre parole con lettere in comune.',
+                                    ),
+                                  ),
+                                );
+                                return;
+                              }
+                              await openPage(
+                                ctx,
+                                Play(j: j, puzzle: puzzle, sample: sample),
+                              );
+                            },
+                            icon: Icon(
+                              level < 0
+                                  ? Icons.visibility_outlined
+                                  : Icons.edit_outlined,
+                            ),
+                            label: Text(
+                              level < 0
+                                  ? 'Prova uno schema di esempio'
+                                  : j.data['puzzle'] == null
+                                  ? 'Inizia lo schema'
+                                  : 'Apri il tuo schema',
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 28),
+                    Text('I livelli', style: display(ctx, 31)),
+                    const SizedBox(height: 8),
+                    for (final (i, name) in levels.indexed)
+                      ListTile(
+                        contentPadding: EdgeInsets.zero,
+                        leading: Icon(
+                          i <= level
+                              ? Icons.check_circle_outline
+                              : Icons.lock_outline,
+                          size: 21,
+                        ),
+                        title: Text(name),
+                        subtitle: Text('Da ${thresholds[i]} parole'),
+                        trailing: Text('Livello ${i + 1}'),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    },
+  );
+}
+
+class Play extends StatefulWidget {
+  const Play({
+    super.key,
+    required this.j,
+    required this.puzzle,
+    required this.sample,
+  });
+  final Journal j;
+  final Puzzle puzzle;
+  final bool sample;
+  @override
+  State<Play> createState() => _PlayState();
+}
+
+class _PlayState extends State<Play> {
+  late Puzzle p;
+  late Map<String, dynamic> ink;
+  late Future<Map<String, Entry>> entries;
+  int active = 0, position = 0, hints = 0;
+  bool won = false, checked = false;
+  final focus = FocusNode();
+  Slot get slot => p.slots[active];
+  int get limit =>
+      widget.sample ? 3 : math.max(1, 5 - (widget.j.game['level'] as int));
+  @override
+  void initState() {
+    super.initState();
+    load(widget.puzzle);
+  }
+
+  void load(Puzzle puzzle) {
+    p = puzzle;
+    ink = widget.sample ? <String, dynamic>{} : widget.j.game['ink'];
+    won = !widget.sample && widget.j.game['won'] == true;
+    hints = widget.sample ? 0 : widget.j.game['hints'];
+    active = 0;
+    position = 0;
+    checked = false;
+    entries = Future.wait(p.slots.map((s) => widget.j.lex.entry(s.word)))
+        .then((all) => {for (final e in all) e.word: e});
+  }
+
+  @override
+  void dispose() {
+    focus.dispose();
+    super.dispose();
+  }
+
+  void save() {
+    if (!widget.sample) {
+      widget.j.game['hints'] = hints;
+      widget.j.save();
+    }
+  }
+
+  void put(String ch) {
+    if (won) return;
+    setState(() {
+      if (ch == '⌫') {
+        if (!ink.containsKey(cellKey(slot.at(position))) && position > 0) {
+          position--;
+        }
+        ink.remove(cellKey(slot.at(position)));
+      } else {
+        ink[cellKey(slot.at(position))] = ch;
+        if (position < slot.answer.length - 1) position++;
+      }
+      checked = false;
+    });
+    save();
+  }
+
+  void select(int i) {
+    setState(() {
+      active = i;
+      position = 0;
+      while (position < slot.answer.length - 1 &&
+          ink.containsKey(cellKey(slot.at(position)))) {
+        position++;
+      }
+    });
+    focus.requestFocus();
+  }
+
+  void tapCell(Cell cell) {
+    final list = p.slots
+        .where((s) => List.generate(s.answer.length, s.at).contains(cell))
+        .toList();
+    var s = list.contains(slot) ? slot : list.first;
+    if (cell == slot.at(position) && list.length > 1) {
+      s = list.firstWhere((other) => other != slot);
+    }
+    setState(() {
+      active = p.slots.indexOf(s);
+      position = List.generate(s.answer.length, s.at).indexOf(cell);
+    });
+    focus.requestFocus();
+  }
+
+  void check() {
+    final correct = p.letters.entries.every(
+      (e) => ink[cellKey(e.key)] == e.value,
+    );
+    setState(() {
+      checked = true;
+      won = correct;
+    });
+    if (correct) {
+      if (!widget.sample) widget.j.finish();
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            ink.length < p.letters.length
+                ? 'Completa le caselle vuote.'
+                : 'Controlla le lettere evidenziate.',
+          ),
+        ),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext ctx) {
+    final c = colors(ctx), current = slot.at(position);
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(
+          widget.sample
+              ? 'Schema di esempio'
+              : 'Schema ${widget.j.completed + (won ? 0 : 1)}',
+        ),
+      ),
+      body: SafeArea(
+        child: Focus(
+          focusNode: focus,
+          autofocus: true,
+          onKeyEvent: (_, ev) {
+            if (ev is! KeyDownEvent) return KeyEventResult.ignored;
+            final ch = ev.character?.toUpperCase() ?? '';
+            if (RegExp(r'^[A-Z]$').hasMatch(ch)) {
+              put(ch);
+              return KeyEventResult.handled;
+            }
+            if (ev.logicalKey == LogicalKeyboardKey.backspace) {
+              put('⌫');
+              return KeyEventResult.handled;
+            }
+            return KeyEventResult.ignored;
+          },
+          child: FutureBuilder<Map<String, Entry>>(
+            future: entries,
+            builder: (ctx, s) {
+              if (!s.hasData) {
+                return const Center(child: CircularProgressIndicator());
+              }
+              return SingleChildScrollView(
+                child: PageBody(
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(14, 8, 14, 28),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        if (won)
+                          Card(
+                            child: Padding(
+                              padding: const EdgeInsets.all(16),
+                              child: Column(
+                                children: [
+                                  Icon(Icons.check_circle, color: c.primary),
+                                  Text(
+                                    'Schema completato',
+                                    style: display(ctx, 32),
+                                  ),
+                                  TextButton(
+                                    onPressed: () {
+                                      if (widget.sample) {
+                                        Navigator.pop(ctx);
+                                      } else {
+                                        widget.j.data.remove('puzzle');
+                                        setState(
+                                          () => load(widget.j.getOrCreate()),
+                                        );
+                                      }
+                                    },
+                                    child: Text(
+                                      widget.sample
+                                          ? 'Torna ai cruciverba'
+                                          : 'Nuovo schema',
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        LayoutBuilder(
+                          builder: (ctx, b) {
+                            final side = (b.maxWidth / p.width).clamp(
+                              28.0,
+                              45.0,
+                            );
+                            final height = side * p.height;
+                            return SizedBox(
+                              height: height.clamp(120, 390),
+                              child: InteractiveViewer(
+                                minScale: .65,
+                                maxScale: 2.5,
+                                constrained: false,
+                                alignment: Alignment.topLeft,
+                                boundaryMargin: const EdgeInsets.all(10),
+                                child: SizedBox(
+                                  width: p.width * side,
+                                  height: height,
+                                  child: Stack(
+                                    children: [
+                                      for (final cell in p.letters.keys)
+                                        Positioned(
+                                          left: cell.$1 * side,
+                                          top: cell.$2 * side,
+                                          width: side,
+                                          height: side,
+                                          child: Semantics(
+                                            button: true,
+                                            label:
+                                                'Casella ${cell.$2 + 1}, ${cell.$1 + 1}, ${ink[cellKey(cell)] ?? "vuota"}',
+                                            child: GestureDetector(
+                                              onTap: () => tapCell(cell),
+                                              child: Container(
+                                                margin: const EdgeInsets.all(
+                                                  .7,
+                                                ),
+                                                decoration: BoxDecoration(
+                                                  color: cell == current
+                                                      ? c.primary
+                                                      : List.generate(
+                                                          slot.answer.length,
+                                                          slot.at,
+                                                        ).contains(cell)
+                                                      ? c.primaryContainer
+                                                      : c.surfaceContainerHighest,
+                                                  border: Border.all(
+                                                    color: c.outlineVariant,
+                                                  ),
+                                                  borderRadius:
+                                                      BorderRadius.circular(3),
+                                                ),
+                                                child: Stack(
+                                                  children: [
+                                                    if (p.numbers.containsKey(
+                                                      cell,
+                                                    ))
+                                                      Positioned(
+                                                        left: 2,
+                                                        top: 0,
+                                                        child: Text(
+                                                          '${p.numbers[cell]}',
+                                                          style: TextStyle(
+                                                            fontSize: 9,
+                                                            color:
+                                                                cell == current
+                                                                ? c.onPrimary
+                                                                : null,
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    Center(
+                                                      child: Text(
+                                                        ink[cellKey(cell)] ??
+                                                            '',
+                                                        style: TextStyle(
+                                                          fontWeight:
+                                                              FontWeight.w700,
+                                                          fontSize: side * .48,
+                                                          color:
+                                                              checked &&
+                                                                  ink[cellKey(
+                                                                        cell,
+                                                                      )] !=
+                                                                      p.letters[cell]
+                                                              ? c.error
+                                                              : cell == current
+                                                              ? c.onPrimary
+                                                              : null,
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            );
+                          },
+                        ),
+                        const SizedBox(height: 12),
+                        Row(
+                          children: [
+                            IconButton(
+                              tooltip: 'Indizio precedente',
+                              onPressed: () =>
+                                  select((active - 1) % p.slots.length),
+                              icon: const Icon(Icons.chevron_left),
+                            ),
+                            Expanded(
+                              child: Text(
+                                '${p.numbers[slot.at(0)]} · ${slot.vertical ? 'VERTICALE' : 'ORIZZONTALE'} · ${slot.answer.length}',
+                                textAlign: TextAlign.center,
+                                style: smallCaps(ctx),
+                              ),
+                            ),
+                            IconButton(
+                              tooltip: 'Indizio successivo',
+                              onPressed: () =>
+                                  select((active + 1) % p.slots.length),
+                              icon: const Icon(Icons.chevron_right),
+                            ),
+                          ],
+                        ),
+                        Text(
+                          s.requireData[slot.word]!.clue,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(fontSize: 17, height: 1.4),
+                        ),
+                        if (!won) ...[
+                          const SizedBox(height: 14),
+                          for (final line in [
+                            'QWERTYUIOP',
+                            'ASDFGHJKL',
+                            'ZXCVBNM⌫',
+                          ])
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                for (final ch in line.split(''))
+                                  Flexible(
+                                    child: Padding(
+                                      padding: const EdgeInsets.all(1.3),
+                                      child: Material(
+                                        color: c.surfaceContainerHighest,
+                                        borderRadius: BorderRadius.circular(5),
+                                        child: InkWell(
+                                          onTap: () => put(ch),
+                                          child: ConstrainedBox(
+                                            constraints: const BoxConstraints(
+                                              maxWidth: 47,
+                                              minHeight: 44,
+                                            ),
+                                            child: Center(
+                                              child: Text(
+                                                ch,
+                                                style: const TextStyle(
+                                                  fontWeight: FontWeight.w600,
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                              ],
+                            ),
+                          const SizedBox(height: 10),
+                          Wrap(
+                            alignment: WrapAlignment.center,
+                            spacing: 9,
+                            children: [
+                              TextButton.icon(
+                                icon: const Icon(Icons.lightbulb_outline),
+                                label: Text('Aiuto ${limit - hints}'),
+                                onPressed: hints >= limit
+                                    ? null
+                                    : () {
+                                        final i =
+                                            List.generate(
+                                              slot.answer.length,
+                                              (i) => i,
+                                            ).firstWhere(
+                                              (i) =>
+                                                  ink[cellKey(slot.at(i))] !=
+                                                  slot.answer[i],
+                                              orElse: () => -1,
+                                            );
+                                        if (i >= 0) {
+                                          position = i;
+                                          hints++;
+                                          put(slot.answer[i]);
+                                        }
+                                      },
+                              ),
+                              FilledButton(
+                                onPressed: check,
+                                child: const Text('Verifica'),
+                              ),
+                            ],
+                          ),
+                        ],
+                        const SizedBox(height: 15),
+                        const Divider(),
+                        ExpansionTile(
+                          title: const Text('Tutte le definizioni'),
+                          children: [
+                            for (final (i, slt) in p.slots.indexed)
+                              ListTile(
+                                selected: i == active,
+                                leading: Text(
+                                  '${p.numbers[slt.at(0)]}${slt.vertical ? 'V' : 'O'}',
+                                ),
+                                title: Text(s.requireData[slt.word]!.clue),
+                                onTap: () => select(i),
+                              ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
+      ),
+    );
+  }
+}

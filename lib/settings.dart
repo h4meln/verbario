@@ -1,0 +1,243 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'journal.dart';
+import 'design.dart';
+import 'library.dart';
+
+class Settings extends StatefulWidget {
+  const Settings({super.key, required this.j});
+  final Journal j;
+  @override
+  State<Settings> createState() => _SettingsState();
+}
+
+class _SettingsState extends State<Settings> {
+  bool busy = false;
+  Future<void> remind(bool on, int minute) async {
+    setState(() => busy = true);
+    var ok = false;
+    try {
+      ok = await widget.j.setReminder(on, minute);
+    } on PlatformException {
+      ok = false;
+    }
+    if (!mounted) return;
+    setState(() => busy = false);
+    if (!ok) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Consenti le notifiche nelle impostazioni del dispositivo.',
+          ),
+        ),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final j = widget.j;
+    return ListenableBuilder(
+      listenable: j,
+      builder: (ctx, _) => Scaffold(
+        appBar: AppBar(title: const Text('Impostazioni')),
+        body: SafeArea(
+          child: SingleChildScrollView(
+            child: PageBody(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(22, 12, 22, 36),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text('Aspetto', style: display(ctx, 36)),
+                    const SizedBox(height: 14),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        for (final name in [...palettes.keys, 'Sistema'])
+                          ChoiceChip(
+                            label: Text(name),
+                            avatar: CircleAvatar(
+                              radius: 8,
+                              backgroundColor:
+                                  palettes[name]?.$1 ?? colors(ctx).secondary,
+                            ),
+                            selected: j.palette == name,
+                            onSelected: (_) => j.setting('palette', name),
+                          ),
+                      ],
+                    ),
+                    const SizedBox(height: 11),
+                    SwitchListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: const Text('Carattere senza grazie'),
+                      subtitle: const Text(
+                        'Usa DM Sans anche per titoli e definizioni.',
+                      ),
+                      value: j.sans,
+                      onChanged: (v) => j.setting('sans', v),
+                    ),
+                    const Divider(),
+                    const SizedBox(height: 20),
+                    if (!kIsWeb &&
+                        [
+                          TargetPlatform.android,
+                          TargetPlatform.iOS,
+                        ].contains(defaultTargetPlatform)) ...[
+                      Text('Promemoria', style: display(ctx, 31)),
+                      SwitchListTile(
+                        contentPadding: EdgeInsets.zero,
+                        title: const Text('La parola del giorno'),
+                        subtitle: const Text(
+                          'Un invito quotidiano ad aprire l’almanacco.',
+                        ),
+                        value: j.reminder,
+                        onChanged: busy ? null : (v) => remind(v, j.minute),
+                      ),
+                      if (j.reminder)
+                        ListTile(
+                          contentPadding: EdgeInsets.zero,
+                          title: const Text('Orario'),
+                          trailing: Text(
+                            TimeOfDay(
+                              hour: j.minute ~/ 60,
+                              minute: j.minute % 60,
+                            ).format(ctx),
+                          ),
+                          onTap: busy
+                              ? null
+                              : () async {
+                                  final t = await showTimePicker(
+                                    context: ctx,
+                                    initialTime: TimeOfDay(
+                                      hour: j.minute ~/ 60,
+                                      minute: j.minute % 60,
+                                    ),
+                                  );
+                                  if (t != null) {
+                                    await remind(true, t.hour * 60 + t.minute);
+                                  }
+                                },
+                        ),
+                      if (defaultTargetPlatform == TargetPlatform.android)
+                        ListTile(
+                          contentPadding: EdgeInsets.zero,
+                          leading: const Icon(Icons.widgets_outlined),
+                          title: const Text('Widget per la schermata Home'),
+                          subtitle: const Text(
+                            'Tieni premuta la Home, apri Widget e scegli Verbario.',
+                          ),
+                        ),
+                      const Divider(),
+                      const SizedBox(height: 20),
+                    ],
+                    Text('Il tuo almanacco', style: display(ctx, 31)),
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      leading: const Icon(Icons.bookmarks_outlined),
+                      title: Text('${j.collected.length} parole raccolte'),
+                      subtitle: Text('${j.completed} cruciverba completati'),
+                    ),
+                    const Divider(),
+                    const SizedBox(height: 20),
+                    Text('Informazioni', style: display(ctx, 31)),
+                    const SizedBox(height: 12),
+                    Row(
+                      children: [
+                        const Mark(),
+                        const SizedBox(width: 12),
+                        Text('Verbario', style: display(ctx, 28)),
+                        const Spacer(),
+                        const Text('1.0.0'),
+                      ],
+                    ),
+                    const SizedBox(height: 14),
+                    Text(
+                      '${grouped(j.lex.words.length)} voci consultabili offline. La raccolta, le preferenze e gli schemi sono salvati su questo dispositivo.',
+                      style: const TextStyle(height: 1.55),
+                    ),
+                    const SizedBox(height: 12),
+                    ExpansionTile(
+                      tilePadding: EdgeInsets.zero,
+                      title: const Text('Fonti e attribuzioni'),
+                      children: [
+                        Align(
+                          alignment: Alignment.centerLeft,
+                          child: Text(
+                            'Verbario contiene ${grouped(j.lex.counts['editorial'] ?? 0)} schede editoriali, ${grouped(j.lex.counts['generated'] ?? 0)} definizioni redatte con IA e confrontate automaticamente con Wikizionario, e ${grouped(j.lex.counts['wiki'] ?? 0)} definizioni degli autori di Wikizionario. Le voci della comunità sono selezionate da Wiktextract tramite Kaikki e uniformate nella punteggiatura. Le schede includono inoltre ${grouped(j.lex.counts['wordnet'] ?? 0)} accezioni MultiWordNet con glosse di Princeton WordNet tradotte automaticamente con OPUS-MT. Le attribuzioni e il testo di partenza si trovano nelle rispettive schede.',
+                            style: const TextStyle(height: 1.5),
+                          ),
+                        ),
+                        ListTile(
+                          title: const Text('MultiWordNet · FBK · CC BY 3.0'),
+                          trailing: const Icon(Icons.north_east),
+                          onTap: () => external(
+                            ctx,
+                            Uri.parse(
+                              'https://nlplab.fbk.eu/tools-and-resources/lexical-resources-and-corpora/multiwordnet',
+                            ),
+                          ),
+                        ),
+                        ListTile(
+                          title: const Text('Princeton WordNet · Licenza'),
+                          trailing: const Icon(Icons.north_east),
+                          onTap: () => external(
+                            ctx,
+                            Uri.parse(
+                              'https://wordnet.princeton.edu/license-and-commercial-use',
+                            ),
+                          ),
+                        ),
+                        ListTile(
+                          title: const Text('Wikizionario · CC BY-SA 4.0'),
+                          trailing: const Icon(Icons.north_east),
+                          onTap: () => external(
+                            ctx,
+                            Uri.parse(
+                              'https://it.wiktionary.org/wiki/Aiuto:Copyright',
+                            ),
+                          ),
+                        ),
+                        ListTile(
+                          title: const Text('Licenza CC BY-SA 4.0'),
+                          trailing: const Icon(Icons.north_east),
+                          onTap: () => external(
+                            ctx,
+                            Uri.parse(
+                              'https://creativecommons.org/licenses/by-sa/4.0/deed.it',
+                            ),
+                          ),
+                        ),
+                        ListTile(
+                          title: const Text('Kaikki · Estrazione italiana'),
+                          trailing: const Icon(Icons.north_east),
+                          onTap: () => external(
+                            ctx,
+                            Uri.parse(
+                              'https://kaikki.org/itwiktionary/rawdata.html',
+                            ),
+                          ),
+                        ),
+                        ListTile(
+                          title: const Text('Caratteri e licenze software'),
+                          onTap: () => showLicensePage(
+                            context: ctx,
+                            applicationName: 'Verbario',
+                            applicationVersion: '1.0.0',
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
