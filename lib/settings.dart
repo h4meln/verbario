@@ -15,6 +15,60 @@ class Settings extends StatefulWidget {
 
 class _SettingsState extends State<Settings> {
   bool busy = false;
+  Future<void> chooseColor() async {
+    final j = widget.j;
+    var code = ((j.data['customColor'] as int? ?? 0xff244d40) & 0xffffff)
+        .toRadixString(16)
+        .padLeft(6, '0')
+        .toUpperCase();
+    final selected = await showDialog<int>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, update) {
+          final valid = RegExp(r'^[0-9a-fA-F]{6}$').hasMatch(code);
+          return AlertDialog(
+            title: const Text('Colore personale'),
+            content: TextFormField(
+              initialValue: code,
+              maxLength: 6,
+              textCapitalization: TextCapitalization.characters,
+              decoration: InputDecoration(
+                labelText: 'Colore esadecimale',
+                prefixText: '#',
+                suffixIcon: Icon(
+                  Icons.circle,
+                  color: valid
+                      ? Color(0xff000000 | int.parse(code, radix: 16))
+                      : null,
+                ),
+              ),
+              onChanged: (v) => update(() => code = v),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(ctx),
+                child: const Text('Annulla'),
+              ),
+              FilledButton(
+                onPressed: valid
+                    ? () => Navigator.pop(
+                        ctx,
+                        0xff000000 | int.parse(code, radix: 16),
+                      )
+                    : null,
+                child: const Text('Applica'),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+    if (selected != null) {
+      j.data['customColor'] = selected;
+      await j.setting('palette', 'Personalizzato');
+    }
+  }
+
   Future<void> remind(bool on, int minute) async {
     setState(() => busy = true);
     var ok = false;
@@ -57,16 +111,23 @@ class _SettingsState extends State<Settings> {
                       spacing: 8,
                       runSpacing: 8,
                       children: [
-                        for (final name in [...palettes.keys, 'Sistema'])
+                        for (final name in [
+                          ...palettes.keys,
+                          'Sistema',
+                          'Personalizzato',
+                        ])
                           ChoiceChip(
                             label: Text(name),
                             avatar: CircleAvatar(
                               radius: 8,
-                              backgroundColor:
-                                  palettes[name]?.$1 ?? colors(ctx).secondary,
+                              backgroundColor: name == 'Personalizzato'
+                                  ? Color(j.data['customColor'] ?? 0xff244d40)
+                                  : palettes[name]?.$1 ?? colors(ctx).secondary,
                             ),
                             selected: j.palette == name,
-                            onSelected: (_) => j.setting('palette', name),
+                            onSelected: (_) => name == 'Personalizzato'
+                                ? chooseColor()
+                                : j.setting('palette', name),
                           ),
                       ],
                     ),
@@ -122,15 +183,16 @@ class _SettingsState extends State<Settings> {
                                   }
                                 },
                         ),
-                      if (defaultTargetPlatform == TargetPlatform.android)
-                        ListTile(
-                          contentPadding: EdgeInsets.zero,
-                          leading: const Icon(Icons.widgets_outlined),
-                          title: const Text('Widget per la schermata Home'),
-                          subtitle: const Text(
-                            'Tieni premuta la Home, apri Widget e scegli Verbario.',
-                          ),
+                      ListTile(
+                        contentPadding: EdgeInsets.zero,
+                        leading: const Icon(Icons.widgets_outlined),
+                        title: const Text('Widget per la schermata Home'),
+                        subtitle: Text(
+                          defaultTargetPlatform == TargetPlatform.iOS
+                              ? 'Tieni premuta la Home, scegli Aggiungi widget e cerca Verbario.'
+                              : 'Tieni premuta la Home, apri Widget e scegli Verbario.',
                         ),
+                      ),
                       const Divider(),
                       const SizedBox(height: 20),
                     ],
@@ -138,8 +200,12 @@ class _SettingsState extends State<Settings> {
                     ListTile(
                       contentPadding: EdgeInsets.zero,
                       leading: const Icon(Icons.bookmarks_outlined),
-                      title: Text('${j.collected.length} parole raccolte'),
-                      subtitle: Text('${j.completed} cruciverba completati'),
+                      title: Text(
+                        '${j.collected.length} ${j.collected.length == 1 ? 'parola raccolta' : 'parole raccolte'}',
+                      ),
+                      subtitle: Text(
+                        '${j.completed} ${j.completed == 1 ? 'cruciverba completato' : 'cruciverba completati'}',
+                      ),
                     ),
                     const Divider(),
                     const SizedBox(height: 20),

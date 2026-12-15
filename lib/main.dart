@@ -122,7 +122,11 @@ class _VerbarioState extends State<Verbario> with WidgetsBindingObserver {
           theme: makeTheme(
             j.palette,
             j.sans,
-            dynamicSeed: j.palette == 'Sistema' ? accent : null,
+            dynamicSeed: j.palette == 'Personalizzato'
+                ? Color(j.data['customColor'] ?? 0xff244d40)
+                : j.palette == 'Sistema'
+                ? accent
+                : null,
             brightness: MediaQuery.platformBrightnessOf(c),
           ),
           home: Home(j: j),

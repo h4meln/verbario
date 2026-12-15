@@ -20,14 +20,16 @@ ThemeData makeTheme(
   final dark =
       name == 'Notte' ||
       name == 'OLED' ||
-      (name == 'Sistema' && brightness == Brightness.dark);
+      ((name == 'Sistema' || name == 'Personalizzato') &&
+          brightness == Brightness.dark);
   final pair = palettes[name] ?? palettes[dark ? 'Notte' : 'Salvia']!;
   final generated = ColorScheme.fromSeed(
     seedColor: dynamicSeed ?? pair.$1,
     brightness: dark ? Brightness.dark : Brightness.light,
   );
   final scheme = generated.copyWith(
-    primary: name == 'Sistema' && dynamicSeed != null
+    primary:
+        (name == 'Sistema' || name == 'Personalizzato') && dynamicSeed != null
         ? generated.primary
         : pair.$1,
     surface: pair.$2,

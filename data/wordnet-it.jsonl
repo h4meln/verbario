@@ -1,8 +1,8 @@
-{"w":"questo","p":"aggettivo","en":"of so extreme a degree or extent","id":"01554230-a","syn":["quello","simile","tale"],"parent":[],"d":"Di un grado o di una estensione così estremi."}
-{"w":"credo","p":"sostantivo","en":"the written body of teachings of a religious group that are generally accepted by that group","id":"06789411-n","syn":["culto"],"parent":["dottrina"],"d":"Il corpo scritto di insegnamenti di un gruppo religioso che sono generalmente accettati da quel gruppo."}
-{"w":"dio","p":"sostantivo","en":"any supernatural being worshipped as controlling some part of the world or some aspect of life or who is the personification of a force","id":"09505418-n","syn":["divinità","deità"],"parent":[],"d":"Qualsiasi essere soprannaturale adorato come controllo di una parte del mondo o di un aspetto della vita o che è la personificazione di una forza."}
-{"w":"dopo","p":"avverbio","en":"happening at a time subsequent to a reference time","id":"00061203-r","syn":["poi","successivamente","indi"],"parent":[],"d":"Avviene in un momento successivo a un tempo di riferimento."}
-{"w":"mamma","p":"sostantivo","en":"informal terms for a mother","id":"10278128-n","syn":["mammina"],"parent":["madre"],"d":"Termini informali per una madre."}
+{"w":"questo","p":"aggettivo","en":"of so extreme a degree or extent","id":"01554230-a","syn":["quello","simile","tale"],"parent":[],"d":"In un uso intensivo, indica che qualcosa raggiunge tale grado o misura."}
+{"w":"credo","p":"sostantivo","en":"the written body of teachings of a religious group that are generally accepted by that group","id":"06789411-n","syn":["culto"],"parent":["dottrina"],"d":"Insieme delle dottrine che una comunità religiosa professa."}
+{"w":"dio","p":"sostantivo","en":"any supernatural being worshipped as controlling some part of the world or some aspect of life or who is the personification of a force","id":"09505418-n","syn":["divinità","deità"],"parent":[],"d":"Essere soprannaturale venerato come signore di una forza della natura o di un aspetto della vita."}
+{"w":"dopo","p":"avverbio","en":"happening at a time subsequent to a reference time","id":"00061203-r","syn":["poi","successivamente","indi"],"parent":[],"d":"In un momento successivo a quello preso come riferimento."}
+{"w":"mamma","p":"sostantivo","en":"informal terms for a mother","id":"10278128-n","syn":["mammina"],"parent":["madre"],"d":"Nome familiare con cui si indica la madre."}
 {"w":"polizia","p":"sostantivo","en":"the force of policemen and officers","id":"08209687-n","syn":["questura"],"parent":["personale"],"d":"La forza dei poliziotti e degli ufficiali."}
 {"w":"nemmeno","p":"avverbio","en":"used as an intensive especially to indicate something unexpected","id":"00017445-r","syn":["anche","neanche","persino"],"parent":[],"d":"Utilizzato come un intenso soprattutto per indicare qualcosa di inaspettato."}
 {"w":"neanche","p":"avverbio","en":"negation of a word or group of words","id":"00024073-r","syn":["non"],"parent":[],"d":"Negazione di una parola o di un gruppo di parole."}
@@ -219,7 +219,7 @@
 {"w":"valigia","p":"sostantivo","en":"a portable rectangular container for carrying clothes","id":"02773838-n","syn":["borsa","bagaglio"],"parent":[],"d":"Un contenitore rettangolare portatile per il trasporto di vestiti."}
 {"w":"improvvisamente","p":"avverbio","en":"quickly and without warning","id":"00061528-r","syn":["bruscamente","subitaneamente"],"parent":[],"d":"Rapidamente e senza preavviso."}
 {"w":"litigare","p":"verbo","en":"have a disagreement over something","id":"00775156-v","syn":["discutere","accapigliare","altercare"],"parent":[],"d":"Avere un disaccordo su qualcosa."}
-{"w":"percorso","p":"sostantivo","en":"an established line of travel or access","id":"08616311-n","syn":["rotta","itinerario"],"parent":[],"d":"Una linea di viaggio o di accesso stabilita."}
+{"w":"percorso","p":"sostantivo","en":"an established line of travel or access","id":"08616311-n","syn":["rotta","itinerario"],"parent":[],"d":"Tracciato stabilito per spostarsi da un luogo a un altro o raggiungere una destinazione."}
 {"w":"conferenza","p":"sostantivo","en":"a speech that is open to the public","id":"07240549-n","syn":["discorso","lettura"],"parent":["allocuzione"],"d":"Un discorso aperto al pubblico."}
 {"w":"folla","p":"sostantivo","en":"a large number of things or people considered together","id":"08182379-n","syn":["mucchio","reggimento","sciame"],"parent":["accolta"],"d":"Un gran numero di cose o persone considerate insieme."}
 {"w":"demone","p":"sostantivo","en":"an evil supernatural being","id":"09542339-n","syn":["diavolo","demonio"],"parent":[],"d":"Un essere soprannaturale malvagio."}
@@ -235,7 +235,7 @@
 {"w":"colloquio","p":"sostantivo","en":"a conversation between two persons","id":"07136206-n","syn":["dialogo"],"parent":["discorso"],"d":"Una conversazione tra due persone."}
 {"w":"manager","p":"sostantivo","en":"someone who controls resources and expenditures","id":"10014939-n","syn":["direttore","amministratore","gestore"],"parent":["dispensatore"],"d":"Chi controlla le risorse e le spese."}
 {"w":"zuppa","p":"sostantivo","en":"liquid food especially of meat or fish or vegetable stock often containing pieces of solid food","id":"07583197-n","syn":["minestra"],"parent":["piatto"],"d":"Alimenti liquidi soprattutto di carne o pesce o brodo vegetale spesso contenenti pezzi di cibo solido."}
-{"w":"succo","p":"sostantivo","en":"the choicest or most essential or most vital part of some idea or experience","id":"05921123-n","syn":["centro","merito","essenza"],"parent":[],"d":"La parte più scelta o più essenziale o più vitale di qualche idea o esperienza."}
+{"w":"succo","p":"sostantivo","en":"the choicest or most essential or most vital part of some idea or experience","id":"05921123-n","syn":["centro","merito","essenza"],"parent":[],"d":"In senso figurato, la parte essenziale di un’idea o di un’esperienza."}
 {"w":"panino","p":"sostantivo","en":"small rounded bread either plain or sweet","id":"07680932-n","syn":["focaccia"],"parent":["pane"],"d":"Piccolo pane rotondo o semplice o dolce."}
 {"w":"tradimento","p":"sostantivo","en":"extramarital sex that willfully and maliciously interferes with marriage relations","id":"00848466-n","syn":["adulterio","infedeltà","fornicazione"],"parent":[],"d":"Sesso extraconiugale che interferisce volontariamente e maliziosamente con le relazioni matrimoniali."}
 {"w":"veicolo","p":"sostantivo","en":"a medium for the expression or achievement of something","id":"06255081-n","syn":["mezzo"],"parent":[],"d":"Un mezzo per l'espressione o il raggiungimento di qualcosa."}
@@ -357,7 +357,7 @@
 {"w":"petrolio","p":"sostantivo","en":"a dark oil consisting mainly of hydrocarbons","id":"14980579-n","syn":["greggio"],"parent":["olio"],"d":"Un olio scuro costituito principalmente da idrocarburi."}
 {"w":"zoo","p":"sostantivo","en":"the facility where wild animals are housed for exhibition","id":"03745146-n","syn":["serraglio"],"parent":["installazione"],"d":"La struttura in cui gli animali selvatici sono ospitati per l'esposizione."}
 {"w":"misterioso","p":"aggettivo","en":"incapable of being explained or accounted for","id":"00939105-a","syn":["inspiegabile","riposto","arcano"],"parent":[],"d":"Incapaci di essere spiegati o spiegati."}
-{"w":"scandalo","p":"sostantivo","en":"disgraceful gossip about the private lives of other people","id":"07223811-n","syn":["maldicenza","mormorazione","mormoreggiamento"],"parent":["chiacchiera"],"d":"Vergognati pettegolezzi sulla vita privata di altre persone."}
+{"w":"scandalo","p":"sostantivo","en":"disgraceful gossip about the private lives of other people","id":"07223811-n","syn":["maldicenza","mormorazione","mormoreggiamento"],"parent":["chiacchiera"],"d":"Pettegolezzo sulla vita privata altrui che suscita riprovazione."}
 {"w":"sostanza","p":"sostantivo","en":"that which has mass and occupies space","id":"00020827-n","syn":["materia"],"parent":[],"d":"Ciò che ha massa e occupa spazio."}
 {"w":"lutto","p":"sostantivo","en":"state of sorrow over the death or departure of a loved one","id":"13989280-n","syn":["perdita","cordoglio"],"parent":["infelicità"],"d":"Lo stato di dolore per la morte o la partenza di una persona cara."}
 {"w":"pillola","p":"sostantivo","en":"a dose of medicine in the form of a small pellet","id":"03936568-n","syn":["compressa","pasticca","pastiglia"],"parent":["cartina"],"d":"Una dose di medicina sotto forma di un piccolo pellet."}
@@ -927,7 +927,7 @@
 {"w":"pugnalata","p":"sostantivo","en":"an unpleasant or disappointing surprise","id":"07298982-n","syn":["colpo","botta"],"parent":["sorpresa"],"d":"Una sorpresa spiacevole o deludente."}
 {"w":"promuovere","p":"verbo","en":"contribute to the progress or growth of","id":"02554922-v","syn":["incoraggiare","favorire","caldeggiare"],"parent":["affiancare"],"d":"Contribuire al progresso o alla crescita di."}
 {"w":"vocazione","p":"sostantivo","en":"a special way of doing something","id":"05624254-n","syn":["facilità","attitudine"],"parent":["dote"],"d":"Un modo speciale di fare qualcosa."}
-{"w":"gufo","p":"sostantivo","en":"nocturnal bird of prey with hawk-like beak and claws and large head with front-facing eyes","id":"01621127-n","syn":["civetta"],"parent":["rapace"],"d":"Uccello notturno da preda con becco e artigli simili a falchi e grande testa con occhi rivolti verso l'alto."}
+{"w":"gufo","p":"sostantivo","en":"nocturnal bird of prey with hawk-like beak and claws and large head with front-facing eyes","id":"01621127-n","syn":["civetta"],"parent":["rapace"],"d":"Rapace notturno con testa grande, occhi rivolti in avanti, becco ricurvo e artigli."}
 {"w":"scaffale","p":"sostantivo","en":"a support that consists of a horizontal surface for holding objects","id":"04190052-n","syn":["mensola","ripiano","cartelliera"],"parent":["appoggio"],"d":"Un supporto che consiste in una superficie orizzontale per contenere gli oggetti."}
 {"w":"alcolista","p":"aggettivo","en":"characteristic of or containing alcohol","id":"01158596-a","syn":["ubriacone","alcolizzato","alcolico"],"parent":[],"d":"Caratteristico o contenente alcol."}
 {"w":"riparazione","p":"sostantivo","en":"the act of putting something in working order again","id":"00266806-n","syn":["ammenda","ripristino","aggiustamento"],"parent":["abbonimento"],"d":"L’atto di rimettere qualcosa in ordine."}
@@ -1726,7 +1726,7 @@
 {"w":"filantropo","p":"sostantivo","en":"someone who makes charitable donations intended to increase human well-being","id":"10421956-n","syn":["altruista","umanitario"],"parent":["donatore"],"d":"Qualcuno che fa donazioni di beneficenza destinate ad aumentare il benessere umano."}
 {"w":"figuraccia","p":"sostantivo","en":"an embarrassing mistake","id":"00074790-n","syn":["granchio","miraggio","svista"],"parent":["errore"],"d":"Un errore imbarazzante."}
 {"w":"detonare","p":"verbo","en":"cause to burst with a violent release of energy","id":"00306723-v","syn":["brillare"],"parent":[],"d":"Perché scoppiare con un violento rilascio di energia."}
-{"w":"spogliarello","p":"sostantivo","en":"a form of erotic entertainment in which a dancer gradually undresses to music","id":"00531490-n","syn":["striptease"],"parent":[],"d":"Una forma di intrattenimento erotico in cui un ballerino si spoglia gradualmente della musica."}
+{"w":"spogliarello","p":"sostantivo","en":"a form of erotic entertainment in which a dancer gradually undresses to music","id":"00531490-n","syn":["striptease"],"parent":[],"d":"Spettacolo in cui una persona si toglie gradualmente gli abiti a tempo di musica."}
 {"w":"sfumatura","p":"sostantivo","en":"a quality of a given color that differs slightly from another color","id":"04959230-n","syn":["tono","tinta","tonalità"],"parent":["colorazione"],"d":"Una qualità di un determinato colore che differisce leggermente da un altro colore."}
 {"w":"estetista","p":"sostantivo","en":"someone who works in a beauty parlor","id":"09845999-n","syn":["cosmetista"],"parent":["artigiano"],"d":"Qualcuno che lavora in un salone di bellezza."}
 {"w":"adolescenziale","p":"aggettivo","en":"displaying or suggesting a lack of maturity","id":"01492596-a","syn":["puerile"],"parent":[],"d":"Mostrare o suggerire una mancanza di maturità."}
@@ -3319,7 +3319,7 @@
 {"w":"naturopata","p":"sostantivo","en":"a therapist who practices naturopathy","id":"10347110-n","syn":["naturista"],"parent":["guaritore"],"d":"Un terapeuta che pratica la naturopatia."}
 {"w":"orma","p":"sostantivo","en":"a mark of a foot or shoe on a surface","id":"06645039-n","syn":["passo","pesta","pedata"],"parent":[],"d":"Un segno di un piede o di una scarpa su una superficie."}
 {"w":"parallelismo","p":"sostantivo","en":"similarity by virtue of corresponding","id":"04745240-n","syn":["corrispondenza"],"parent":["assomiglianza"],"d":"Somiglianza in virtù del corrispondente."}
-{"w":"patacca","p":"sostantivo","en":"a small contrasting part of something","id":"04682462-n","syn":["macchia","piazzata","chiazza"],"parent":[],"d":"Una piccola parte di contrasto di qualcosa."}
+{"w":"patacca","p":"sostantivo","en":"a small contrasting part of something","id":"04682462-n","syn":["macchia","piazzata","chiazza"],"parent":[],"d":"Macchia circoscritta che spicca per contrasto sulla superficie circostante."}
 {"w":"poiana","p":"sostantivo","en":"the common European short-winged hawk","id":"01607962-n","syn":["poana"],"parent":["falco"],"d":"Il falco comune europeo ad ala corta."}
 {"w":"polposo","p":"aggettivo","en":"of or relating to or resembling flesh","id":"02729339-a","syn":["carnoso"],"parent":[],"d":"Di o in relazione o simile a carne."}
 {"w":"pregiudizievole","p":"aggettivo","en":"making or willing to make concessions","id":"01026262-a","syn":["compromettente"],"parent":[],"d":"Fare o essere disposti a fare concessioni."}
@@ -3359,7 +3359,7 @@
 {"w":"predone","p":"sostantivo","en":"someone who attacks in search of booty","id":"10293172-n","syn":["predatore","depredatore","devastatore"],"parent":["aggressore"],"d":"Qualcuno che attacca in cerca di bottino."}
 {"w":"problematicità","p":"sostantivo","en":"the state of being unsure of something","id":"05698247-n","syn":["forse","dubbio","incertezza"],"parent":[],"d":"Lo stato di insicurezza di qualcosa."}
 {"w":"riparabile","p":"aggettivo","en":"capable of being remedied or redressed","id":"01962631-a","syn":["rimediabile"],"parent":[],"d":"In grado di essere sanati o riparati."}
-{"w":"stropicciarsi","p":"verbo","en":"become wrinkled or crumpled or creased","id":"00564857-v","syn":["raggrinzare","raggrinzire","sgualcirsi"],"parent":["piegarsi"],"d":"Diventa rugoso o arrugginito o sgualcito."}
+{"w":"stropicciarsi","p":"verbo","en":"become wrinkled or crumpled or creased","id":"00564857-v","syn":["raggrinzare","raggrinzire","sgualcirsi"],"parent":["piegarsi"],"d":"Prendere pieghe e grinze, come fa un tessuto quando viene schiacciato."}
 {"w":"terricolo","p":"aggettivo","en":"operating or living or growing on land","id":"00124918-a","syn":["terrestre"],"parent":[],"d":"Operare o vivere o crescere sulla terra."}
 {"w":"tetraedro","p":"sostantivo","en":"any polyhedron having four plane faces","id":"13915113-n","syn":["tetragono"],"parent":["poliedro"],"d":"Qualsiasi poliedro con quattro facce d'aereo."}
 {"w":"aggravio","p":"sostantivo","en":"the amount by which something increases","id":"05108947-n","syn":["aumento","crescita"],"parent":["dose"],"d":"La quantità con cui qualcosa aumenta."}
@@ -3429,7 +3429,7 @@
 {"w":"motofalciatrice","p":"sostantivo","en":"a lawn mower powered by a gasoline motor","id":"03995856-n","syn":["tosaerba"],"parent":["tagliaerba"],"d":"Un tosaerba alimentato da un motore a benzina."}
 {"w":"nomotetico","p":"aggettivo","en":"pertaining to giving directives or rules","id":"00732456-a","syn":["normativo","precettivo"],"parent":[],"d":"Per mantenere le direttive o le regole."}
 {"w":"nutritivo","p":"aggettivo","en":"of or relating to or providing nutrition","id":"03002351-a","syn":["nutrizionale"],"parent":[],"d":"Di o in relazione a o fornire nutrizione."}
-{"w":"pascere","p":"verbo","en":"let feed in a field or pasture or meadow","id":"01576478-v","syn":["pascolare"],"parent":["cibare"],"d":"Lasciare pascolare in un campo o pascolo o prato."}
+{"w":"pascere","p":"verbo","en":"let feed in a field or pasture or meadow","id":"01576478-v","syn":["pascolare"],"parent":["cibare"],"d":"Lasciare che gli animali si nutrano dell’erba di un campo o di un prato."}
 {"w":"piazzaforte","p":"sostantivo","en":"a strongly fortified defensive structure","id":"04340935-n","syn":["fortezza","cittadella","roccaforte"],"parent":["difesa"],"d":"Una struttura difensiva fortemente fortificata."}
 {"w":"scarno","p":"aggettivo","en":"deficient in amount or quality or extent","id":"00106456-a","syn":["magro","meschino","scarso"],"parent":[],"d":"Carente in termini di quantità, qualità o estensione."}
 {"w":"scioccare","p":"verbo","en":"stir the feelings, emotions, or peace of","id":"01761706-v","syn":["eccitare","scuotere","stimolare"],"parent":["accendere"],"d":"Mescola i sentimenti, le emozioni o la pace."}
@@ -3865,7 +3865,7 @@
 {"w":"bisesto","p":"sostantivo","en":"the name of the day that is added during a leap year","id":"15159426-n","syn":["bissesto"],"parent":["giornata"],"d":"Il nome del giorno che viene aggiunto durante un anno bisestile."}
 {"w":"brillio","p":"sostantivo","en":"the quality of shining with a bright reflected light","id":"04952944-n","syn":["luccichio","allucciolio","luccicamento"],"parent":["luminosità"],"d":"La qualità di brillare con una luce riflessa brillante."}
 {"w":"caratterista","p":"sostantivo","en":"an actor who specializes in playing supporting roles","id":"09909363-n","syn":["macchiettista"],"parent":["attore"],"d":"Un attore specializzato in ruoli di supporto."}
-{"w":"carboniera","p":"sostantivo","en":"car attached to a locomotive to carry fuel and water","id":"04409279-n","syn":["tender"],"parent":[],"d":"Auto attaccata a una locomotiva per trasportare carburante e acqua."}
+{"w":"carboniera","p":"sostantivo","en":"car attached to a locomotive to carry fuel and water","id":"04409279-n","syn":["tender"],"parent":[],"d":"Nell’antica trazione a vapore, carro agganciato alla locomotiva per trasportare combustibile e acqua."}
 {"w":"carpine","p":"sostantivo","en":"any of several trees or shrubs of the genus Carpinus","id":"12286826-n","syn":["carpino"],"parent":["albero"],"d":"Uno qualsiasi dei diversi alberi o arbusti del genere Carpino."}
 {"w":"cicatrizzazione","p":"sostantivo","en":"the natural process by which the body repairs itself","id":"13491616-n","syn":["saldamento"],"parent":[],"d":"Il processo naturale attraverso il quale il corpo si ripara."}
 {"w":"concitazione","p":"sostantivo","en":"the state of being emotionally aroused and worked up","id":"14037011-n","syn":["eccitazione","animazione","esaltazione"],"parent":[],"d":"Lo stato di essere emotivamente eccitato e lavorato."}
@@ -3930,7 +3930,7 @@
 {"w":"decilitro","p":"sostantivo","en":"a metric unit of volume or capacity equal to 10 liters","id":"13624509-n","syn":["decalitro"],"parent":[],"d":"Un'unità metrica di volume o capacità pari a 10 litri."}
 {"w":"denutrizione","p":"sostantivo","en":"not having enough food to develop or function normally","id":"14040490-n","syn":["iponutrizione","sottalimentazione","sottoalimentazione"],"parent":["fame"],"d":"Non avere abbastanza cibo per svilupparsi o funzionare normalmente."}
 {"w":"detrattore","p":"sostantivo","en":"one who disparages or belittles the worth of something","id":"10009671-n","syn":["denigratore"],"parent":["cinico"],"d":"Chi disprezza o sminuisce il valore di qualcosa."}
-{"w":"diadico","p":"aggettivo","en":"of or pertaining to a number system have 2 as its base","id":"02664700-a","syn":["binario"],"parent":[],"d":"Di o di pertinenza di un sistema di numeri hanno 2 come base."}
+{"w":"diadico","p":"aggettivo","en":"of or pertaining to a number system have 2 as its base","id":"02664700-a","syn":["binario"],"parent":[],"d":"Riferito a un sistema di numerazione in base due."}
 {"w":"disapprendere","p":"verbo","en":"discard something previously learnt, like an old habit","id":"00598502-v","syn":["disimparare"],"parent":["gettare"],"d":"Lascia perdere qualcosa che hai imparato in precedenza, come una vecchia abitudine."}
 {"w":"equanimità","p":"sostantivo","en":"an inclination to weigh both views or opinions equally","id":"06202686-n","syn":["equità","imparzialità","obbiettività"],"parent":["tendenza"],"d":"L’inclinazione a pesare entrambi i punti di vista o le opinioni allo stesso modo."}
 {"w":"eutettico","p":"sostantivo","en":"a mixture of substances having a minimum melting point","id":"14589114-n","syn":["crioidrato"],"parent":["miscela"],"d":"Una miscela di sostanze aventi un punto di fusione minimo."}
@@ -4476,7 +4476,7 @@
 {"w":"costrutto","p":"sostantivo","en":"a group of words that form a constituent of a sentence and are considered as a single unit","id":"06313651-n","syn":["costruzione"],"parent":["elemento"],"d":"Un gruppo di parole che formano un costituente di una frase e sono considerate come una singola unità."}
 {"w":"geriatria","p":"sostantivo","en":"the branch of medical science that deals with diseases and problems specific to old people","id":"06050650-n","syn":["gerontoiatria"],"parent":[],"d":"Il ramo della scienza medica che si occupa di malattie e problemi specifici per gli anziani."}
 {"w":"polisaccaride","p":"sostantivo","en":"any of a class of carbohydrates whose molecules contain chains of monosaccharide molecules","id":"14994004-n","syn":["poliosio","polioso"],"parent":["carboidrato"],"d":"Qualsiasi classe di carboidrati le cui molecole contengono catene di molecole di monosaccaridi."}
-{"w":"bailo","p":"sostantivo","en":"an officer of the court who is employed to execute writs and processes and make arrests etc","id":"09833111-n","syn":["baiulo","balio","balivo"],"parent":["funzionario"],"d":"Un ufficiale del tribunale che è impiegato per eseguire scritti e processi e fare arresti, ecc."}
+{"w":"bailo","p":"sostantivo","en":"an officer of the court who is employed to execute writs and processes and make arrests etc","id":"09833111-n","syn":["baiulo","balio","balivo"],"parent":["funzionario"],"d":"In questa accezione storica, ufficiale di tribunale incaricato di eseguire provvedimenti e arresti."}
 {"w":"direttorio","p":"sostantivo","en":"a group of persons chosen to govern the affairs of a corporation or other large institution","id":"08380768-n","syn":["cda"],"parent":["censura"],"d":"Un gruppo di persone scelto per governare gli affari di una società o di un'altra grande istituzione."}
 {"w":"endoderma","p":"sostantivo","en":"the inner germ layer that develops into the lining of the digestive and respiratory systems","id":"01464573-n","syn":["entoderma"],"parent":[],"d":"Lo strato germinale interno che si sviluppa nel rivestimento del sistema digestivo e respiratorio."}
 {"w":"gattopardo","p":"sostantivo","en":"slender long-legged African wildcat having large untufted ears and tawny black-spotted coat","id":"02126139-n","syn":["servalo"],"parent":[],"d":"Snello gatto selvatico africano dalle gambe lunghe con grandi orecchie non taftate e pelo tawny macchiato di nero."}
@@ -4796,7 +4796,7 @@
 {"w":"passaporto","p":"sostantivo","en":"a document issued by a country to a citizen allowing that person to travel abroad and re-enter the home country","id":"06500937-n","syn":[],"parent":[],"d":"Un documento rilasciato da un paese a un cittadino che consente a tale persona di viaggiare all'estero e rientrare nel paese di origine."}
 {"w":"vanessa","p":"sostantivo","en":"any of several brightly colored butterflies","id":"02276258-n","syn":[],"parent":[],"d":"Qualsiasi di molte farfalle dai colori vivaci."}
 {"w":"disperato","p":"aggettivo","en":"arising from or marked by despair or loss of hope","id":"01229826-a","syn":[],"parent":[],"d":"Sorgere da o segnato dalla disperazione o dalla perdita di speranza."}
-{"w":"vedova","p":"sostantivo","en":"a woman whose husband is dead especially one who has not remarried","id":"10780284-n","syn":[],"parent":["donna"],"d":"Una donna il cui marito è morto soprattutto uno che non si è risposato."}
+{"w":"vedova","p":"sostantivo","en":"a woman whose husband is dead especially one who has not remarried","id":"10780284-n","syn":[],"parent":["donna"],"d":"Donna alla quale è morto il coniuge, specialmente se non si è risposata."}
 {"w":"undici","p":"aggettivo","en":"being one more than ten","id":"02187379-a","syn":[],"parent":[],"d":"Essere uno in più di dieci."}
 {"w":"chip","p":"sostantivo","en":"electronic equipment consisting of a small crystal of a silicon semiconductor fabricated to carry out a number of electronic functions in an integrated circuit","id":"03020034-n","syn":[],"parent":[],"d":"Apparecchiature elettroniche costituite da un piccolo cristallo di un semiconduttore di silicio fabbricato per svolgere una serie di funzioni elettroniche in un circuito integrato."}
 {"w":"stabile","p":"aggettivo","en":"resistant to change of position or condition","id":"02290998-a","syn":[],"parent":[],"d":"Resistente al cambiamento di posizione o condizione."}
@@ -4836,7 +4836,7 @@
 {"w":"aprile","p":"sostantivo","en":"the month following March and preceding May","id":"15211189-n","syn":[],"parent":[],"d":"Il mese successivo a marzo e maggio precedente."}
 {"w":"generoso","p":"aggettivo","en":"not petty in character and mind","id":"01114434-a","syn":[],"parent":[],"d":"Non meschino nel carattere e nella mente."}
 {"w":"martello","p":"sostantivo","en":"the ossicle attached to the eardrum","id":"05325943-n","syn":[],"parent":[],"d":"L'ossicolo attaccato al timpano."}
-{"w":"campus","p":"sostantivo","en":"a field on which the buildings of a university are situated","id":"08518374-n","syn":[],"parent":["campo"],"d":"Un campo su cui si trovano gli edifici di un'università."}
+{"w":"campus","p":"sostantivo","en":"a field on which the buildings of a university are situated","id":"08518374-n","syn":[],"parent":["campo"],"d":"Area che ospita gli edifici, i servizi e gli spazi comuni di un’università."}
 {"w":"microfono","p":"sostantivo","en":"device for converting sound waves into electrical energy","id":"03759954-n","syn":[],"parent":[],"d":"Dispositivo per convertire le onde sonore in energia elettrica."}
 {"w":"adolescente","p":"aggettivo","en":"being of the age 13 through 19","id":"01647983-a","syn":[],"parent":[],"d":"Essere di età compresa tra 13 e 19."}
 {"w":"talpa","p":"sostantivo","en":"small velvety-furred burrowing mammal having small eyes and fossorial forefeet","id":"01889520-n","syn":[],"parent":["insettivoro"],"d":"Piccolo mammifero scavato vellutato con piccoli occhi e zampe anteriori."}
@@ -4890,7 +4890,7 @@
 {"w":"scudo","p":"sostantivo","en":"a protective covering or structure","id":"04192858-n","syn":[],"parent":["protezione"],"d":"Un rivestimento protettivo o una struttura."}
 {"w":"prato","p":"sostantivo","en":"a field of cultivated and mowed grass","id":"08591592-n","syn":[],"parent":["campo"],"d":"Un campo di erba coltivata e falciata."}
 {"w":"scattare","p":"verbo","en":"move or act with a sudden increase in speed or energy","id":"01884126-v","syn":[],"parent":["andare"],"d":"Muoversi o agire con un improvviso aumento di velocità o di energia."}
-{"w":"vulnerabile","p":"aggettivo","en":"susceptible to attack","id":"02523275-a","syn":[],"parent":[],"d":"Suscettibili di attaccare."}
+{"w":"vulnerabile","p":"aggettivo","en":"susceptible to attack","id":"02523275-a","syn":[],"parent":[],"d":"Che può subire un danno o essere colpito da un attacco."}
 {"w":"cecchino","p":"sostantivo","en":"a marksman who shoots at people from a concealed place","id":"10616899-n","syn":[],"parent":[],"d":"Un tiratore che spara alla gente da un luogo nascosto."}
 {"w":"messicano","p":"aggettivo","en":"of or relating to Mexico or its inhabitants","id":"03026902-a","syn":[],"parent":[],"d":"Del Messico o dei suoi abitanti."}
 {"w":"attentato","p":"sostantivo","en":"the act of attacking","id":"00773814-n","syn":[],"parent":["crimine"],"d":"L'atto di attaccare."}
@@ -5363,7 +5363,7 @@
 {"w":"epatite","p":"sostantivo","en":"inflammation of the liver caused by a virus or a toxin","id":"14130354-n","syn":[],"parent":["morbo"],"d":"Infiammazione del fegato causata da un virus o una tossina."}
 {"w":"fisco","p":"sostantivo","en":"the bureau of the Treasury Department responsible for tax collections","id":"08143321-n","syn":[],"parent":["agenzia"],"d":"L'ufficio del Dipartimento del Tesoro responsabile delle riscossioni fiscali."}
 {"w":"sbarco","p":"sostantivo","en":"the act of passengers and crew getting off of a ship or aircraft","id":"00058002-n","syn":[],"parent":[],"d":"L'atto dei passeggeri e dell'equipaggio di scendere da una nave o da un aereo."}
-{"w":"disoccupazione","p":"sostantivo","en":"the state of being unemployed or not having a job","id":"13968308-n","syn":[],"parent":["stato"],"d":"Lo stato di essere disoccupati o non avere un lavoro."}
+{"w":"disoccupazione","p":"sostantivo","en":"the state of being unemployed or not having a job","id":"13968308-n","syn":[],"parent":["stato"],"d":"Condizione di chi è senza lavoro."}
 {"w":"spider","p":"sostantivo","en":"an open automobile having a front seat and a rumble seat","id":"04097373-n","syn":[],"parent":["auto"],"d":"Un'automobile aperta con un sedile anteriore e un sedile rumble."}
 {"w":"caramello","p":"sostantivo","en":"firm chewy candy made from caramelized sugar and butter and milk","id":"07601809-n","syn":[],"parent":["caramella"],"d":"Candy masticabile di zucchero caramellato, burro e latte."}
 {"w":"bacheca","p":"sostantivo","en":"a glass container used to store and display items in a shop or museum or home","id":"02975212-n","syn":[],"parent":["contenitore"],"d":"Un contenitore di vetro utilizzato per memorizzare ed esporre oggetti in un negozio, museo o casa."}
@@ -5869,7 +5869,7 @@
 {"w":"macedonia","p":"sostantivo","en":"salad composed of fruits","id":"07807922-n","syn":[],"parent":["insalata"],"d":"Insalata composta da frutta."}
 {"w":"laptop","p":"sostantivo","en":"a portable computer small enough to use in your lap","id":"03642806-n","syn":[],"parent":["portatile"],"d":"Un computer portatile abbastanza piccolo da poter essere utilizzato in grembo."}
 {"w":"intimidazione","p":"sostantivo","en":"the act of intimidating a weaker person to make them do something","id":"01222477-n","syn":[],"parent":[],"d":"L'atto di intimidire una persona più debole per farle fare qualcosa."}
-{"w":"mastino","p":"sostantivo","en":"an old breed of powerful deep-chested smooth-coated dog used chiefly as a watchdog and guard dog","id":"02108254-n","syn":[],"parent":[],"d":"Una vecchia razza di potente cane dal petto profondo con rivestimento liscio utilizzato principalmente come cane da guardia e cane da guardia."}
+{"w":"mastino","p":"sostantivo","en":"an old breed of powerful deep-chested smooth-coated dog used chiefly as a watchdog and guard dog","id":"02108254-n","syn":[],"parent":[],"d":"Cane robusto di antica razza, a pelo corto e petto largo, impiegato soprattutto per la guardia."}
 {"w":"lievito","p":"sostantivo","en":"a substance used to produce fermentation in dough or a liquid","id":"14934031-n","syn":[],"parent":[],"d":"Sostanza utilizzata per produrre la fermentazione in pasta o in un liquido."}
 {"w":"paternità","p":"sostantivo","en":"the kinship relation between an offspring and the father","id":"13813898-n","syn":[],"parent":["parentela"],"d":"Il rapporto di parentela tra una prole e il padre."}
 {"w":"fetale","p":"aggettivo","en":"of or relating to a fetus","id":"02892819-a","syn":[],"parent":[],"d":"Di o relativi ad un feto."}
@@ -5879,7 +5879,7 @@
 {"w":"contrattaccare","p":"verbo","en":"make a counterattack","id":"01125084-v","syn":[],"parent":["assalire"],"d":"Fai un contrattacco."}
 {"w":"perenne","p":"aggettivo","en":"lasting three seasons or more","id":"00678473-a","syn":[],"parent":[],"d":"Dura tre stagioni o più."}
 {"w":"casta","p":"sostantivo","en":"a social class separated from others by distinctions of hereditary rank or profession or wealth","id":"08306047-n","syn":[],"parent":["ceto"],"d":"Una classe sociale separata dagli altri da distinzioni di rango ereditario o professione o ricchezza."}
-{"w":"planetario","p":"aggettivo","en":"of or relating to or resembling the physical or orbital characteristics of a planet or the planets","id":"02778668-a","syn":[],"parent":[],"d":"Di o relativi o simili alle caratteristiche fisiche o orbitali di un pianeta o dei pianeti."}
+{"w":"planetario","p":"aggettivo","en":"of or relating to or resembling the physical or orbital characteristics of a planet or the planets","id":"02778668-a","syn":[],"parent":[],"d":"Relativo alla struttura fisica o al moto orbitale dei pianeti."}
 {"w":"megafono","p":"sostantivo","en":"a cone-shaped acoustic device held to the mouth to intensify and direct the human voice","id":"03743279-n","syn":[],"parent":[],"d":"Un dispositivo acustico a forma di cono tenuto alla bocca per intensificare e dirigere la voce umana."}
 {"w":"naufragio","p":"sostantivo","en":"an accident that destroys a ship at sea","id":"07353075-n","syn":[],"parent":["accidente"],"d":"Un incidente che distrugge una nave in mare."}
 {"w":"fumatore","p":"sostantivo","en":"a person who smokes tobacco","id":"10614976-n","syn":[],"parent":["consumatore"],"d":"Una persona che fuma tabacco."}
@@ -6076,7 +6076,7 @@
 {"w":"borraccia","p":"sostantivo","en":"a bottle for holding water","id":"04557648-n","syn":[],"parent":["bottiglia"],"d":"Una bottiglia per trattenere l'acqua."}
 {"w":"aerobica","p":"sostantivo","en":"exercise that increases the need for oxygen","id":"00625858-n","syn":[],"parent":[],"d":"Esercizio che aumenta la necessità di ossigeno."}
 {"w":"intolleranza","p":"sostantivo","en":"impatience with annoyances","id":"04642746-n","syn":[],"parent":["impazienza"],"d":"L'impazienza con i fastidi."}
-{"w":"costruttivo","p":"aggettivo","en":"constructing or tending to construct or improve or promote development","id":"00584820-a","syn":[],"parent":[],"d":"Costruire o tendere a costruire o migliorare o promuovere lo sviluppo."}
+{"w":"costruttivo","p":"aggettivo","en":"constructing or tending to construct or improve or promote development","id":"00584820-a","syn":[],"parent":[],"d":"Che favorisce lo sviluppo o il miglioramento di qualcosa."}
 {"w":"iscrivere","p":"verbo","en":"register formally as a participant or member","id":"02471327-v","syn":[],"parent":["immatricolare"],"d":"Registrati formalmente come partecipante o membro."}
 {"w":"limo","p":"sostantivo","en":"mud or clay or small rocks deposited by a river or lake","id":"15042052-n","syn":[],"parent":["terra"],"d":"Fango o argilla o piccole rocce depositate da un fiume o lago."}
 {"w":"runa","p":"sostantivo","en":"any character from an ancient Germanic alphabet used in Scandinavia from the 3rd century to the Middle Ages","id":"06840187-n","syn":[],"parent":["carattere"],"d":"Qualsiasi carattere da un antico alfabeto germanico utilizzato in Scandinavia dal III secolo al Medioevo."}
@@ -7027,7 +7027,7 @@
 {"w":"isolano","p":"sostantivo","en":"an inhabitant of an island","id":"10217436-n","syn":[],"parent":["abitante"],"d":"Abitante di un'isola."}
 {"w":"lapidare","p":"verbo","en":"kill by throwing stones at","id":"01323518-v","syn":[],"parent":["ammazzare"],"d":"Uccidi lanciando pietre."}
 {"w":"locatore","p":"sostantivo","en":"someone who grants a lease","id":"10255096-n","syn":[],"parent":["padrona"],"d":"Qualcuno che concede un contratto di locazione."}
-{"w":"malfidato","p":"aggettivo","en":"having or showing distrust","id":"02463154-a","syn":[],"parent":[],"d":"Avere o mostrare sfiducia."}
+{"w":"malfidato","p":"aggettivo","en":"having or showing distrust","id":"02463154-a","syn":[],"parent":[],"d":"Che tende a diffidare degli altri o dimostra scarso affidamento in loro."}
 {"w":"metastatizzare","p":"verbo","en":"spread throughout the body","id":"00104667-v","syn":[],"parent":["veicolare"],"d":"Diffondere in tutto il corpo."}
 {"w":"montepremi","p":"sostantivo","en":"any money given as a prize","id":"13268758-n","syn":[],"parent":["premio"],"d":"Tutti i soldi dati come premio."}
 {"w":"numeratore","p":"sostantivo","en":"the dividend of a fraction","id":"13732871-n","syn":[],"parent":[],"d":"Il dividendo di una frazione."}
@@ -7036,7 +7036,7 @@
 {"w":"pettorina","p":"sostantivo","en":"an ornamental white cravat","id":"03814727-n","syn":[],"parent":[],"d":"Cravat bianco ornamentale."}
 {"w":"pigiare","p":"verbo","en":"crush as if by treading on","id":"01594664-v","syn":[],"parent":["maciullare"],"d":"Schiacciare come se calpestando."}
 {"w":"placcare","p":"verbo","en":"coat with a layer of metal","id":"01395049-v","syn":[],"parent":["coprire"],"d":"Rivestimento con uno strato di metallo."}
-{"w":"posateria","p":"sostantivo","en":"silverware eating utensils","id":"03361837-n","syn":[],"parent":["argenteria"],"d":"Utensili da cucina in argento."}
+{"w":"posateria","p":"sostantivo","en":"silverware eating utensils","id":"03361837-n","syn":[],"parent":["argenteria"],"d":"In questa accezione, l’insieme delle posate d’argento."}
 {"w":"ruttare","p":"verbo","en":"expel gas from the stomach","id":"00003431-v","syn":[],"parent":["emanare"],"d":"Espellere gas dallo stomaco."}
 {"w":"saggista","p":"sostantivo","en":"a writer of literary works","id":"10064405-n","syn":[],"parent":["autore"],"d":"Scrittore di opere letterarie."}
 {"w":"sierologico","p":"aggettivo","en":"of or relating to serology","id":"02987760-a","syn":[],"parent":[],"d":"Di o relativi alla sierologia."}
@@ -7516,7 +7516,7 @@
 {"w":"emendare","p":"verbo","en":"make improvements or corrections to","id":"00207911-v","syn":[],"parent":["migliorare"],"d":"Apportare miglioramenti o correzioni."}
 {"w":"futilmente","p":"avverbio","en":"in a futile and unproductive manner","id":"00031214-r","syn":[],"parent":[],"d":"In modo futile e improduttivo."}
 {"w":"incombustibile","p":"aggettivo","en":"not capable of igniting and burning","id":"00474043-a","syn":[],"parent":[],"d":"Non in grado di accendere e bruciare."}
-{"w":"incontinenza","p":"sostantivo","en":"involuntary urination or defecation","id":"13496972-n","syn":[],"parent":["escrezione"],"d":"Minzione involontaria o defecazione."}
+{"w":"incontinenza","p":"sostantivo","en":"involuntary urination or defecation","id":"13496972-n","syn":[],"parent":["escrezione"],"d":"Perdita involontaria di urina o di feci."}
 {"w":"incorruttibilità","p":"sostantivo","en":"the incapability of being corrupted","id":"04870206-n","syn":[],"parent":["dirittura"],"d":"L’incapacità di essere corrotti."}
 {"w":"intontimento","p":"sostantivo","en":"a feeling of stupefied astonishment","id":"07510495-n","syn":[],"parent":["attonimento"],"d":"Una sensazione di stupore stupefatto."}
 {"w":"intrinsecamente","p":"avverbio","en":"with respect to its inherent nature","id":"00036762-r","syn":[],"parent":[],"d":"Rispetto alla sua natura intrinseca."}
@@ -7817,7 +7817,7 @@
 {"w":"amorfo","p":"aggettivo","en":"having no definite form or distinct shape","id":"02151837-a","syn":[],"parent":[],"d":"Non avere una forma definita o una forma distinta."}
 {"w":"antracosi","p":"sostantivo","en":"lung disease caused by inhaling coal dust","id":"14150210-n","syn":[],"parent":[],"d":"Malattia polmonare causata dall'inalazione di polvere di carbone."}
 {"w":"arbitrale","p":"aggettivo","en":"relating to or resulting from arbitration","id":"02637730-a","syn":[],"parent":[],"d":"Relativo o derivante da arbitrato."}
-{"w":"artrocentesi","p":"sostantivo","en":"removal of fluid from a joint by centesis","id":"00943861-n","syn":[],"parent":[],"d":"Rimozione del fluido da un giunto per centesi."}
+{"w":"artrocentesi","p":"sostantivo","en":"removal of fluid from a joint by centesis","id":"00943861-n","syn":[],"parent":[],"d":"Prelievo di liquido da un’articolazione mediante una puntura."}
 {"w":"biofisica","p":"sostantivo","en":"physics as applied to biological problems","id":"06097478-n","syn":[],"parent":["fisica"],"d":"Fisica applicata ai problemi biologici."}
 {"w":"bronzina","p":"sostantivo","en":"a brass bushing or a lining for a bearing","id":"14773989-n","syn":[],"parent":["ottone"],"d":"Una boccola in ottone o una fodera per un cuscinetto."}
 {"w":"citologico","p":"aggettivo","en":"of or relating to the science of cytology","id":"02709752-a","syn":[],"parent":[],"d":"Di o relativi alla scienza della citologia."}
@@ -8234,7 +8234,7 @@
 {"w":"secernere","p":"verbo","en":"generate and separate from cells or bodily fluids","id":"00069295-v","syn":[],"parent":["stillare"],"d":"Generare e separare da cellule o fluidi corporei."}
 {"w":"semantico","p":"aggettivo","en":"of or relating to meaning or the study of meaning","id":"02842042-a","syn":[],"parent":[],"d":"Di o in relazione al significato o allo studio del significato."}
 {"w":"specificità","p":"sostantivo","en":"the quality of being specific rather than general","id":"04762915-n","syn":[],"parent":[],"d":"La qualità di essere specifici piuttosto che generali."}
-{"w":"sporofillo","p":"sostantivo","en":"leaf in ferns and mosses that bears the sporangia","id":"13091620-n","syn":[],"parent":["chioma"],"d":"Foglia in felci e muschi che porta la sporangia."}
+{"w":"sporofillo","p":"sostantivo","en":"leaf in ferns and mosses that bears the sporangia","id":"13091620-n","syn":[],"parent":["chioma"],"d":"Foglia che porta gli sporangi, strutture nelle quali si formano le spore."}
 {"w":"sproloquiare","p":"verbo","en":"continue talking or writing in a desultory manner","id":"02684453-v","syn":[],"parent":["continuare"],"d":"Continuare a parlare o scrivere in modo dissoluto."}
 {"w":"trasfigurazione","p":"sostantivo","en":"the act of transforming so as to exalt or glorify","id":"00399717-n","syn":[],"parent":[],"d":"L’atto di trasformare per esaltare o glorificare."}
 {"w":"troika","p":"sostantivo","en":"a Russian carriage pulled by three horses abreast","id":"04486616-n","syn":[],"parent":[],"d":"Una carrozza russa trainata da tre cavalli."}
@@ -8514,7 +8514,7 @@
 {"w":"polverizzare","p":"verbo","en":"make into a powder by breaking up or cause to become dust","id":"00332154-v","syn":[],"parent":["disgregarsi"],"d":"Trasformare in una polvere rompendo o causare a diventare polvere."}
 {"w":"purgare","p":"verbo","en":"edit by omitting or modifying parts considered indelicate","id":"00201034-v","syn":[],"parent":["diminuire"],"d":"Modifica omettendo o modificando parti considerate indelicate."}
 {"w":"rabdomante","p":"sostantivo","en":"someone who uses a divining rod to find underground water","id":"10770891-n","syn":[],"parent":["aruspice"],"d":"Qualcuno che usa una verga divinatrice per trovare l'acqua sotterranea."}
-{"w":"ruzzolare","p":"verbo","en":"gather into a huge mass and roll down a mountain, of snow","id":"01966706-v","syn":[],"parent":["abbassarsi"],"d":"Radunatevi in una massa enorme e rotolate giù per una montagna, di neve."}
+{"w":"ruzzolare","p":"verbo","en":"gather into a huge mass and roll down a mountain, of snow","id":"01966706-v","syn":[],"parent":["abbassarsi"],"d":"In riferimento alla neve, rotolare lungo un pendio raccogliendosi in una massa sempre più grande."}
 {"w":"sentina","p":"sostantivo","en":"where the sides of the vessel curve in to form the bottom","id":"02838014-n","syn":[],"parent":["basso"],"d":"Dove i lati della nave curvano per formare il fondo."}
 {"w":"sinfonico","p":"aggettivo","en":"relating to or characteristic or suggestive of a symphony","id":"03002040-a","syn":[],"parent":[],"d":"Relativo o caratteristico o suggestivo di una sinfonia."}
 {"w":"smegma","p":"sostantivo","en":"a white secretion of the sebaceous glands of the foreskin","id":"05417162-n","syn":[],"parent":["sebo"],"d":"Una secrezione bianca delle ghiandole sebacee del prepuzio."}
@@ -8662,7 +8662,7 @@
 {"w":"introspezione","p":"sostantivo","en":"the contemplation of your own thoughts and desires and conduct","id":"05786655-n","syn":[],"parent":["cogitazione"],"d":"La contemplazione dei vostri pensieri, desideri e comportamenti."}
 {"w":"liofilizzare","p":"verbo","en":"preserve by rapid freezing and subsequently drying in a vacuum","id":"00211852-v","syn":[],"parent":[],"d":"Conservare mediante congelamento rapido e successivamente asciugatura sotto vuoto."}
 {"w":"microelettronica","p":"sostantivo","en":"the branch of electronics that deals with miniature components","id":"06115179-n","syn":[],"parent":["elettronica"],"d":"Il ramo dell'elettronica che si occupa di componenti in miniatura."}
-{"w":"neurotrasmettitore","p":"sostantivo","en":"a neurochemical that transmits nerve impulses across a synapse","id":"14807558-n","syn":[],"parent":[],"d":"Un neurochimico che trasmette impulsi nervosi attraverso una sinapsi."}
+{"w":"neurotrasmettitore","p":"sostantivo","en":"a neurochemical that transmits nerve impulses across a synapse","id":"14807558-n","syn":[],"parent":[],"d":"Sostanza chimica con cui una cellula nervosa trasmette un segnale attraverso una sinapsi."}
 {"w":"neutralizzazione","p":"sostantivo","en":"action intended to nullify the effects of some previous action","id":"00233386-n","syn":[],"parent":["annullamento"],"d":"Azione intesa a annullare gli effetti di alcune azioni precedenti."}
 {"w":"novilunio","p":"sostantivo","en":"the time at which the Moon appears as a narrow waxing crescent","id":"15206943-n","syn":[],"parent":[],"d":"Il tempo in cui la Luna appare come una stretta crescente mezzaluna."}
 {"w":"orice","p":"sostantivo","en":"large African antelope with long straight nearly upright horns","id":"02428349-n","syn":[],"parent":["antilope"],"d":"Grande antilope africana con lunghi corni diritti quasi eretti."}
@@ -9016,7 +9016,7 @@
 {"w":"biomedico","p":"aggettivo","en":"relating to the activities and applications of science to clinical medicine","id":"02760316-a","syn":[],"parent":[],"d":"Relativo alle attività e alle applicazioni della scienza alla medicina clinica."}
 {"w":"branchia","p":"sostantivo","en":"respiratory organ of aquatic animals that breathe oxygen dissolved in water","id":"02510769-n","syn":[],"parent":[],"d":"Organo respiratorio di animali acquatici che respirano ossigeno disciolto in acqua."}
 {"w":"escara","p":"sostantivo","en":"a dry scab formed on the skin following a burn or cauterization of the skin","id":"05264417-n","syn":[],"parent":["crosta"],"d":"Una crosta secca si è formata sulla pelle a seguito di una bruciatura o cauterizzazione della pelle."}
-{"w":"forgia","p":"sostantivo","en":"furnace consisting of a special hearth where metal is heated before shaping","id":"03383821-n","syn":[],"parent":[],"d":"Fornace costituita da uno speciale focolare dove il metallo viene riscaldato prima di modellare."}
+{"w":"forgia","p":"sostantivo","en":"furnace consisting of a special hearth where metal is heated before shaping","id":"03383821-n","syn":[],"parent":[],"d":"Focolare in cui si scalda il metallo prima di lavorarlo."}
 {"w":"mandrino","p":"sostantivo","en":"any of various rotating shafts that serve as axes for larger rotating parts","id":"04277493-n","syn":[],"parent":["alberino"],"d":"Uno qualsiasi dei vari alberi rotanti che fungono da assi per le parti rotanti più grandi."}
 {"w":"masticazione","p":"sostantivo","en":"biting and grinding food in your mouth so it becomes soft enough to swallow","id":"00278810-n","syn":[],"parent":[],"d":"Mordere e macinare il cibo in bocca in modo che diventi abbastanza morbido da deglutire."}
 {"w":"meconio","p":"sostantivo","en":"thick dark green mucoid material that is the first feces of a newborn child","id":"14855150-n","syn":[],"parent":["escrementi"],"d":"Materiale mucoide verde scuro spesso che è le prime feci di un neonato."}
@@ -9111,7 +9111,7 @@
 {"w":"endoscopia","p":"sostantivo","en":"visual examination of the interior of a hollow body organ by use of an endoscope","id":"00642045-n","syn":[],"parent":["controllo"],"d":"Esame visivo dell'interno di un organo corporeo cavo mediante un endoscopio."}
 {"w":"giunco","p":"sostantivo","en":"grasslike plants growing in wet places and having cylindrical often hollow stems","id":"11743294-n","syn":[],"parent":[],"d":"Piante erbacee che crescono in luoghi umidi e con steli cilindrici spesso cavi."}
 {"w":"minimizzazione","p":"sostantivo","en":"the act of reducing something to the least possible amount or degree or position","id":"00355919-n","syn":[],"parent":["abbassamento"],"d":"L’atto di ridurre qualcosa al minor grado o posizione possibile."}
-{"w":"nespolo","p":"sostantivo","en":"small deciduous Eurasian tree cultivated for its fruit that resemble crab apples","id":"12636224-n","syn":[],"parent":[],"d":"Piccolo albero deciduo eurasiatico coltivato per i suoi frutti che assomigliano a mele di granchio."}
+{"w":"nespolo","p":"sostantivo","en":"small deciduous Eurasian tree cultivated for its fruit that resemble crab apples","id":"12636224-n","syn":[],"parent":[],"d":"Piccolo albero eurasiatico a foglie caduche, coltivato per le nespole, frutti che ricordano piccole mele selvatiche."}
 {"w":"okapi","p":"sostantivo","en":"similar to the giraffe but smaller with much shorter neck and stripe on the legs","id":"02439398-n","syn":[],"parent":["camelopardo"],"d":"Simile alla giraffa ma più piccola con collo molto più corto e striscia sulle gambe."}
 {"w":"opportunismo","p":"sostantivo","en":"taking advantage of opportunities without regard for the consequences for others","id":"04835488-n","syn":[],"parent":["egoismo"],"d":"Sfruttare le opportunità senza tener conto delle conseguenze per gli altri."}
 {"w":"palizzata","p":"sostantivo","en":"fortification consisting of a strong fence made of stakes driven into the ground","id":"03878963-n","syn":[],"parent":["fortificazione"],"d":"Fortificazione costituita da una forte recinzione fatta di pali spinti nel terreno."}

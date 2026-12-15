@@ -50,11 +50,16 @@ class Entry {
       example = data['e'],
       etymology = data['ety'],
       wiki = data['wiki'],
+      otherSenses = [
+        for (final item in data['alt'] ?? [])
+          (item['p'] as String, item['d'] as String),
+      ],
       wordnet = data['wn'] as Map<String, dynamic>?,
       ipa = data['ipa'];
   final String word, pos, meaning, source, clue;
   final String? example, ipa, etymology, wiki;
   final Map<String, dynamic>? wordnet;
+  final List<(String, String)> otherSenses;
 }
 
 class Lexicon {
@@ -64,7 +69,8 @@ class Lexicon {
   final List<String> words, folded;
   final List<int> first, pool;
   final Map<String, int> ids, counts;
-  final Map<int, Future<List<Entry>>> _parts = {};
+  final Map<int, List<Entry>> _parts = {};
+  final Map<int, Future<List<Entry>>> _loading = {};
   static Future<Lexicon> open() async {
     final files = await Future.wait(
       [
@@ -85,14 +91,23 @@ class Lexicon {
   Future<Entry> entry(String word) async {
     final id = ids[word]!;
     final part = id ~/ 256;
-    final page = await (_parts[part] ??= rootBundle
-        .loadString('assets/lexicon/part-$part.json')
-        .then(
-          (s) => (jsonDecode(s) as List)
-              .map((r) => Entry(r))
-              .toList(growable: false),
-        ));
+    final loaded = _parts[part];
+    if (loaded != null) return loaded[id % 256];
+    final page = await (_loading[part] ??= _loadPart(part));
     return page[id % 256];
+  }
+
+  Future<List<Entry>> _loadPart(int part) async {
+    try {
+      final text = await rootBundle.loadString(
+        'assets/lexicon/part-$part.json',
+      );
+      return _parts[part] = (jsonDecode(text) as List)
+          .map((r) => Entry(r))
+          .toList(growable: false);
+    } finally {
+      _loading.remove(part);
+    }
   }
 
   String scheduled(int day, int anchor, int seed) {

@@ -67,6 +67,7 @@ class _HomeState extends State<Home> {
                         LayoutBuilder(
                           builder: (ctx, b) {
                             final card = FutureBuilder<Entry>(
+                              key: ValueKey(j.today),
                               future: j.lex.entry(j.today),
                               builder: (ctx, s) => s.hasData
                                   ? CalendarLeaf(

@@ -1,8 +1,10 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:verbario/crossword.dart';
 import 'package:verbario/design.dart';
+import 'package:verbario/game.dart';
 import 'package:verbario/home.dart';
 import 'package:verbario/journal.dart';
 import 'package:verbario/lexicon.dart';
@@ -103,12 +105,64 @@ void main() {
     await again.finish();
     expect(again.completed, 1);
   });
+  testWidgets(
+    'Uno schema personale si completa da tastiera e propone il successivo',
+    (t) async {
+      SharedPreferences.setMockInitialValues({});
+      final journal = await t.runAsync(() async {
+        final j = await Journal.open(at: DateTime(2026, 9, 1));
+        for (var day = 2; day <= 6; day++) {
+          await j.visit(DateTime(2026, 9, day));
+        }
+        await Future.wait(j.collected.map(j.lex.entry));
+        return j;
+      });
+      final j = journal!;
+      final puzzle = j.getOrCreate();
+      await t.binding.setSurfaceSize(const Size(800, 1400));
+      addTearDown(() => t.binding.setSurfaceSize(null));
+      await t.pumpWidget(
+        MaterialApp(
+          theme: makeTheme('Salvia', false),
+          home: Play(j: j, puzzle: puzzle, sample: false),
+        ),
+      );
+      await t.pumpAndSettle();
+      for (final entry in puzzle.letters.entries) {
+        final (x, y) = entry.key;
+        final label = 'Casella ${y + 1}, ${x + 1},';
+        final tile = find.byWidgetPredicate(
+          (w) => w is Semantics && (w.properties.label ?? '').startsWith(label),
+        );
+        await t.tap(tile);
+        final letter = entry.value.toLowerCase();
+        await t.sendKeyEvent(
+          LogicalKeyboardKey.findKeyByKeyId(letter.codeUnitAt(0))!,
+          character: letter,
+        );
+        await t.pump();
+      }
+      await t.tap(find.text('Verifica'));
+      await t.pumpAndSettle();
+      expect(find.text('Schema completato'), findsOneWidget);
+      expect(j.completed, 1);
+      await t.tap(find.text('Nuovo schema'));
+      await t.pumpAndSettle();
+      expect(find.text('Schema 2'), findsOneWidget);
+      expect(j.game['ink'], isEmpty);
+      expect(j.game['won'], isFalse);
+    },
+  );
   testWidgets('Dal calendario si consulta una voce futura senza sbloccarla', (
     t,
   ) async {
     SharedPreferences.setMockInitialValues({});
     final j = await t.runAsync(() => Journal.open(at: DateTime(2026, 12, 15)));
     final other = ['trama', 'quiete'].firstWhere((w) => w != j!.today);
+    await t.runAsync(() async {
+      await j!.lex.entry(j.today);
+      await j.lex.entry(other);
+    });
     await t.pumpWidget(
       MaterialApp(
         locale: const Locale('it'),

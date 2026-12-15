@@ -17,7 +17,15 @@ class Journal extends ChangeNotifier {
   static const key = 'journal.v1';
   Future<void> _pending = Future.value();
   Map<String, dynamic> get days => data['days'];
-  Set<String> get collected => days.values.cast<String>().toSet();
+  List<MapEntry<String, dynamic>> get history =>
+      days.entries
+          .where(
+            (e) => lex.ids.containsKey(e.value) && int.tryParse(e.key) != null,
+          )
+          .toList()
+        ..sort((a, b) => int.parse(b.key).compareTo(int.parse(a.key)));
+  Set<String> get collected =>
+      days.values.whereType<String>().where(lex.ids.containsKey).toSet();
   String get palette => data['palette'] ?? 'Salvia';
   bool get sans => data['sans'] ?? false;
   int get completed => data['completed'] ?? 0;
@@ -111,11 +119,13 @@ class Journal extends ChangeNotifier {
 
   Puzzle getOrCreate() {
     final active = data['puzzle'];
-    if (active != null) {
+    if (active != null &&
+        (active['slots'] as List).every((r) => lex.ids.containsKey(r[0]))) {
       return Puzzle(
         (active['slots'] as List).map((r) => Slot.read(r)).toList(),
       );
     }
+    data.remove('puzzle');
     final puzzle = generatePuzzle(
       collected,
       targets[level],

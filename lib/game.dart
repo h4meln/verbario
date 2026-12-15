@@ -295,7 +295,7 @@ class _PlayState extends State<Play> {
           autofocus: true,
           onKeyEvent: (_, ev) {
             if (ev is! KeyDownEvent) return KeyEventResult.ignored;
-            final ch = ev.character?.toUpperCase() ?? '';
+            final ch = fold(ev.character ?? '').toUpperCase();
             if (RegExp(r'^[A-Z]$').hasMatch(ch)) {
               put(ch);
               return KeyEventResult.handled;
@@ -307,6 +307,7 @@ class _PlayState extends State<Play> {
             return KeyEventResult.ignored;
           },
           child: FutureBuilder<Map<String, Entry>>(
+            key: ObjectKey(p),
             future: entries,
             builder: (ctx, s) {
               if (!s.hasData) {
@@ -353,16 +354,16 @@ class _PlayState extends State<Play> {
                           ),
                         LayoutBuilder(
                           builder: (ctx, b) {
-                            final side = (b.maxWidth / p.width).clamp(
-                              28.0,
+                            final side = math.min(
                               45.0,
+                              math.min(b.maxWidth / p.width, 390 / p.height),
                             );
                             final height = side * p.height;
                             return SizedBox(
-                              height: height.clamp(120, 390),
+                              height: math.max(120.0, height),
                               child: InteractiveViewer(
-                                minScale: .65,
-                                maxScale: 2.5,
+                                minScale: 1,
+                                maxScale: math.max(3.0, 60 / side),
                                 constrained: false,
                                 alignment: Alignment.topLeft,
                                 boundaryMargin: const EdgeInsets.all(10),
@@ -394,7 +395,9 @@ class _PlayState extends State<Play> {
                                                           slot.answer.length,
                                                           slot.at,
                                                         ).contains(cell)
-                                                      ? c.primaryContainer
+                                                      ? c.primary.withValues(
+                                                          alpha: .17,
+                                                        )
                                                       : c.surfaceContainerHighest,
                                                   border: Border.all(
                                                     color: c.outlineVariant,
@@ -509,12 +512,20 @@ class _PlayState extends State<Play> {
                                               minHeight: 44,
                                             ),
                                             child: Center(
-                                              child: Text(
-                                                ch,
-                                                style: const TextStyle(
-                                                  fontWeight: FontWeight.w600,
-                                                ),
-                                              ),
+                                              child: ch == '⌫'
+                                                  ? const Icon(
+                                                      Icons.backspace_outlined,
+                                                      size: 18,
+                                                      semanticLabel:
+                                                          'Cancella lettera',
+                                                    )
+                                                  : Text(
+                                                      ch,
+                                                      style: const TextStyle(
+                                                        fontWeight:
+                                                            FontWeight.w600,
+                                                      ),
+                                                    ),
                                             ),
                                           ),
                                         ),

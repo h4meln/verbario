@@ -49,12 +49,7 @@ class _LibraryState extends State<Library> {
     final owned = j.collected;
     final matches = query.trim().isEmpty ? j.lex.words : j.lex.search(query);
     final words = scope == 1 && query.trim().isEmpty
-        ? j.days.entries
-              .toList()
-              .reversed
-              .map((e) => e.value as String)
-              .toSet()
-              .toList()
+        ? j.history.map((e) => e.value as String).toSet().toList()
         : matches
               .where(
                 (w) => scope == 2
@@ -103,8 +98,9 @@ class _LibraryState extends State<Library> {
                       ],
                       onChanged: (s) {
                         setState(() {
-                          if (query.trim().isEmpty && s.trim().isNotEmpty)
+                          if (query.trim().isEmpty && s.trim().isNotEmpty) {
                             scope = 0;
+                          }
                           if (s.trim().isEmpty) scope = 1;
                           query = s;
                         });
@@ -262,7 +258,8 @@ class Detail extends StatelessWidget {
                     Text(switch (e.source) {
                       'wiki' =>
                         'Testo degli autori di Wikizionario · CC BY-SA 4.0',
-                      'generated' => 'Redazione IA di Verbario con riscontro su Wikizionario · CC BY-SA 4.0',
+                      'generated' =>
+                        'Rielaborazione IA da Wikizionario · CC BY-SA 4.0',
                       _ => 'Testo originale di Verbario',
                     }, style: Theme.of(ctx).textTheme.bodySmall),
                     const SizedBox(height: 23),
@@ -280,18 +277,27 @@ class Detail extends StatelessWidget {
                           ),
                         ],
                       ),
-                    if (e.wiki != null)
+                    if (e.wiki != null || e.otherSenses.isNotEmpty)
                       ExpansionTile(
                         tilePadding: EdgeInsets.zero,
-                        title: const Text('Accezione di Wikizionario'),
+                        title: const Text('Accezioni di Wikizionario'),
                         children: [
-                          ListTile(
-                            contentPadding: EdgeInsets.zero,
-                            title: Text(e.wiki!),
-                            subtitle: const Text(
-                              'Autori di Wikizionario · CC BY-SA 4.0',
+                          if (e.wiki != null)
+                            ListTile(
+                              contentPadding: EdgeInsets.zero,
+                              title: Text(e.wiki!),
+                              subtitle: const Text(
+                                'Autori di Wikizionario · CC BY-SA 4.0',
+                              ),
                             ),
-                          ),
+                          for (final (category, gloss) in e.otherSenses)
+                            ListTile(
+                              contentPadding: EdgeInsets.zero,
+                              title: Text(gloss),
+                              subtitle: Text(
+                                '$category · Wikizionario · CC BY-SA 4.0',
+                              ),
+                            ),
                         ],
                       ),
                     if (e.wordnet case final wn?)
@@ -346,13 +352,31 @@ class Detail extends StatelessWidget {
                     ListTile(
                       contentPadding: EdgeInsets.zero,
                       title: const Text('Treccani'),
-                      subtitle: const Text('Consulta il Vocabolario'),
+                      subtitle: const Text('Vocabolario della lingua italiana'),
                       trailing: const Icon(Icons.north_east, size: 18),
                       onTap: () => external(
                         ctx,
                         Uri.https('www.treccani.it', '/vocabolario/$word/'),
                       ),
                     ),
+                    for (final (label, host, path) in [
+                      (
+                        'Il Nuovo De Mauro',
+                        'dizionario.internazionale.it',
+                        '/parola/${fold(word)}',
+                      ),
+                      (
+                        'Sabatini Coletti',
+                        'dizionari.corriere.it',
+                        '/dizionario_italiano/${fold(word)[0].toUpperCase()}/${fold(word)}.shtml',
+                      ),
+                    ])
+                      ListTile(
+                        contentPadding: EdgeInsets.zero,
+                        title: Text(label),
+                        trailing: const Icon(Icons.north_east, size: 18),
+                        onTap: () => external(ctx, Uri.https(host, path)),
+                      ),
                     if (e.source != 'editorial')
                       TextButton(
                         onPressed: () => external(
