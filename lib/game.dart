@@ -83,48 +83,52 @@ class Crosswords extends StatelessWidget {
                             ),
                           ],
                           const SizedBox(height: 14),
-                          FilledButton.icon(
-                            onPressed: () async {
-                              final sample = level < 0;
-                              final puzzle = sample
-                                  ? generatePuzzle(
-                                      [
-                                        'soglia',
-                                        'trama',
-                                        'rugiada',
-                                        'argine',
-                                        'radura',
-                                      ],
-                                      4,
-                                      27,
-                                    )
-                                  : j.getOrCreate();
-                              if (puzzle.slots.length < 2) {
-                                ScaffoldMessenger.of(ctx).showSnackBar(
-                                  const SnackBar(
-                                    content: Text(
-                                      'Servono altre parole con lettere in comune.',
+                          Align(
+                            child: FilledButton.icon(
+                              style: FilledButton.styleFrom(
+                                sizeVariant: ButtonSizeVariant.medium,
+                                shapeVariant: ButtonShapeVariant.round,
+                              ),
+                              iconAlignment: IconAlignment.end,
+                              onPressed: () async {
+                                final sample = level < 0;
+                                final puzzle = sample
+                                    ? generatePuzzle(
+                                        [
+                                          'soglia',
+                                          'trama',
+                                          'rugiada',
+                                          'argine',
+                                          'radura',
+                                        ],
+                                        4,
+                                        27,
+                                      )
+                                    : j.getOrCreate();
+                                if (puzzle.slots.length < 2) {
+                                  ScaffoldMessenger.of(ctx).showSnackBar(
+                                    const SnackBar(
+                                      content: Text(
+                                        'Servono altre parole con lettere in comune.',
+                                      ),
                                     ),
-                                  ),
+                                  );
+                                  return;
+                                }
+                                await openPage(
+                                  ctx,
+                                  Play(j: j, puzzle: puzzle, sample: sample),
                                 );
-                                return;
-                              }
-                              await openPage(
-                                ctx,
-                                Play(j: j, puzzle: puzzle, sample: sample),
-                              );
-                            },
-                            icon: Icon(
-                              level < 0
-                                  ? Icons.visibility_outlined
-                                  : Icons.edit_outlined,
-                            ),
-                            label: Text(
-                              level < 0
-                                  ? 'Prova uno schema di esempio'
-                                  : j.data['puzzle'] == null
-                                  ? 'Inizia lo schema'
-                                  : 'Apri il tuo schema',
+                              },
+                              icon: const Icon(Icons.arrow_forward_rounded),
+                              label: Text(
+                                level < 0
+                                    ? 'Prova un esempio'
+                                    : j.data['puzzle'] == null
+                                    ? 'Inizia lo schema'
+                                    : 'Apri il tuo schema',
+                                textAlign: TextAlign.center,
+                              ),
                             ),
                           ),
                         ],

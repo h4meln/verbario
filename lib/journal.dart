@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'crossword.dart';
 import 'lexicon.dart';
+import 'reading_font.dart';
 
 class Journal extends ChangeNotifier {
   Journal(this.lex, this.prefs, this.data);
@@ -34,7 +35,12 @@ class Journal extends ChangeNotifier {
   double get radius => (data['radius'] as num? ?? 32).toDouble();
   bool get compact => data['compact'] ?? false;
   bool get clock24 => data['clock24'] ?? true;
-  bool get sans => data['sans'] ?? false;
+  String get readingFont {
+    final saved = data['readingFont'];
+    if (saved is String && readingFonts.containsKey(saved)) return saved;
+    return data['sans'] == true ? sans : serif;
+  }
+
   int get completed => data['completed'] ?? 0;
   bool get reminder => data['reminder'] ?? false;
   int get minute => data['minute'] ?? 540;

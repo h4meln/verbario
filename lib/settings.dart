@@ -86,7 +86,7 @@ class _SettingsState extends State<Settings> {
   );
 
   Widget tile(
-    IconData icon,
+    IconData? icon,
     String title,
     String subtitle, {
     VoidCallback? tap,
@@ -97,7 +97,7 @@ class _SettingsState extends State<Settings> {
   }) => ListTile(
     onTap: tap,
     minTileHeight: minHeight,
-    leading: leading(icon, accent: accent),
+    leading: icon == null ? null : leading(icon, accent: accent),
     title: Text(
       title,
       style: accent
@@ -188,28 +188,29 @@ class _SettingsState extends State<Settings> {
   );
 
   Future<void> chooseFont() async {
-    final selected = await showDialog<bool>(
+    final selected = await showDialog<String>(
       context: context,
       builder: (ctx) => AlertDialog(
-        alignment: Alignment.center,
-        icon: const Icon(Icons.font_download_outlined),
-        title: const Text('Carattere di lettura'),
+        scrollable: true,
+        title: const Text('Carattere di lettura', textAlign: TextAlign.start),
         content: Wrap(
           spacing: 8,
           runSpacing: 8,
           children: [
-            for (final name in [serif, sans])
+            for (final name in readingFonts.keys)
               SelectionButton(
                 label: name,
                 textStyle: TextStyle(fontFamily: name, fontSize: 18),
-                selected: j.sans == (name == sans),
-                onPressed: () => Navigator.pop(ctx, name == sans),
+                selected: j.readingFont == name,
+                showCheck: false,
+                minimumSize: const Size(0, 48),
+                onPressed: () => Navigator.pop(ctx, name),
               ),
           ],
         ),
       ),
     );
-    if (selected != null) await j.setting('sans', selected);
+    if (selected != null) await j.setting('readingFont', selected);
   }
 
   Future<void> chooseRadius() async {
@@ -227,21 +228,10 @@ class _SettingsState extends State<Settings> {
               children: [
                 ExcludeSemantics(
                   child: group(
-                    [
-                      for (final (icon, name) in const [
-                        (Icons.palette_outlined, 'Temi'),
-                        (Icons.font_download_outlined, 'Carattere'),
-                        (Icons.notifications_outlined, 'Promemoria'),
-                      ])
-                        ListTile(
-                          minTileHeight: 60,
-                          leading: Icon(icon, color: c.onSecondaryContainer),
-                          title: Text(
-                            name,
-                            style: TextStyle(color: c.onSecondaryContainer),
-                          ),
-                        ),
-                    ],
+                    List.filled(
+                      3,
+                      const SizedBox(height: 60, width: double.infinity),
+                    ),
                     color: c.secondaryContainer,
                     radius: radius,
                   ),
@@ -250,6 +240,7 @@ class _SettingsState extends State<Settings> {
                   value: radius,
                   min: 8,
                   max: 40,
+                  divisions: 8,
                   semanticFormatterCallback: (v) => 'Raggio ${v.round()}',
                   onChanged: (v) => update(() => radius = v.roundToDouble()),
                 ),
@@ -441,14 +432,7 @@ class _SettingsState extends State<Settings> {
         (v) => j.setting('compact', v),
       ),
     ]),
-    group([
-      tile(
-        Icons.font_download_outlined,
-        'Carattere di lettura',
-        j.sans ? sans : serif,
-        tap: chooseFont,
-      ),
-    ]),
+    group([tile(null, 'Carattere di lettura', j.readingFont, tap: chooseFont)]),
   ];
   List<Widget> themes() => [
     Center(child: ExcludeSemantics(child: _ThemePreview())),
@@ -494,6 +478,8 @@ class _SettingsState extends State<Settings> {
                 SelectionButton(
                   label: 'OLED',
                   icon: Icons.contrast,
+                  minimumSize: const Size(100, 56),
+                  sizeVariant: ButtonSizeVariant.medium,
                   selected: j.appearance == 'OLED',
                   onPressed: () => j.setting('appearance', 'OLED'),
                 ),
@@ -527,26 +513,29 @@ class _SettingsState extends State<Settings> {
             ),
             const SizedBox(height: 18),
             label('Contrasto'),
-            LayoutBuilder(
-              builder: (ctx, constraints) {
-                final scaled = MediaQuery.textScalerOf(ctx).scale(14) / 14;
-                return SegmentedButton<double>(
-                  direction: constraints.maxWidth / scaled < 232
-                      ? Axis.vertical
-                      : Axis.horizontal,
-                  showSelectedIcon: constraints.maxWidth / scaled >= 290,
-                  segments: const [
-                    ButtonSegment(value: 0, label: Text('Base')),
-                    ButtonSegment(value: .5, label: Text('Medio')),
-                    ButtonSegment(value: 1, label: Text('Alto')),
-                  ],
-                  selected: {j.contrast},
-                  onSelectionChanged: (v) => j.setting('contrast', v.single),
-                  style: SegmentedButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(horizontal: 8),
-                  ),
-                );
-              },
+            SizedBox(
+              width: double.infinity,
+              child: LayoutBuilder(
+                builder: (ctx, constraints) {
+                  final scaled = MediaQuery.textScalerOf(ctx).scale(14) / 14;
+                  final vertical = constraints.maxWidth / scaled < 232;
+                  return SegmentedButton<double>(
+                    expandedInsets: vertical ? null : EdgeInsets.zero,
+                    direction: vertical ? Axis.vertical : Axis.horizontal,
+                    showSelectedIcon: constraints.maxWidth / scaled >= 290,
+                    segments: const [
+                      ButtonSegment(value: 0, label: Text('Base')),
+                      ButtonSegment(value: .5, label: Text('Medio')),
+                      ButtonSegment(value: 1, label: Text('Alto')),
+                    ],
+                    selected: {j.contrast},
+                    onSelectionChanged: (v) => j.setting('contrast', v.single),
+                    style: SegmentedButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(horizontal: 8),
+                    ),
+                  );
+                },
+              ),
             ),
           ],
         ),

@@ -35,6 +35,7 @@ class _HomeState extends State<Home> {
   Widget build(BuildContext context) {
     final c = colors(context);
     final date = fromDay(j.day);
+    final reduceMotion = MediaQuery.disableAnimationsOf(context);
     final actionWidth = (164 * MediaQuery.textScalerOf(context).scale(16) / 16)
         .clamp(0.0, MediaQuery.sizeOf(context).width - 32)
         .toDouble();
@@ -223,7 +224,6 @@ class _HomeState extends State<Home> {
         floatingActionButton: MenuAnchor(
           controller: menu,
           childFocusNode: menuFocus,
-          animated: true,
           consumeOutsideTap: true,
           onOpen: () => setState(() {}),
           onClose: () => setState(() {}),
@@ -244,20 +244,31 @@ class _HomeState extends State<Home> {
               ('Dizionario', Icons.search, Library(j: j)),
               ('Cruciverba', Icons.grid_on_rounded, Crosswords(j: j)),
             ])
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 3),
-                child: MenuItemButton(
-                  leadingIcon: Icon(icon),
-                  onPressed: () => go(page),
-                  style: MenuItemButton.styleFrom(
-                    backgroundColor: c.primaryContainer,
-                    foregroundColor: c.onPrimaryContainer,
-                    iconColor: c.onPrimaryContainer,
-                    minimumSize: const Size(0, 52),
-                    shape: const StadiumBorder(),
-                    padding: const EdgeInsets.symmetric(horizontal: 20),
+              TweenAnimationBuilder<double>(
+                tween: Tween(begin: 1.0, end: 0.0),
+                duration: reduceMotion
+                    ? Duration.zero
+                    : const Duration(milliseconds: 240),
+                curve: Curves.easeOutCubic,
+                builder: (context, offset, child) => FractionalTranslation(
+                  translation: Offset(offset, 0),
+                  child: child,
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 3),
+                  child: MenuItemButton(
+                    leadingIcon: Icon(icon),
+                    onPressed: () => go(page),
+                    style: MenuItemButton.styleFrom(
+                      backgroundColor: c.primaryContainer,
+                      foregroundColor: c.onPrimaryContainer,
+                      iconColor: c.onPrimaryContainer,
+                      minimumSize: const Size(0, 52),
+                      shape: const StadiumBorder(),
+                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                    ),
+                    child: Text(label),
                   ),
-                  child: Text(label),
                 ),
               ),
           ],
@@ -269,7 +280,9 @@ class _HomeState extends State<Home> {
                 controller.isOpen ? controller.close() : controller.open(),
             child: AnimatedRotation(
               turns: controller.isOpen ? .125 : 0,
-              duration: const Duration(milliseconds: 170),
+              duration: reduceMotion
+                  ? Duration.zero
+                  : const Duration(milliseconds: 170),
               child: const Icon(Icons.add),
             ),
           ),
@@ -292,6 +305,8 @@ class CalendarLeaf extends StatelessWidget {
   @override
   Widget build(BuildContext ctx) {
     final c = colors(ctx), dark = Theme.of(ctx).brightness == Brightness.dark;
+    final readingFace =
+        Theme.of(ctx).textTheme.headlineLarge?.fontFamily ?? serif;
     final ink = dark ? const Color(0xff283c31) : c.primary,
         paper = dark ? const Color(0xff202620) : const Color(0xfffffdf4);
     const cream = Color(0xfffaf7e3);
@@ -430,7 +445,7 @@ class CalendarLeaf extends StatelessWidget {
                     Text(
                       entry.pos,
                       style: TextStyle(
-                        fontFamily: serif,
+                        fontFamily: readingFace,
                         fontSize: 20,
                         fontStyle: FontStyle.italic,
                         color: c.primary,
@@ -439,7 +454,11 @@ class CalendarLeaf extends StatelessWidget {
                     const SizedBox(height: 14),
                     Text(
                       entry.meaning,
-                      style: const TextStyle(fontSize: 16, height: 1.55),
+                      style: TextStyle(
+                        fontFamily: readingFace,
+                        fontSize: (readingFonts[readingFace] ?? 23) * .75,
+                        height: 1.4,
+                      ),
                     ),
                     const SizedBox(height: 18),
                     const Divider(),

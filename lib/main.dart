@@ -19,13 +19,13 @@ Future<void> main() async {
         resource,
       ], await rootBundle.loadString('assets/licenses/$resource.txt'));
     }
-    for (final font in {
-      'InstrumentSerif': 'Instrument Serif',
-      'DMSans': 'DM Sans',
-    }.entries) {
-      yield LicenseEntryWithLineBreaks([
-        font.value,
-      ], await rootBundle.loadString('assets/fonts/${font.key}-OFL.txt'));
+    for (final font in readingFonts.keys) {
+      yield LicenseEntryWithLineBreaks(
+        [font],
+        await rootBundle.loadString(
+          'assets/fonts/${font.replaceAll(' ', '')}-OFL.txt',
+        ),
+      );
     }
   });
   runApp(const Verbario());
@@ -93,7 +93,7 @@ class _VerbarioState extends State<Verbario> with WidgetsBindingObserver {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
           builder: themedSystemBars,
-          theme: makeTheme('Salvia', false),
+          theme: makeTheme('Salvia', serif),
           home: Scaffold(
             body: Center(
               child: s.hasError
@@ -124,7 +124,7 @@ class _VerbarioState extends State<Verbario> with WidgetsBindingObserver {
           localizationsDelegates: GlobalMaterialLocalizations.delegates,
           theme: makeTheme(
             j.palette,
-            j.sans,
+            j.readingFont,
             dynamicSeed: j.dynamicColors && j.systemAccent != null
                 ? Color(j.systemAccent!)
                 : j.palette == 'Personalizzato'

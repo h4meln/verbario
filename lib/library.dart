@@ -235,8 +235,8 @@ class Detail extends StatelessWidget {
                     SelectableText(
                       e.meaning,
                       style: TextStyle(
-                        fontFamily: j.sans ? sans : serif,
-                        fontSize: j.sans ? 23 : 32,
+                        fontFamily: j.readingFont,
+                        fontSize: readingFonts[j.readingFont],
                         height: 1.28,
                       ),
                     ),

@@ -100,6 +100,9 @@ void main() {
       await j.visit(DateTime(2026, 6, i));
     }
     await j.setting('palette', 'Lavanda');
+    await j.setting('sans', true); // Preference saved by versions up to 1.1.1.
+    expect(j.readingFont, sans);
+    await j.setting('readingFont', 'Lexend');
     expect(j.collected.length, 5);
     expect(j.level, 0);
     final slots = j.getOrCreate().slots;
@@ -109,6 +112,7 @@ void main() {
     final again = await Journal.open(at: DateTime(2026, 6, 4));
     expect(again.collected.length, 5);
     expect(again.palette, 'Lavanda');
+    expect(again.readingFont, 'Lexend');
     expect(
       again.getOrCreate().slots.map((s) => s.word),
       slots.map((s) => s.word),
@@ -136,10 +140,14 @@ void main() {
       addTearDown(() => t.binding.setSurfaceSize(null));
       await t.pumpWidget(
         MaterialApp(
-          theme: makeTheme('Salvia', false),
-          home: Play(j: j, puzzle: puzzle, sample: false),
+          theme: makeTheme('Salvia', serif),
+          home: Crosswords(j: j),
         ),
       );
+      await t.pumpAndSettle();
+      final open = find.widgetWithText(FilledButton, 'Apri il tuo schema');
+      expect(t.getSize(open).height, greaterThanOrEqualTo(56));
+      await t.tap(open);
       await t.pumpAndSettle();
       for (var i = 0; i < 6; i++) {
         await t.tap(find.text('Verifica'));
@@ -226,12 +234,24 @@ void main() {
       ))!;
       await t.binding.setSurfaceSize(const Size(360, 780));
       addTearDown(() => t.binding.setSurfaceSize(null));
-      await t.pumpWidget(MaterialApp(home: Settings(j: j)));
+      await t.pumpWidget(
+        MaterialApp(
+          theme: makeTheme('Salvia', serif),
+          home: Settings(j: j),
+        ),
+      );
       await t.tap(find.text('Personalizza'));
       await t.pumpAndSettle();
       await t.tap(find.text('Temi'));
       await t.pumpAndSettle();
       expect(find.byType(SegmentedButton<double>), findsOneWidget);
+      final segment = find.byType(SegmentedButton<double>);
+      expect(
+        t.widget<SegmentedButton<double>>(segment).expandedInsets,
+        EdgeInsets.zero,
+      );
+      final oled = find.widgetWithText(FilledButton, 'OLED');
+      expect(t.getSize(oled).height, greaterThanOrEqualTo(50));
       for (final mode in ['Sistema', 'Chiaro', 'Scuro']) {
         final iconButton = t.widget<IconButton>(
           find
@@ -259,6 +279,14 @@ void main() {
       await t.tap(find.text('Angoli delle schede'));
       await t.pumpAndSettle();
       final slider = find.byType(Slider);
+      expect(t.widget<Slider>(slider).divisions, 8);
+      expect(
+        find.descendant(
+          of: find.byType(AlertDialog),
+          matching: find.text('Temi'),
+        ),
+        findsNothing,
+      );
       final previousRadius = j.radius;
       await t.drag(slider, const Offset(85, 0));
       await t.pumpAndSettle();
@@ -267,9 +295,29 @@ void main() {
       expect(j.radius, isNot(previousRadius));
       await t.tap(find.text('Carattere di lettura'));
       await t.pumpAndSettle();
-      await t.tap(find.text(sans));
+      final dialog = find.byType(AlertDialog);
+      expect(
+        find.descendant(of: dialog, matching: find.byType(Icon)),
+        findsNothing,
+      );
+      for (final family in readingFonts.keys) {
+        expect(
+          find.descendant(of: dialog, matching: find.text(family)),
+          findsOneWidget,
+        );
+      }
+      final chosen = find.widgetWithText(FilledButton, serif);
+      final button = t.widget<FilledButton>(chosen);
+      final style = button.defaultStyleOf(t.element(chosen));
+      expect(button.isSelected, isTrue);
+      expect(
+        style.shape!.resolve({WidgetState.selected}),
+        isA<StadiumBorder>(),
+      );
+      expect(style.shape!.resolve({}), isA<RoundedRectangleBorder>());
+      await t.tap(find.text('Lora'));
       await t.pumpAndSettle();
-      expect(j.sans, isTrue);
+      expect(j.readingFont, 'Lora');
       await t.pageBack();
       await t.pumpAndSettle();
       await t.tap(find.text('Informazioni'));
@@ -330,7 +378,7 @@ void main() {
         for (final mode in ['Chiaro', 'Scuro', 'OLED']) {
           final colors = makeTheme(
             palette,
-            false,
+            serif,
             appearance: mode,
           ).colorScheme;
           final style = systemBarsFor(colors);
@@ -358,14 +406,21 @@ void main() {
         locale: const Locale('it'),
         supportedLocales: const [Locale('it')],
         localizationsDelegates: GlobalMaterialLocalizations.delegates,
-        theme: makeTheme('Salvia', false),
+        theme: makeTheme('Salvia', serif),
         home: Home(j: j!),
       ),
     );
     await t.pumpAndSettle();
     expect(find.text('Verbario'), findsOneWidget);
     await t.tap(find.byTooltip('Apri menu'));
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 35));
+    final menuItem = find.widgetWithText(MenuItemButton, 'Dizionario');
+    final entering = t.getCenter(menuItem);
     await t.pumpAndSettle();
+    final landed = t.getCenter(menuItem);
+    expect(entering.dx, greaterThan(landed.dx + 5));
+    expect(entering.dy, closeTo(landed.dy, .1));
     expect(find.byType(MenuItemButton), findsNWidgets(2));
     await t.binding.handlePopRoute();
     await t.pumpAndSettle();

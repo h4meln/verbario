@@ -4,7 +4,7 @@ Un almanacco italiano in Flutter. Apri la pagina di oggi, leggi la definizione e
 
 ![Calendario di Verbario, scheda di una parola e cruciverba interattivo](docs/anteprima.png)
 
-[Personalizzazione, anteprima dei temi e completamento del cruciverba](docs/impostazioni-e-cruciverba.png)
+[Angoli delle schede, caratteri di lettura, temi e accesso al cruciverba](docs/impostazioni-e-cruciverba.png)
 
 ## L’app
 
@@ -50,7 +50,7 @@ Verbario ha 100 schede originali per i primi giorni del calendario e 310 ulterio
 - **Frequenze lessicali**. Le frequenze italiane di Hermit Dave per FrequencyWords, basate su OpenSubtitles 2018 e distribuite con CC BY-SA 4.0, contribuiscono alla selezione dei lemmi. [FrequencyWords](https://github.com/hermitdave/FrequencyWords)
 - **Niccolò Tommaseo**. Il *Dizionario dei sinonimi della lingua italiana*, Napoli, Pesole, 1892, accosta parole di significato affine per discuterne le differenze. Verbario collega 1.368 lemmi a 638 articoli numerati. Per 119 articoli si possono leggere anche i passaggi iniziali ricavati dalla trascrizione OCR. La copia digitalizzata appartiene alla Robarts Library dell’Università di Toronto. L’archivio delle fonti comprende il testo OCR integrale. [Volume](https://archive.org/details/dizionariodeisi00tomm) · [Scheda di pubblico dominio](https://commons.wikimedia.org/wiki/File:Dizionario_dei_sinonimi_della_lingua_italiana_(IA_dizionariodeisi00tomm).pdf)
 - **Accademia della Crusca**. Del *Vocabolario degli Accademici della Crusca*, prima impressione, Venezia, Giovanni Alberti, 1612, alcune schede mostrano il ritaglio originale ingrandibile e una lettura in italiano corrente. L’archivio delle fonti conserva il facsimile integrale della copia della Biblioteca Nazionale Centrale di Roma. [Volume di pubblico dominio](https://archive.org/details/bub_gb_87RCOgpN-MUC)
-- **Tipografia**. Instrument Serif e DM Sans sono incluse nel pacchetto con le rispettive licenze SIL Open Font License. [Licenze dei caratteri](assets/fonts)
+- **Tipografia**. Instrument Serif, DM Sans, Lora e Lexend sono inclusi nell’app con le rispettive licenze SIL Open Font License. Puoi scegliere il carattere di lettura anche offline. [Licenze dei caratteri](assets/fonts)
 
 ## Preparazione del catalogo
 

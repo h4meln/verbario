@@ -16,6 +16,8 @@ self.addEventListener('install', event => {
       'assets/fonts/MaterialIcons-Regular.otf','assets/fonts/fallback/Roboto-Regular.ttf',
       'assets/assets/brand/gattino.png','assets/assets/fonts/DMSans.ttf','assets/assets/fonts/InstrumentSerif-Regular.ttf','assets/assets/fonts/InstrumentSerif-Italic.ttf',
       'assets/assets/fonts/InstrumentSerif-OFL.txt','assets/assets/fonts/DMSans-OFL.txt',
+      'assets/assets/fonts/Lora.ttf','assets/assets/fonts/Lora-Italic.ttf','assets/assets/fonts/Lexend.ttf',
+      'assets/assets/fonts/Lora-OFL.txt','assets/assets/fonts/Lexend-OFL.txt',
       'assets/assets/licenses/MultiWordNet.txt','assets/assets/licenses/WordNet.txt','assets/assets/licenses/CC-BY-SA-4.0.txt',
       'assets/packages/material_ui/shaders/ink_sparkle.frag','assets/shaders/ink_sparkle.frag','assets/shaders/stretch_effect.frag',
       'icons/Icon-192.png','icons/Icon-512.png','icons/Icon-maskable-192.png','icons/Icon-maskable-512.png',

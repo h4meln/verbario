@@ -3,8 +3,9 @@ import 'dart:math' as math;
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
-const serif = 'Instrument Serif';
-const sans = 'DM Sans';
+import 'reading_font.dart';
+export 'reading_font.dart';
+
 const palettes = <String, (Color, Color, Color)>{
   'Salvia': (Color(0xff244d40), Color(0xfff5f4ec), Color(0xffb6c693)),
   'Carta': (Color(0xff604631), Color(0xfffaf3e6), Color(0xffdac699)),
@@ -14,10 +15,10 @@ const palettes = <String, (Color, Color, Color)>{
   'Indaco': (Color(0xff405d94), Color(0xfff3f4fa), Color(0xffb5c2e5)),
 };
 
-const appVersion = '1.1.1';
+const appVersion = '1.1.2';
 ThemeData makeTheme(
   String name,
-  bool simple, {
+  String readingFont, {
   Color? dynamicSeed,
   Brightness? brightness,
   String appearance = 'Chiaro',
@@ -50,10 +51,13 @@ ThemeData makeTheme(
     colorScheme: scheme,
     scaffoldBackgroundColor: scheme.surface,
     fontFamily: sans,
+    filledButtonTheme: const FilledButtonThemeData(
+      variant: StyleVariant.material3Expressive,
+    ),
     visualDensity: compact ? VisualDensity.compact : VisualDensity.standard,
     textTheme: TextTheme(
-      displayLarge: TextStyle(fontFamily: simple ? sans : serif),
-      headlineLarge: TextStyle(fontFamily: simple ? sans : serif),
+      displayLarge: TextStyle(fontFamily: readingFont),
+      headlineLarge: TextStyle(fontFamily: readingFont),
     ),
     appBarTheme: AppBarTheme(
       systemOverlayStyle: systemBarsFor(scheme),
@@ -67,6 +71,7 @@ ThemeData makeTheme(
       trackHeight: 16,
       trackGap: 5,
       thumbSize: WidgetStatePropertyAll(Size(4, 36)),
+      tickMarkShape: RoundSliderTickMarkShape(tickMarkRadius: 2),
     ),
     switchTheme: SwitchThemeData(
       thumbIcon: WidgetStateProperty.resolveWith(
@@ -119,37 +124,42 @@ class SelectionButton extends StatelessWidget {
     required this.onPressed,
     this.textStyle,
     this.icon,
+    this.minimumSize,
+    this.sizeVariant = ButtonSizeVariant.small,
+    this.showCheck = true,
   });
   final String label;
   final bool selected;
   final VoidCallback onPressed;
   final TextStyle? textStyle;
   final IconData? icon;
+  final Size? minimumSize;
+  final ButtonSizeVariant sizeVariant;
+  final bool showCheck;
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
     final style = FilledButton.styleFrom(
-      backgroundColor: selected ? scheme.primary : scheme.surfaceContainerHigh,
-      foregroundColor: selected ? scheme.onPrimary : scheme.onSurface,
-      padding: const EdgeInsets.symmetric(horizontal: 14),
-      shape: selected
-          ? const StadiumBorder()
-          : RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+      minimumSize: minimumSize,
+      sizeVariant: sizeVariant,
+      shapeVariant: ButtonShapeVariant.square,
     );
-    final text = Text(label, style: textStyle);
-    final glyph = selected ? Icons.check : icon;
-    return Semantics(
-      selected: selected,
-      child: glyph == null
-          ? FilledButton.tonal(onPressed: onPressed, style: style, child: text)
-          : FilledButton.tonalIcon(
-              onPressed: onPressed,
-              style: style,
-              icon: Icon(glyph, size: 18),
-              label: text,
-            ),
-    );
+    final text = Text(label, style: textStyle, textAlign: TextAlign.start);
+    final glyph = selected && showCheck ? Icons.check : icon;
+    return glyph == null
+        ? FilledButton.tonal(
+            onPressed: onPressed,
+            isSelected: selected,
+            style: style,
+            child: text,
+          )
+        : FilledButton.tonalIcon(
+            onPressed: onPressed,
+            isSelected: selected,
+            style: style,
+            icon: Icon(glyph),
+            label: text,
+          );
   }
 }
 
