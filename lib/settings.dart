@@ -7,6 +7,7 @@ import 'journal.dart';
 import 'lexicon.dart';
 import 'library.dart';
 import 'main.dart';
+import 'reminder_clock.dart';
 
 enum SettingsPage {
   home('Impostazioni'),
@@ -43,22 +44,45 @@ class _SettingsState extends State<Settings> {
 
   Widget group(List<Widget> rows, {Color? color, double? radius}) => Padding(
     padding: const EdgeInsets.only(bottom: 16),
-    child: ClipRRect(
-      borderRadius: BorderRadius.circular(radius ?? j.radius),
+    child: ListTileTheme(
+      data: ListTileThemeData(
+        contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 3),
+        minTileHeight: j.compact ? 58 : 72,
+        horizontalTitleGap: 12,
+        titleTextStyle: Theme.of(context).textTheme.titleMedium
+            ?.copyWith(color: c.onSurface, fontWeight: FontWeight.w600),
+        subtitleTextStyle: Theme.of(context).textTheme.bodySmall
+            ?.copyWith(color: c.primary),
+      ),
       child: Column(
         children: [
-          for (final (i, row) in rows.indexed) ...[
-            if (i > 0) const SizedBox(height: 3),
-            Material(
-              color: color ?? c.surfaceContainer,
-              borderRadius: BorderRadius.circular(5),
+          for (final (index, row) in rows.indexed) ...[
+            if (index > 0) const SizedBox(height: 3),
+            Card.filled(
+              margin: EdgeInsets.zero,
               clipBehavior: Clip.antiAlias,
+              color: color ?? c.surfaceContainer,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.vertical(
+                  top: Radius.circular(index == 0 ? radius ?? j.radius : 5),
+                  bottom: Radius.circular(
+                    index == rows.length - 1 ? radius ?? j.radius : 5,
+                  ),
+                ),
+              ),
               child: row,
             ),
           ],
         ],
       ),
     ),
+  );
+
+  Widget leading(IconData icon, {bool accent = false}) => CircleAvatar(
+    radius: 22,
+    backgroundColor: accent ? c.onPrimary : c.surface,
+    foregroundColor: c.primary,
+    child: Icon(icon, size: 22),
   );
 
   Widget tile(
@@ -69,68 +93,30 @@ class _SettingsState extends State<Settings> {
     Widget? trailing,
     bool externalLink = false,
     bool accent = false,
-  }) {
-    final fg = accent ? c.onPrimary : c.onSurface;
-    return InkWell(
-      onTap: tap,
-      child: Padding(
-        padding: EdgeInsets.symmetric(
-          horizontal: 14,
-          vertical: j.compact ? 8 : 13,
-        ),
-        child: Row(
-          children: [
-            Container(
-              width: 46,
-              height: 46,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: accent ? c.onPrimary : c.surface,
-                shape: BoxShape.circle,
-              ),
-              child: Icon(icon, size: 23, color: c.primary),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    title,
-                    style: TextStyle(
-                      color: fg,
-                      fontSize: 16,
-                      fontWeight: accent ? FontWeight.w700 : FontWeight.w600,
-                    ),
-                  ),
-                  if (subtitle.isNotEmpty) ...[
-                    const SizedBox(height: 3),
-                    Text(
-                      subtitle,
-                      style: TextStyle(
-                        color: accent ? c.onPrimary : c.primary,
-                        fontSize: 13,
-                        height: 1.32,
-                      ),
-                    ),
-                  ],
-                ],
-              ),
-            ),
-            if (trailing != null || tap != null) ...[
-              const SizedBox(width: 6),
-              trailing ??
-                  Icon(
-                    externalLink ? Icons.north_east : Icons.chevron_right,
-                    color: fg,
-                    size: 21,
-                  ),
-            ],
-          ],
-        ),
-      ),
-    );
-  }
+    double? minHeight,
+  }) => ListTile(
+    onTap: tap,
+    minTileHeight: minHeight,
+    leading: leading(icon, accent: accent),
+    title: Text(
+      title,
+      style: accent
+          ? TextStyle(color: c.onPrimary, fontWeight: FontWeight.w700)
+          : null,
+    ),
+    subtitle: subtitle.isEmpty
+        ? null
+        : Text(subtitle, style: accent ? TextStyle(color: c.onPrimary) : null),
+    trailing:
+        trailing ??
+        (tap == null
+            ? null
+            : Icon(
+                externalLink ? Icons.north_east : Icons.chevron_right,
+                size: 21,
+                color: accent ? c.onPrimary : null,
+              )),
+  );
 
   Widget nav(
     IconData icon,
@@ -144,22 +130,12 @@ class _SettingsState extends State<Settings> {
     String sub,
     bool value,
     ValueChanged<bool>? change,
-  ) => MergeSemantics(
-    child: tile(
-      icon,
-      title,
-      sub,
-      tap: change == null ? null : () => change(!value),
-      trailing: Switch(
-        value: value,
-        onChanged: change,
-        thumbIcon: WidgetStateProperty.resolveWith(
-          (states) => states.contains(WidgetState.selected)
-              ? const Icon(Icons.check, size: 15)
-              : null,
-        ),
-      ),
-    ),
+  ) => SwitchListTile(
+    secondary: leading(icon),
+    title: Text(title),
+    subtitle: Text(sub),
+    value: value,
+    onChanged: change,
   );
   Widget link(IconData icon, String title, String sub, String url) => tile(
     icon,
@@ -223,13 +199,11 @@ class _SettingsState extends State<Settings> {
           runSpacing: 8,
           children: [
             for (final name in [serif, sans])
-              ChoiceChip(
-                label: Text(
-                  name,
-                  style: TextStyle(fontFamily: name, fontSize: 18),
-                ),
+              SelectionButton(
+                label: name,
+                textStyle: TextStyle(fontFamily: name, fontSize: 18),
                 selected: j.sans == (name == sans),
-                onSelected: (_) => Navigator.pop(ctx, name == sans),
+                onPressed: () => Navigator.pop(ctx, name == sans),
               ),
           ],
         ),
@@ -244,27 +218,43 @@ class _SettingsState extends State<Settings> {
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, update) => AlertDialog(
+          scrollable: true,
           title: const Text('Angoli delle schede'),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              group(
-                List.generate(
-                  3,
-                  (_) => const SizedBox(width: double.infinity, height: 30),
+          content: SizedBox(
+            width: 340,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                ExcludeSemantics(
+                  child: group(
+                    [
+                      for (final (icon, name) in const [
+                        (Icons.palette_outlined, 'Temi'),
+                        (Icons.font_download_outlined, 'Carattere'),
+                        (Icons.notifications_outlined, 'Promemoria'),
+                      ])
+                        ListTile(
+                          minTileHeight: 60,
+                          leading: Icon(icon, color: c.onSecondaryContainer),
+                          title: Text(
+                            name,
+                            style: TextStyle(color: c.onSecondaryContainer),
+                          ),
+                        ),
+                    ],
+                    color: c.secondaryContainer,
+                    radius: radius,
+                  ),
                 ),
-                color: c.surfaceContainerHighest,
-                radius: radius,
-              ),
-              Slider(
-                value: radius,
-                min: 8,
-                max: 40,
-                divisions: 8,
-                label: radius.round().toString(),
-                onChanged: (v) => update(() => radius = v),
-              ),
-            ],
+                Slider(
+                  value: radius,
+                  min: 8,
+                  max: 40,
+                  semanticFormatterCallback: (v) => 'Raggio ${v.round()}',
+                  onChanged: (v) => update(() => radius = v.roundToDouble()),
+                ),
+              ],
+            ),
           ),
           actions: [
             TextButton(
@@ -370,13 +360,10 @@ class _SettingsState extends State<Settings> {
   }
 
   Future<void> pickTime() async {
-    final t = await showTimePicker(
-      context: context,
-      initialTime: TimeOfDay(hour: j.minute ~/ 60, minute: j.minute % 60),
-      builder: (ctx, child) => MediaQuery(
-        data: MediaQuery.of(ctx).copyWith(alwaysUse24HourFormat: j.clock24),
-        child: child!,
-      ),
+    final t = await pickReminderTime(
+      context,
+      TimeOfDay(hour: j.minute ~/ 60, minute: j.minute % 60),
+      use24Hours: j.clock24,
     );
     if (t != null && mounted) {
       final at = t.hour * 60 + t.minute;
@@ -442,7 +429,8 @@ class _SettingsState extends State<Settings> {
       tile(
         Icons.rounded_corner,
         'Angoli delle schede',
-        'Forma delle impostazioni',
+        'Raggio ${j.radius.round()} · Anteprima delle forme',
+        minHeight: 88,
         tap: chooseRadius,
       ),
       toggle(
@@ -477,21 +465,38 @@ class _SettingsState extends State<Settings> {
           children: [
             label('Modalità'),
             Wrap(
+              crossAxisAlignment: WrapCrossAlignment.center,
               spacing: 7,
               runSpacing: 6,
               children: [
-                for (final option in const [
+                for (final (name, icon) in const [
                   ('Sistema', Icons.brightness_auto),
                   ('Chiaro', Icons.light_mode_outlined),
                   ('Scuro', Icons.dark_mode_outlined),
-                  ('OLED', Icons.contrast),
                 ])
-                  ChoiceChip(
-                    avatar: Icon(option.$2, size: 16),
-                    label: Text(option.$1),
-                    selected: j.appearance == option.$1,
-                    onSelected: (_) => j.setting('appearance', option.$1),
+                  IconButton.filledTonal(
+                    tooltip: name,
+                    isSelected: j.appearance == name,
+                    icon: Icon(icon),
+                    selectedIcon: const Icon(Icons.check),
+                    style: IconButton.styleFrom(
+                      shape: const CircleBorder(),
+                      fixedSize: const Size.square(50),
+                      backgroundColor: j.appearance == name
+                          ? c.primary
+                          : c.surfaceContainerHighest,
+                      foregroundColor: j.appearance == name
+                          ? c.onPrimary
+                          : c.onSurface,
+                    ),
+                    onPressed: () => j.setting('appearance', name),
                   ),
+                SelectionButton(
+                  label: 'OLED',
+                  icon: Icons.contrast,
+                  selected: j.appearance == 'OLED',
+                  onPressed: () => j.setting('appearance', 'OLED'),
+                ),
               ],
             ),
             const SizedBox(height: 17),
@@ -522,21 +527,26 @@ class _SettingsState extends State<Settings> {
             ),
             const SizedBox(height: 18),
             label('Contrasto'),
-            Wrap(
-              spacing: 6,
-              runSpacing: 5,
-              children: [
-                for (final item in const [
-                  ('Standard', 0.0),
-                  ('Medio', 0.5),
-                  ('Alto', 1.0),
-                ])
-                  ChoiceChip(
-                    label: Text(item.$1),
-                    selected: j.contrast == item.$2,
-                    onSelected: (_) => j.setting('contrast', item.$2),
+            LayoutBuilder(
+              builder: (ctx, constraints) {
+                final scaled = MediaQuery.textScalerOf(ctx).scale(14) / 14;
+                return SegmentedButton<double>(
+                  direction: constraints.maxWidth / scaled < 232
+                      ? Axis.vertical
+                      : Axis.horizontal,
+                  showSelectedIcon: constraints.maxWidth / scaled >= 290,
+                  segments: const [
+                    ButtonSegment(value: 0, label: Text('Base')),
+                    ButtonSegment(value: .5, label: Text('Medio')),
+                    ButtonSegment(value: 1, label: Text('Alto')),
+                  ],
+                  selected: {j.contrast},
+                  onSelectionChanged: (v) => j.setting('contrast', v.single),
+                  style: SegmentedButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
                   ),
-              ],
+                );
+              },
             ),
           ],
         ),
@@ -816,58 +826,55 @@ class _Swatch extends StatelessWidget {
   final bool selected, custom;
   final VoidCallback onTap;
   @override
-  Widget build(BuildContext context) => Semantics(
-    button: true,
-    selected: selected,
-    label: name,
-    child: Tooltip(
-      message: name,
-      excludeFromSemantics: true,
-      child: InkWell(
-        onTap: onTap,
-        customBorder: const CircleBorder(),
-        child: ClipOval(
-          child: SizedBox.square(
-            dimension: 48,
-            child: Stack(
-              alignment: Alignment.center,
+  Widget build(BuildContext context) => IconButton(
+    tooltip: name,
+    isSelected: selected,
+    onPressed: onTap,
+    style: IconButton.styleFrom(
+      fixedSize: const Size.square(48),
+      padding: EdgeInsets.zero,
+      shape: const CircleBorder(),
+    ),
+    icon: ClipOval(
+      child: SizedBox.square(
+        dimension: 48,
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            Column(
               children: [
-                Column(
-                  children: [
-                    Expanded(
-                      child: ColoredBox(
-                        color: values.$1,
-                        child: const SizedBox.expand(),
-                      ),
-                    ),
-                    Expanded(
-                      child: Row(
-                        children: [
-                          for (final color in [values.$3, values.$2])
-                            Expanded(
-                              child: ColoredBox(
-                                color: color,
-                                child: const SizedBox.expand(),
-                              ),
-                            ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-                if (selected || custom)
-                  CircleAvatar(
-                    radius: 12,
-                    backgroundColor: Colors.white,
-                    child: Icon(
-                      selected ? Icons.check : Icons.colorize,
-                      size: 16,
-                      color: Colors.black,
-                    ),
+                Expanded(
+                  child: ColoredBox(
+                    color: values.$1,
+                    child: const SizedBox.expand(),
                   ),
+                ),
+                Expanded(
+                  child: Row(
+                    children: [
+                      for (final color in [values.$3, values.$2])
+                        Expanded(
+                          child: ColoredBox(
+                            color: color,
+                            child: const SizedBox.expand(),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
               ],
             ),
-          ),
+            if (selected || custom)
+              CircleAvatar(
+                radius: 12,
+                backgroundColor: Colors.white,
+                child: Icon(
+                  selected ? Icons.check : Icons.colorize,
+                  size: 16,
+                  color: Colors.black,
+                ),
+              ),
+          ],
         ),
       ),
     ),

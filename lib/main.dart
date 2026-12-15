@@ -8,8 +8,11 @@ import 'design.dart';
 import 'journal.dart';
 import 'home.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
+    await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+  }
   LicenseRegistry.addLicense(() async* {
     for (final resource in ['MultiWordNet', 'WordNet', 'CC-BY-SA-4.0']) {
       yield LicenseEntryWithLineBreaks([
@@ -89,6 +92,7 @@ class _VerbarioState extends State<Verbario> with WidgetsBindingObserver {
       if (!s.hasData) {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
+          builder: themedSystemBars,
           theme: makeTheme('Salvia', false),
           home: Scaffold(
             body: Center(
@@ -96,14 +100,14 @@ class _VerbarioState extends State<Verbario> with WidgetsBindingObserver {
                   ? Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Text('Apertura dellâ€™almanacco non riuscita.'),
+                        const Text('Apertura dell’almanacco non riuscita.'),
                         TextButton(
                           onPressed: () => setState(() => ready = load()),
                           child: const Text('Riprova'),
                         ),
                       ],
                     )
-                  : const CircularProgressIndicator(),
+                  : const LoadingIndicator(semanticsLabel: 'Caricamento'),
             ),
           ),
         );
@@ -114,6 +118,7 @@ class _VerbarioState extends State<Verbario> with WidgetsBindingObserver {
         builder: (c, _) => MaterialApp(
           title: 'Verbario',
           debugShowCheckedModeBanner: false,
+          builder: themedSystemBars,
           locale: const Locale('it'),
           supportedLocales: const [Locale('it')],
           localizationsDelegates: GlobalMaterialLocalizations.delegates,

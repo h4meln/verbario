@@ -75,10 +75,8 @@ class _LibraryState extends State<Library> {
                     const SizedBox(height: 14),
                     SearchBar(
                       controller: input,
-                      elevation: const WidgetStatePropertyAll(0),
-                      padding: const WidgetStatePropertyAll(
-                        EdgeInsets.symmetric(horizontal: 16),
-                      ),
+                      textInputAction: TextInputAction.search,
+                      onSubmitted: (_) => FocusScope.of(ctx).unfocus(),
                       leading: const Icon(Icons.search),
                       hintText: 'Cerca fra ${grouped(j.lex.words.length)} voci',
                       trailing: [
@@ -116,10 +114,10 @@ class _LibraryState extends State<Library> {
                           'Raccolte',
                           'Da scoprire',
                         ].indexed)
-                          ChoiceChip(
-                            label: Text(label),
+                          SelectionButton(
+                            label: label,
                             selected: scope == i,
-                            onSelected: (_) {
+                            onPressed: () {
                               setState(() => scope = i);
                               resetScroll();
                             },
@@ -196,7 +194,11 @@ class Detail extends StatelessWidget {
     body: FutureBuilder<Entry>(
       future: j.lex.entry(word),
       builder: (ctx, s) {
-        if (!s.hasData) return const Center(child: CircularProgressIndicator());
+        if (!s.hasData) {
+          return const Center(
+            child: LoadingIndicator(semanticsLabel: 'Caricamento'),
+          );
+        }
         final e = s.requireData;
         final wiki = Uri.https('it.wiktionary.org', '/wiki/$word');
         final found = j.days.entries.where((r) => r.value == word).firstOrNull;

@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 const serif = 'Instrument Serif';
@@ -13,7 +14,7 @@ const palettes = <String, (Color, Color, Color)>{
   'Indaco': (Color(0xff405d94), Color(0xfff3f4fa), Color(0xffb5c2e5)),
 };
 
-const appVersion = '1.1.0';
+const appVersion = '1.1.1';
 ThemeData makeTheme(
   String name,
   bool simple, {
@@ -55,11 +56,101 @@ ThemeData makeTheme(
       headlineLarge: TextStyle(fontFamily: simple ? sans : serif),
     ),
     appBarTheme: AppBarTheme(
+      systemOverlayStyle: systemBarsFor(scheme),
       backgroundColor: scheme.surface,
       surfaceTintColor: Colors.transparent,
     ),
+    // material_ui 1.14 still defaults to the legacy 2023 slider tokens.
+    sliderTheme: const SliderThemeData(
+      // ignore: deprecated_member_use
+      year2023: false,
+      trackHeight: 16,
+      trackGap: 5,
+      thumbSize: WidgetStatePropertyAll(Size(4, 36)),
+    ),
+    switchTheme: SwitchThemeData(
+      thumbIcon: WidgetStateProperty.resolveWith(
+        (states) => states.contains(WidgetState.selected)
+            ? const Icon(Icons.check, size: 16)
+            : null,
+      ),
+    ),
+    snackBarTheme: const SnackBarThemeData(behavior: SnackBarBehavior.floating),
     dividerTheme: DividerThemeData(color: scheme.outlineVariant, space: 1),
   );
+}
+
+SystemUiOverlayStyle systemBarsFor(ColorScheme scheme) {
+  final surfaceBrightness = ThemeData.estimateBrightnessForColor(
+    scheme.surface,
+  );
+  final icons = surfaceBrightness == Brightness.dark
+      ? Brightness.light
+      : Brightness.dark;
+  return SystemUiOverlayStyle(
+    statusBarColor: Colors.transparent,
+    statusBarBrightness: surfaceBrightness,
+    statusBarIconBrightness: icons,
+    systemNavigationBarColor: Colors.transparent,
+    systemNavigationBarDividerColor: Colors.transparent,
+    systemNavigationBarIconBrightness: icons,
+    systemNavigationBarContrastEnforced: false,
+    systemStatusBarContrastEnforced: false,
+  );
+}
+
+// Android draws its navigation controls over the app in edge-to-edge mode.
+Widget themedSystemBars(BuildContext context, Widget? navigator) {
+  final scheme = Theme.of(context).colorScheme;
+  return AnnotatedRegion<SystemUiOverlayStyle>(
+    value: systemBarsFor(scheme),
+    child: ColoredBox(
+      color: scheme.surface,
+      child: navigator ?? const SizedBox.expand(),
+    ),
+  );
+}
+
+class SelectionButton extends StatelessWidget {
+  const SelectionButton({
+    super.key,
+    required this.label,
+    required this.selected,
+    required this.onPressed,
+    this.textStyle,
+    this.icon,
+  });
+  final String label;
+  final bool selected;
+  final VoidCallback onPressed;
+  final TextStyle? textStyle;
+  final IconData? icon;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final style = FilledButton.styleFrom(
+      backgroundColor: selected ? scheme.primary : scheme.surfaceContainerHigh,
+      foregroundColor: selected ? scheme.onPrimary : scheme.onSurface,
+      padding: const EdgeInsets.symmetric(horizontal: 14),
+      shape: selected
+          ? const StadiumBorder()
+          : RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+    );
+    final text = Text(label, style: textStyle);
+    final glyph = selected ? Icons.check : icon;
+    return Semantics(
+      selected: selected,
+      child: glyph == null
+          ? FilledButton.tonal(onPressed: onPressed, style: style, child: text)
+          : FilledButton.tonalIcon(
+              onPressed: onPressed,
+              style: style,
+              icon: Icon(glyph, size: 18),
+              label: text,
+            ),
+    );
+  }
 }
 
 ColorScheme colors(BuildContext c) => Theme.of(c).colorScheme;

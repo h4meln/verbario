@@ -7,6 +7,7 @@ import 'package:verbario/design.dart';
 import 'package:verbario/game.dart';
 import 'package:verbario/home.dart';
 import 'package:verbario/puzzle_feedback.dart';
+import 'package:verbario/reminder_clock.dart';
 import 'package:verbario/settings.dart';
 import 'package:verbario/journal.dart';
 import 'package:verbario/lexicon.dart';
@@ -230,7 +231,23 @@ void main() {
       await t.pumpAndSettle();
       await t.tap(find.text('Temi'));
       await t.pumpAndSettle();
-      await t.tap(find.text('Scuro'));
+      expect(find.byType(SegmentedButton<double>), findsOneWidget);
+      for (final mode in ['Sistema', 'Chiaro', 'Scuro']) {
+        final iconButton = t.widget<IconButton>(
+          find
+              .widgetWithIcon(
+                IconButton,
+                {
+                  'Sistema': Icons.brightness_auto,
+                  'Chiaro': Icons.check,
+                  'Scuro': Icons.dark_mode_outlined,
+                }[mode]!,
+              )
+              .first,
+        );
+        expect(iconButton.style?.shape?.resolve({}), isA<CircleBorder>());
+      }
+      await t.tap(find.byTooltip('Scuro'));
       await t.pumpAndSettle();
       expect(j.appearance, 'Scuro');
       await t.ensureVisible(find.text('Alto'));
@@ -239,6 +256,15 @@ void main() {
       expect(j.contrast, 1);
       await t.pageBack();
       await t.pumpAndSettle();
+      await t.tap(find.text('Angoli delle schede'));
+      await t.pumpAndSettle();
+      final slider = find.byType(Slider);
+      final previousRadius = j.radius;
+      await t.drag(slider, const Offset(85, 0));
+      await t.pumpAndSettle();
+      await t.tap(find.text('Applica'));
+      await t.pumpAndSettle();
+      expect(j.radius, isNot(previousRadius));
       await t.tap(find.text('Carattere di lettura'));
       await t.pumpAndSettle();
       await t.tap(find.text(sans));
@@ -252,6 +278,69 @@ void main() {
       await t.pumpAndSettle();
       expect(find.text('Wikizionario'), findsOneWidget);
       expect(t.takeException(), isNull);
+    },
+  );
+  testWidgets('Il selettore orario rispetta 12 e 24 ore in italiano', (
+    t,
+  ) async {
+    var use24 = false;
+    await t.pumpWidget(
+      MaterialApp(
+        locale: const Locale('it'),
+        supportedLocales: const [Locale('it')],
+        localizationsDelegates: GlobalMaterialLocalizations.delegates,
+        home: Builder(
+          builder: (context) => Scaffold(
+            body: TextButton(
+              onPressed: () => pickReminderTime(
+                context,
+                const TimeOfDay(hour: 15, minute: 12),
+                use24Hours: use24,
+              ),
+              child: const Text('Orario'),
+            ),
+          ),
+        ),
+      ),
+    );
+    await t.pumpAndSettle();
+    for (final value in [false, true]) {
+      use24 = value;
+      await t.tap(find.text('Orario'));
+      await t.pumpAndSettle();
+      expect(find.byType(TimePickerDialog), findsOneWidget);
+      expect(find.text('PM'), value ? findsNothing : findsOneWidget);
+      final dialogContext = t.element(find.byType(TimePickerDialog));
+      final local = MaterialLocalizations.of(dialogContext);
+      expect(
+        local.formatTimeOfDay(
+          const TimeOfDay(hour: 15, minute: 12),
+          alwaysUse24HourFormat: value,
+        ),
+        value ? '15:12' : '3:12 PM',
+      );
+      await t.tap(find.text('Annulla'));
+      await t.pumpAndSettle();
+    }
+  });
+  test(
+    'Le icone di sistema rimangono leggibili sulla superficie di ogni tema',
+    () {
+      for (final palette in palettes.keys) {
+        for (final mode in ['Chiaro', 'Scuro', 'OLED']) {
+          final colors = makeTheme(
+            palette,
+            false,
+            appearance: mode,
+          ).colorScheme;
+          final style = systemBarsFor(colors);
+          expect(
+            style.systemNavigationBarIconBrightness,
+            mode == 'Chiaro' ? Brightness.dark : Brightness.light,
+          );
+          expect(style.systemNavigationBarContrastEnforced, false);
+        }
+      }
     },
   );
   testWidgets('Dal calendario si consulta una voce futura senza sbloccarla', (
@@ -275,6 +364,13 @@ void main() {
     );
     await t.pumpAndSettle();
     expect(find.text('Verbario'), findsOneWidget);
+    await t.tap(find.byTooltip('Apri menu'));
+    await t.pumpAndSettle();
+    expect(find.byType(MenuItemButton), findsNWidgets(2));
+    await t.binding.handlePopRoute();
+    await t.pumpAndSettle();
+    expect(find.byTooltip('Apri menu'), findsOneWidget);
+    expect(find.byType(MenuItemButton), findsNothing);
     await t.tap(find.byTooltip('Apri menu'));
     await t.pumpAndSettle();
     await t.tap(find.text('Dizionario'));

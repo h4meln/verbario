@@ -17,10 +17,17 @@ class Home extends StatefulWidget {
 }
 
 class _HomeState extends State<Home> {
-  bool menu = false;
+  final menu = MenuController();
+  final menuFocus = FocusNode(debugLabel: 'Menu almanacco');
+  @override
+  void dispose() {
+    menuFocus.dispose();
+    super.dispose();
+  }
+
   Journal get j => widget.j;
   void go(Widget page) {
-    setState(() => menu = false);
+    menu.close();
     openPage(context, page);
   }
 
@@ -28,14 +35,18 @@ class _HomeState extends State<Home> {
   Widget build(BuildContext context) {
     final c = colors(context);
     final date = fromDay(j.day);
+    final actionWidth = (164 * MediaQuery.textScalerOf(context).scale(16) / 16)
+        .clamp(0.0, MediaQuery.sizeOf(context).width - 32)
+        .toDouble();
     return PopScope(
-      canPop: !menu,
+      canPop: !menu.isOpen,
       onPopInvokedWithResult: (did, _) {
-        if (!did && menu) setState(() => menu = false);
+        if (!did && menu.isOpen) menu.close();
       },
       child: Scaffold(
         body: SafeArea(
           child: Stack(
+            fit: StackFit.expand,
             children: [
               SingleChildScrollView(
                 child: PageBody(
@@ -79,7 +90,9 @@ class _HomeState extends State<Home> {
                                   : const SizedBox(
                                       height: 380,
                                       child: Center(
-                                        child: CircularProgressIndicator(),
+                                        child: LoadingIndicator(
+                                          semanticsLabel: 'Caricamento',
+                                        ),
                                       ),
                                     ),
                             );
@@ -198,63 +211,68 @@ class _HomeState extends State<Home> {
                   ),
                 ),
               ),
-              if (menu)
-                Positioned.fill(
-                  child: Semantics(
-                    label: 'Chiudi menu',
-                    button: true,
-                    child: GestureDetector(
-                      onTap: () => setState(() => menu = false),
-                      child: ColoredBox(
-                        color: c.surface.withValues(alpha: .82),
-                      ),
-                    ),
-                  ),
+              if (menu.isOpen)
+                ModalBarrier(
+                  color: c.scrim.withValues(alpha: .42),
+                  onDismiss: menu.close,
+                  semanticsLabel: 'Chiudi menu',
                 ),
             ],
           ),
         ),
-        floatingActionButton: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.end,
-          children: [
-            AnimatedSize(
-              duration: const Duration(milliseconds: 170),
-              child: menu
-                  ? Column(
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: [
-                        FloatingActionButton.extended(
-                          heroTag: 'search',
-                          onPressed: () => go(Library(j: j)),
-                          icon: const Icon(Icons.search),
-                          label: const Text('Dizionario'),
-                        ),
-                        const SizedBox(height: 10),
-                        FloatingActionButton.extended(
-                          heroTag: 'cross',
-                          onPressed: () => go(Crosswords(j: j)),
-                          icon: const Icon(Icons.grid_on_rounded),
-                          label: const Text('Cruciverba'),
-                        ),
-                        const SizedBox(height: 14),
-                      ],
-                    )
-                  : const SizedBox.shrink(),
-            ),
-            FloatingActionButton(
-              heroTag: 'menu',
-              tooltip: menu ? 'Chiudi menu' : 'Apri menu',
-              backgroundColor: c.primary,
-              foregroundColor: c.onPrimary,
-              onPressed: () => setState(() => menu = !menu),
-              child: AnimatedRotation(
-                turns: menu ? 0.125 : 0,
-                duration: const Duration(milliseconds: 170),
-                child: const Icon(Icons.add, size: 30),
+        floatingActionButton: MenuAnchor(
+          controller: menu,
+          childFocusNode: menuFocus,
+          animated: true,
+          consumeOutsideTap: true,
+          onOpen: () => setState(() {}),
+          onClose: () => setState(() {}),
+          alignmentOffset: Offset(-actionWidth, 8),
+          reservedPadding: const EdgeInsets.symmetric(
+            horizontal: 16,
+            vertical: 8,
+          ),
+          style: MenuStyle(
+            fixedSize: WidgetStatePropertyAll(Size.fromWidth(actionWidth)),
+            alignment: AlignmentDirectional.bottomEnd,
+            backgroundColor: const WidgetStatePropertyAll(Colors.transparent),
+            elevation: const WidgetStatePropertyAll(0),
+            padding: const WidgetStatePropertyAll(EdgeInsets.zero),
+          ),
+          menuChildren: [
+            for (final (label, icon, page) in <(String, IconData, Widget)>[
+              ('Dizionario', Icons.search, Library(j: j)),
+              ('Cruciverba', Icons.grid_on_rounded, Crosswords(j: j)),
+            ])
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 3),
+                child: MenuItemButton(
+                  leadingIcon: Icon(icon),
+                  onPressed: () => go(page),
+                  style: MenuItemButton.styleFrom(
+                    backgroundColor: c.primaryContainer,
+                    foregroundColor: c.onPrimaryContainer,
+                    iconColor: c.onPrimaryContainer,
+                    minimumSize: const Size(0, 52),
+                    shape: const StadiumBorder(),
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                  ),
+                  child: Text(label),
+                ),
               ),
-            ),
           ],
+          builder: (context, controller, _) => FloatingActionButton(
+            tooltip: controller.isOpen ? 'Chiudi menu' : 'Apri menu',
+            focusNode: menuFocus,
+            shape: controller.isOpen ? const CircleBorder() : null,
+            onPressed: () =>
+                controller.isOpen ? controller.close() : controller.open(),
+            child: AnimatedRotation(
+              turns: controller.isOpen ? .125 : 0,
+              duration: const Duration(milliseconds: 170),
+              child: const Icon(Icons.add),
+            ),
+          ),
         ),
       ),
     );

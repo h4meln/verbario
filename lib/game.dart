@@ -371,7 +371,9 @@ class _PlayState extends State<Play> with TickerProviderStateMixin {
                   future: entries,
                   builder: (ctx, s) {
                     if (!s.hasData) {
-                      return const Center(child: CircularProgressIndicator());
+                      return const Center(
+                        child: LoadingIndicator(semanticsLabel: 'Caricamento'),
+                      );
                     }
                     return SingleChildScrollView(
                       controller: scroll,
